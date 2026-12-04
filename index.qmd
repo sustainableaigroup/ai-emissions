@@ -298,7 +298,7 @@ The calculation applies to an organization that uses generative AI services oper
 
 Models trained, fine-tuned or self-hosted by the customer are out of  scope. Those activities are under the customer's operational control and belong in the applicable cloud, data center and corporate inventory methods.
 
-Version 0926 of the calculation covers text inference, with tokens as the functional unit. The system boundary, uplift factors, embodied-emissions treatment and energy-to-carbon conversion also apply to other modalities, but the accelerator-energy factor is modality-specific– image, video and audio are future extensions.
+This version of the calculation covers text inference, with tokens as the functional unit. The system boundary, uplift factors, embodied-emissions treatment and energy-to-carbon conversion also apply to other modalities, but the accelerator-energy factor is modality-specific– image, video and audio are future extensions.
 
 ## 2.2 Hardware Classes {#hardware-classes}
 

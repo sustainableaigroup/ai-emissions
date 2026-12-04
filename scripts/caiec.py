@@ -446,6 +446,10 @@ def run_checks(d, secs, rows):
             fails.append(f"Scenario {s['scenario']}: the report shows {s['shown_as']} but the data give "
                          f"{fmt(value, places, '+' if pct and value > 0 else '', '%' if pct else '')}")
 
+    fig = read("assets/fig-emissions-breakdown.svg") or ""
+    for r in rows:
+        if r["result"].startswith("worked_example_") and r["result"].endswith("_t") and r["shown"].split(" ")[0] not in fig:
+            fails.append(f"Figure 2 (assets/fig-emissions-breakdown.svg) does not show {r['result']} = {r['shown']}")
     for r in rows:
         if r["in_text"] == "yes" and r["shown"] not in secs.get(r["section"], ""):
             warns.append(f"{r['result']}: §#{r['section']} does not show \"{r['shown']}\" "
