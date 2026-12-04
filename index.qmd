@@ -412,7 +412,7 @@ Google does not make TPU power telemetry available through an equivalent of NVID
 
 ## 4.4 Reasoning Modes {#reasoning-modes}
 
-Reasoning levels of the same model are not treated as separate models \- reasoning level changes the amount of generation permitted rather than the per-token energy intensity of a distinct model, so additional reasoning increases emissions through the output token count, `Tₒᵤₜ`, rather than through a separate `ēₒᵤₜ`. Where provider telemetry already includes reasoning tokens within completion tokens, no additional reasoning multiplier is applied.
+Reasoning levels of the same model are not treated as separate models \- reasoning level changes the amount of generation permitted rather than the per-token energy intensity of a distinct model, so additional reasoning increases emissions through the output token count, `Tₒᵤₜ`, rather than through a separate `ēₒᵤₜ`. Where provider telemetry already includes reasoning tokens within completion tokens, no additional reasoning multiplier is applied. Where telemetry reports reasoning tokens separately from completion tokens, as Gemini does with its thinking-token count, they are added to `Tₒᵤₜ`. Tokens fed back to the model from tool use are input tokens. Activity data are reconciled against the provider's total token count, so that no token class is counted twice or left out.
 
 
 # 5. Facility Energy {#facility-energy}
