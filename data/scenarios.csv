@@ -3,6 +3,7 @@ host-nameplate,sensitivity-scenarios,serving_chain_gpu_change,host_uplift_gpu=1.
 idle-high-utilization,sensitivity-scenarios,serving_chain_gpu_change,idle_uplift=1.05,,−4.5%,google2025environmental;oviedo2026joule,
 idle-low-utilization,sensitivity-scenarios,serving_chain_gpu_change,idle_uplift=1.20,,+9%,oviedo2026joule,
 pue-hyperscaler-fleet,sensitivity-scenarios,serving_chain_gpu_change,pue=1.09,,−25%,google2025environmental,Also quoted in §5.4
+pue-lbnl-ai-facility,sensitivity-scenarios,serving_chain_gpu_change,pue=1.145,,−21%,lbnl2025update,AI-optimized facilities
 pue-ai-facility,sensitivity-scenarios,serving_chain_gpu_change,pue=1.20,,−17%,oviedo2026joule,
 pue-global-average,sensitivity-scenarios,serving_chain_gpu_change,pue=1.56,,+8%,uptime2024survey,
 dc-networking,sensitivity-scenarios,serving_chain_gpu_change,dc_networking_uplift=1.14,,+14%,oviedo2026joule;epoch2025gb200,

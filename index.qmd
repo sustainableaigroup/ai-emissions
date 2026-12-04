@@ -313,7 +313,7 @@ Factors that vary by serving hardware are assigned to a hardware class: **TPU-se
 | Serving accelerator energy | CLEER estimate per token and model [@saig2026cleer] | 4 |
 | Host CPU, DRAM, NICs, storage, fans and PSU losses | ×1.50 GPU-served; ×1.43 TPU-served [@google2025environmental; @latif2025empirical; @nvidia_dgx_h100] | 5.2 |
 | Idle and provisioned capacity | ×1.10; serving energy only [@google2025environmental; @oviedo2026joule] | 5.3 |
-| Facility overhead | PUE; default 1.45 [@watershed2026ai; @lbnl2024datacenter] | 5.4 |
+| Facility overhead | PUE; default 1.45 [@lbnl2025update; @watershed2026ai] | 5.4 |
 | Model development | Development ratio d applied to serving accelerator energy | 9 |
 | Embodied IT hardware | Accelerator, host tray and distribution, amortized | 7 |
 | Data center construction | 7 gCO₂e/kWh of facility electricity [@schneider2025tpulca] | 8 |
@@ -474,14 +474,18 @@ PUE is the ratio of total facility electricity to IT equipment electricity.
 | :---- | :---- |
 | 1 | Facility-specific PUE where both serving site and site PUE are disclosed |
 | 2 | Provider fleet-average PUE where the disclosure demonstrably covers the capacity serving the workload |
-| 3 | **1.45**, the US average applied in Watershed's open AI emissions framework, derived from LBNL (2024) Figure 4.6 [@watershed2026ai; @lbnl2024datacenter] |
+| 3 | **1.45**, the US data center average for 2024 in LBNL's 2025 update, also applied in Watershed's open AI emissions framework [@lbnl2025update; @watershed2026ai] |
 : Hierarchy for selecting the PUE factor. {#tbl-hierarchy-for-selecting-the-pue-factor tbl-colwidths="[4,96]"}
 
 If a provider can specify the region/site serving the AI workload, that specific site’s PUE shall be used (rung 1). If a provider does not share this information but can guarantee that the workload is served only on first-party data centers, provider fleet-average PUE shall be used (rung 2). However, public evidence[^1] exists connecting every hyperscaler to third-party data center providers (e.g. neoclouds).
 
 Hyperscaler fleet-average PUE values do not include third-party data centers. Therefore, no current provider disclosure is treated as satisfying rung 2, because providers may use contracted third-party capacity outside their reported owned-facility fleets. Due to this situation, rung 3 is the likely scenario unless rung 1 is satisfied.
 
-The value of 1.45 is a proxy, not a measurement of the serving facility[^2]. Documented scenarios are 1.09 for Google's measured fleet [@google2025environmental], 1.20 for a purpose-built AI facility [@oviedo2026joule] and 1.56 for the global data center average [@uptime2024survey]. The 1.09 scenario reduces the serving chain by approximately 25%.
+::: {.change #C1226-09 type="data" from="0926" anchor="power-usage-effectiveness"}
+The default PUE of 1.45 is now sourced to LBNL's 2025 update, which puts the US average at 1.45 for 2024, and a 1.145 scenario for AI-optimized facilities is added. The central value and the F.4 reference inventory do not change.
+:::
+
+The value of 1.45 is a proxy, not a measurement of the serving facility[^2]. Documented scenarios are 1.09 for Google's measured fleet [@google2025environmental], 1.145 for AI-optimized facilities in LBNL's 2025 update [@lbnl2025update], 1.20 for a purpose-built AI facility [@oviedo2026joule] and 1.56 for the global data center average [@uptime2024survey]. The 1.09 scenario reduces the serving chain by approximately 25%.
 
 ## 5.5 Adopted Factors {#adopted-factors-1}
 
@@ -870,6 +874,7 @@ The model-development factor carries three principal systematic uncertainties: c
 | Idle at highly utilized fleet | 1.50 × 1.05 × 1.45 | −4.5% [@google2025environmental; @oviedo2026joule] |
 | Idle at low-utilization bound | 1.50 × 1.20 × 1.45 | +9% [@oviedo2026joule] |
 | PUE at measured hyperscaler fleet | 1.50 × 1.10 × 1.09 | −25% [@google2025environmental] |
+| PUE at AI-optimized facility, LBNL | 1.50 × 1.10 × 1.145 | −21% [@lbnl2025update] |
 | PUE at purpose-built AI facility | 1.50 × 1.10 × 1.20 | −17% [@oviedo2026joule] |
 | PUE at global average | 1.50 × 1.10 × 1.56 | +8% [@uptime2024survey] |
 | Data center networking included | ×1.14 | +14% [@oviedo2026joule; @epoch2025gb200] |
@@ -1183,7 +1188,7 @@ This register identifies the evidence supporting each input and distinguishes pr
 | Spheron Network (2026) | @spheron2026inference | Vendor publication | GPU utilization sensitivity range |
 | Carbon Trust (2026) | @carbontrust2026video | Expert-reviewed study | Materiality precedent; construction comparison |
 | Watershed (2026) | @watershed2026ai | Published framework | Default PUE; framework alignment; training share |
-| LBNL (2024) | @lbnl2024datacenter | Published | US PUE series |
+| LBNL (2024); LBNL 2025 update (2026) | @lbnl2024datacenter; @lbnl2025update | Published | Default PUE; US PUE series; AI-optimized facility scenario |
 | Uptime Institute (2024) | @uptime2024survey | Industry survey | Global PUE scenario |
 | Cornerstone Sustainability Data Initiative (2026) | @cornerstone2026egrid | EPA-method reconstruction | Rung-3 generation factor; grid gross loss rate |
 | Argonne National Laboratory, GREET (2025) | @argonne2025greet | Published LCA model | Upstream fuel factors |
@@ -1224,6 +1229,6 @@ This register identifies the evidence supporting each input and distinguishes pr
 
 [^1]:  Examples of hyperscaler-neocloud exposure evidence: [Microsoft Azure](https://www.bloomberg.com/news/articles/2025-11-04/microsoft-neocloud-deals-cross-60-billion-in-ai-spending-frenzy), [Google Cloud](https://www.forbes.com/sites/iainmartin/2026/09/03/a-tiny-startup-helping-google-take-on-nvidia-is-now-worth-18-billion/), [Amazon Web Services](https://finance.yahoo.com/technology/ai/articles/prediction-amazon-ceo-andy-jassy-104500880.html), [Meta](https://nebius.com/newsroom/nebius-signs-new-ai-infrastructure-agreement-with-meta), [Oracle](https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live)
 
-[^2]:  LBNL's series reaches approximately 1.43 in 2023, and its 2024 scenarios range from approximately 1.33 to 1.45 [@lbnl2024datacenter]. The adopted value is at the upper end of that range and keeps this calculation directly aligned with Watershed's framework.
+[^2]:  LBNL's 2025 update puts the US average at 1.45 for 2024 [@lbnl2025update]; its 2024 report placed 2023 at approximately 1.43 [@lbnl2024datacenter]. The adopted value matches the latest national average and keeps this calculation directly aligned with Watershed's framework. LBNL's lower value for AI-optimized facilities is not applied centrally because the facilities serving a given workload are not disclosed, and providers also use third-party capacity.
 
 [^3]: Every AI provider and hyperscaler has some documented exposure to behind-the-meter gas generation.
