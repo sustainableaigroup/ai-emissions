@@ -5,10 +5,10 @@ idle-low-utilization,sensitivity-scenarios,serving_chain_gpu_change,idle_uplift=
 pue-hyperscaler-fleet,sensitivity-scenarios,serving_chain_gpu_change,pue=1.09,,−25%,google2025environmental,Also quoted in §5.4
 pue-lbnl-ai-facility,sensitivity-scenarios,serving_chain_gpu_change,pue=1.145,,−21%,lbnl2025update,AI-optimized facilities
 pue-ai-facility,sensitivity-scenarios,serving_chain_gpu_change,pue=1.20,,−17%,oviedo2026joule,
-pue-global-average,sensitivity-scenarios,serving_chain_gpu_change,pue=1.56,,+8%,uptime2024survey,
+pue-global-average,sensitivity-scenarios,serving_chain_gpu_change,pue=1.52,,+5%,uptime2026survey,
 dc-networking,sensitivity-scenarios,serving_chain_gpu_change,dc_networking_uplift=1.14,,+14%,oviedo2026joule;epoch2025gb200,
 life-6-years,sensitivity-scenarios,worked_example_inventory_change,service_life_years=6,,~−4%,,Embodied intensity halved
-compounded-upper-bound,sensitivity-scenarios,serving_chain_gpu_change,host_uplift_gpu=1.82;idle_uplift=1.20;pue=1.56;dc_networking_uplift=1.14,,+62%,,Stress case
+compounded-upper-bound,sensitivity-scenarios,serving_chain_gpu_change,host_uplift_gpu=1.82;idle_uplift=1.20;pue=1.52;dc_networking_uplift=1.14,,+58%,,Stress case
 embodied-power-22,average-accelerator-power,embodied_gpu,gpu_avg_power_share=0.22,,164 g/kWh,spheron2026inference,
 embodied-power-68,average-accelerator-power,embodied_gpu,gpu_avg_power_share=0.68,,53 g/kWh,spheron2026inference,
 embodied-power-100,average-accelerator-power,embodied_gpu,gpu_avg_power_share=1.0,,36 g/kWh,,Structural floor

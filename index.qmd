@@ -485,7 +485,11 @@ Hyperscaler fleet-average PUE values do not include third-party data centers. Th
 The default PUE of 1.45 is now sourced to LBNL's 2025 update, which puts the US average at 1.45 for 2024, and a 1.145 scenario for AI-optimized facilities is added. The central value and the F.4 reference inventory do not change.
 :::
 
-The value of 1.45 is a proxy, not a measurement of the serving facility[^2]. Documented scenarios are 1.09 for Google's measured fleet [@google2025environmental], 1.145 for AI-optimized facilities in LBNL's 2025 update [@lbnl2025update], 1.20 for a purpose-built AI facility [@oviedo2026joule] and 1.56 for the global data center average [@uptime2024survey]. The 1.09 scenario reduces the serving chain by approximately 25%.
+::: {.change #C1226-10 type="data" from="0926" anchor="power-usage-effectiveness"}
+The global-average PUE scenario moves from 1.56 to 1.52 with Uptime Institute's 2026 survey, and the compounded upper bound in §11.3 from +62% to +58%. The central value and the F.4 reference inventory do not change.
+:::
+
+The value of 1.45 is a proxy, not a measurement of the serving facility[^2]. Documented scenarios are 1.09 for Google's measured fleet [@google2025environmental], 1.145 for AI-optimized facilities in LBNL's 2025 update [@lbnl2025update], 1.20 for a purpose-built AI facility [@oviedo2026joule] and 1.52 for the global data center average, or 1.36 when weighted by facility capacity [@uptime2026survey; @uptime2026pue]. The 1.09 scenario reduces the serving chain by approximately 25%.
 
 ## 5.5 Adopted Factors {#adopted-factors-1}
 
@@ -876,13 +880,13 @@ The model-development factor carries three principal systematic uncertainties: c
 | PUE at measured hyperscaler fleet | 1.50 × 1.10 × 1.09 | −25% [@google2025environmental] |
 | PUE at AI-optimized facility, LBNL | 1.50 × 1.10 × 1.145 | −21% [@lbnl2025update] |
 | PUE at purpose-built AI facility | 1.50 × 1.10 × 1.20 | −17% [@oviedo2026joule] |
-| PUE at global average | 1.50 × 1.10 × 1.56 | +8% [@uptime2024survey] |
+| PUE at global average | 1.50 × 1.10 × 1.52 | +5% [@uptime2026survey] |
 | Data center networking included | ×1.14 | +14% [@oviedo2026joule; @epoch2025gb200] |
 | Hardware life of 6 years | Embodied intensity halved | ~−4% of inventory footprint |
 | Grid losses excluded (transmission-connected assumption) | CI × (1 − 0.044) | −4.4% of operational emissions at rungs 1 to 3 |
 | Development ratio, free-tier compute counted as serving | d = 1.0 | −22% of inventory footprint [@anthropic2026s1a] |
 | Development ratio, unaudited 2026 interim | d = 2.9 | +48% of inventory footprint [@anthropic2026s1a] |
-| Compounded upper bound | 1.82 × 1.20 × 1.56 × 1.14 | +62% |
+| Compounded upper bound | 1.82 × 1.20 × 1.52 × 1.14 | +58% |
 : Sensitivity of the GPU serving chain, embodied emissions and the development ratio. {#tbl-sensitivity-of-the-gpu-serving-chain-and-related-embod}
 
 The compounded upper bound assumes that several independent factor selections are simultaneously wrong in the same direction – as such, it is a stress case, not an expected outcome.
@@ -1189,7 +1193,7 @@ This register identifies the evidence supporting each input and distinguishes pr
 | Carbon Trust (2026) | @carbontrust2026video | Expert-reviewed study | Materiality precedent; construction comparison |
 | Watershed (2026) | @watershed2026ai | Published framework | Default PUE; framework alignment; training share |
 | LBNL (2024); LBNL 2025 update (2026) | @lbnl2024datacenter; @lbnl2025update | Published | Default PUE; US PUE series; AI-optimized facility scenario |
-| Uptime Institute (2024) | @uptime2024survey | Industry survey | Global PUE scenario |
+| Uptime Institute (2026) | @uptime2026survey; @uptime2026pue | Industry survey | Global PUE scenario |
 | Cornerstone Sustainability Data Initiative (2026) | @cornerstone2026egrid | EPA-method reconstruction | Rung-3 generation factor; grid gross loss rate |
 | Argonne National Laboratory, GREET (2025) | @argonne2025greet | Published LCA model | Upstream fuel factors |
 | Guidi et al. (2024) | @guidi2024datacenter | Published study | Data center grid-intensity comparison |
