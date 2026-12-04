@@ -5,9 +5,10 @@ idle_uplift,1.10,x,×1.10,Serving accelerator energy,idle-and-provisioned-capaci
 dev_idle_uplift,1.00,x,,Development accelerator energy,application-in-the-calculation;calculation-steps,,The idle uplift does not apply to development energy
 pue,1.45,x,**1.45**,Facility energy (PUE rung 3),power-usage-effectiveness;adopted-factors;adopted-factors-1;calculation-steps;application-in-the-calculation;sensitivity-scenarios,watershed2026ai;lbnl2024datacenter,No current provider disclosure meets rungs 1-2
 dc_networking_uplift,1.00,x,,Facility energy,sensitivity-scenarios,oviedo2026joule;epoch2025gb200,Excluded from the central calculation; ×1.14 sensitivity case
-grid_ci_rung3,410,gCO2e/kWh,0.41,Facility energy at grid rung 3,default-grid-factor;data-hierarchy;adopted-factors;worked-example,cornerstone2026egrid;alvarez2018methane,Generation plus upstream; shown in the text in kgCO2e/kWh
+grid_ci_rung3,429,gCO2e/kWh,0.43,Facility energy at grid rung 3,default-grid-factor;data-hierarchy;adopted-factors;worked-example,cornerstone2026egrid;alvarez2018methane,(generation + upstream) ÷ (1 − grid gross loss); shown in the text in kgCO2e/kWh
 grid_ci_rung3_generation,341,gCO2e/kWh,0.341,Component of grid_ci_rung3,default-grid-factor,cornerstone2026egrid,eGRID2024 US national CO2e total output rate
 grid_ci_rung3_upstream,69,gCO2e/kWh,0.069,Component of grid_ci_rung3,default-grid-factor,alvarez2018methane;argonne2025greet,Upstream fuel supply
+grid_gross_loss,0.044,fraction,4.4%,"Grid factors at rungs 1-3, including licensee regional factors",default-grid-factor;data-hierarchy;included-sources;calculation-steps;sensitivity-scenarios,cornerstone2026egrid,eGRID2024 US grid gross loss; one national rate at every grid rung (decided 3 Dec 2026)
 grid_ci_rung4,636,gCO2e/kWh,0.636,Facility energy at grid rung 4,behind-the-meter-generation;data-hierarchy;adopted-factors,holbrook2026behindthemeter;odonoughue2014harmonization;alvarez2018methane,CAIEC-0926 value (640) less the methane correction (C1226-02); technology factors and sensitivities from the model
 methane_leakage_rate,0.023,fraction,2.3%,Upstream natural gas,behind-the-meter-generation;default-grid-factor,alvarez2018methane,
 gwp100_ch4,29.8,x,CH₄ 29.8,Fossil methane: upstream supply-chain leakage,behind-the-meter-generation;default-grid-factor,ipcc2021ar6ch7;ghgprotocol_gwp,AR6 fossil value

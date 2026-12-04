@@ -363,6 +363,9 @@ def scenario_value(d, s):
         return embodied_derived(S, m.replace("embodied_", "") + "-served")[0], False
     if m == "embodied_gpu_change":
         return 100 * (embodied_derived(S, "gpu-served")[0] / embodied_derived(P, "gpu-served")[0] - 1), True
+    if m == "grid_rung3_change":    # grid factor rebuilt from its components and loss rate
+        rebuilt = lambda X: (X["grid_ci_rung3_generation"] + X["grid_ci_rung3_upstream"]) / (1 - X.get("grid_gross_loss", 0))
+        return 100 * (rebuilt(S) / rebuilt(P) - 1), True
     if m == "btm_factor":           # kgCO2e/kWh: the published central plus the modelled change
         return (P["grid_ci_rung4"] + btm_fleet(S, d, shares) - btm_fleet(P, d)) / 1000, False
     if m == "btm_reference_turbine":

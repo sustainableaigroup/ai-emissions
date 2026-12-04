@@ -16,14 +16,14 @@ btm_other_upstream_kgco2e_per_mmbtu,3.989009,3.989,,no
 btm_reference_turbine_at_calibration_gco2e_per_kwh,669.887063,670 gCO₂e/kWh,behind-the-meter-generation,yes
 worked_example_development_energy_mwh,128.48,128.5 MWh,worked-example,yes
 worked_example_facility_energy_mwh,471.56175,471.6 MWh,worked-example,yes
-worked_example_operational_t,193.340317,193.3 tCO₂e,worked-example,yes
+worked_example_operational_t,202.299991,202.3 tCO₂e,worked-example,yes
 worked_example_construction_t,3.300932,3.3 tCO₂e,worked-example,yes
 worked_example_embodied_t,18.7902,18.8 tCO₂e,worked-example,yes
-worked_example_inventory_t,215.43145,215.4 tCO₂e,worked-example,yes
-worked_example_development_t,128.091348,128.1 tCO₂e,worked-example,yes
-worked_example_inference_t,87.340102,87.3 tCO₂e,worked-example,yes
-worked_example_inventory_to_inference,2.466581,2.47,worked-example,yes
-worked_example_development_share_pct,59.458054,59%,worked-example,yes
+worked_example_inventory_t,224.391123,224.4 tCO₂e,worked-example,yes
+worked_example_development_t,133.400784,133.4 tCO₂e,worked-example,yes
+worked_example_inference_t,90.990339,91.0 tCO₂e,worked-example,yes
+worked_example_inventory_to_inference,2.466098,2.47,worked-example,yes
+worked_example_development_share_pct,59.450116,59%,worked-example,yes
 reference_inventory_gpu_inventory_t,401.00175,401.0,f.4-reference-inventory,no
 reference_inventory_gpu_inference_t,162.83775,162.8,f.4-reference-inventory,no
 reference_inventory_gpu_development_t,238.164,238.2,f.4-reference-inventory,no

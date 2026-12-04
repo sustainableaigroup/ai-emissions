@@ -255,7 +255,7 @@ The table below lists the central factors used at each stage of the calculation.
 | Idle and provisioned capacity, i | ×1.10 | ×1.10 | Production measurement | 5.3 |
 | Power usage effectiveness, p | ×1.45 | ×1.45 | Default proxy | 5.4 |
 | Combined serving uplift, h × i × p | ×2.39 | ×2.28 | Calculated | 5.5 |
-| Grid carbon intensity, CI | 0.41 kgCO₂e/kWh | 0.41 kgCO₂e/kWh | US lifecycle average | 6 |
+| Grid carbon intensity, CI | 0.43 kgCO₂e/kWh | 0.43 kgCO₂e/kWh | US lifecycle average, including grid losses | 6 |
 | Behind-the-meter override | 0.64 kgCO₂e/kWh | 0.64 kgCO₂e/kWh | Modelled lifecycle gas generation | 6.4 |
 | Embodied IT intensity, I_emb | 90 gCO₂e/kWh | 145 gCO₂e/kWh | Per kWh of accelerator energy | 7 |
 | Data center construction, k_c | 7 gCO₂e/kWh | 7 gCO₂e/kWh | Per kWh of facility electricity | 8 |
@@ -317,6 +317,7 @@ Factors that vary by serving hardware are assigned to a hardware class: **TPU-se
 | Model development | Development ratio d applied to serving accelerator energy | 9 |
 | Embodied IT hardware | Accelerator, host tray and distribution, amortized | 7 |
 | Data center construction | 7 gCO₂e/kWh of facility electricity [@schneider2025tpulca] | 8 |
+| Grid transmission and distribution losses | Grid factors at rungs 1–3 divided by (1 − 4.4%) [@cornerstone2026egrid] | 6.3 |
 : Sources included in the system boundary. {#tbl-sources-included-in-the-system-boundary tbl-colwidths="[46,50,4]"}
 
 ## 2.4 Excluded Sources {#excluded-sources}
@@ -519,9 +520,9 @@ Request-level serving location and electricity supply are generally unavailable 
 
 | Rung | Basis |
 | :---- | :---- |
-| 1\. Preferred | Region-specific grid factor where serving region is disclosed |
-| 2\. Fallback | Provider-disclosed fleet-average emissions factor |
-| 3\. Default | **0.41 kgCO₂e/kWh** lifecycle: eGRID2024 US national CO₂e total output rate plus upstream fuel supply [@cornerstone2026egrid; @alvarez2018methane] |
+| 1\. Preferred | Region-specific grid factor where serving region is disclosed, grossed up by the national grid loss rate unless the factor already includes losses |
+| 2\. Fallback | Provider-disclosed fleet-average emissions factor, grossed up by the national grid loss rate unless the factor already includes losses |
+| 3\. Default | **0.43 kgCO₂e/kWh** lifecycle: eGRID2024 US national CO₂e total output rate plus upstream fuel supply, including grid losses [@cornerstone2026egrid; @alvarez2018methane] |
 | 4\. Behind-the-meter override | **0.64 kgCO₂e/kWh** lifecycle natural-gas generation, blended across the US behind-the-meter technology mix, where documented exposure exists and actual generation data are unavailable [@holbrook2026behindthemeter; @odonoughue2014harmonization; @alvarez2018methane] |
 : Hierarchy for selecting the electricity carbon-intensity factor. {#tbl-hierarchy-for-selecting-the-electricity-carbon-intensi tbl-colwidths="[15,85]"}
 
@@ -535,11 +536,17 @@ All factors are stated on a lifecycle basis. The customer reports these emission
 
 Grid factors at rungs 1 to 3 have two components: the generation component is the eGRID CO₂e total output rate for the applicable region, and the upstream component is the fossil heat input per MWh of net generation in that region, derived from eGRID fuel-specific output and input emission rates and resource mix, multiplied by a fuel-specific upstream intensity. Natural gas uses 16.7 kgCO₂e/GJ, an author calculation combining supply-chain methane at the 2.3% leakage rate [@alvarez2018methane], converted at the AR6 GWP100 value for fossil methane because supply-chain methane is a fugitive emission [@ipcc2021ar6ch7; @ghgprotocol_gwp], with non-methane upstream emissions [@argonne2025greet]. Coal uses 6.0 kgCO₂e/GJ and oil 12.0 kgCO₂e/GJ [@argonne2025greet]. Upstream emissions of non-fossil generation are below the §2.4 threshold and are excluded.
 
-Applied to eGRID2024 national data, fossil heat input is 3.47 GJ/MWh of gas, 1.72 GJ/MWh of coal and 0.06 GJ/MWh of oil. The upstream component is 0.069 kgCO₂e/kWh and the rung-3 default is:
+::: {.change #C1226-03 type="method" from="0926" anchor="default-grid-factor"}
+Grid factors at rungs 1 to 3 now include transmission and distribution losses, at the eGRID2024 US grid gross loss rate of 4.4%. The rung-3 default rises from 0.41 to 0.43 kgCO₂e/kWh, and operational emissions at rungs 1 to 3 rise by 4.6%. Rung 4, which applies to every provider in this version, does not change, so the F.4 reference inventory does not change.
+:::
 
-$$CI=0.341_{\text{generation}}+0.069_{\text{upstream}}=0.41\ \mathrm{kgCO_2e/kWh}$$
+Applied to eGRID2024 national data, fossil heat input is 3.47 GJ/MWh of gas, 1.72 GJ/MWh of coal and 0.06 GJ/MWh of oil. The upstream component is 0.069 kgCO₂e/kWh.
 
-The generation component is the eGRID2024 US national CO₂e output rate, reconstructed using EPA's published eGRID methodology and 2024 inputs [@cornerstone2026egrid]. Transmission and distribution losses are not added, as large data centers connect at transmission voltage, where losses are below the grid-average rate; this is a simplifying assumption. US data centers are disproportionately located in regions with above-average grid carbon intensity, so the national default may understate actual serving emissions [@guidi2024datacenter].
+Grid factors at rungs 1 to 3 include transmission and distribution losses. The factor is divided by (1 − GGL), where GGL is the eGRID2024 US grid gross loss rate of 4.4% [@cornerstone2026egrid]. The rung-3 default is:
+
+$$CI=\frac{0.341_{\text{generation}}+0.069_{\text{upstream}}}{1-0.044}=0.43\ \mathrm{kgCO_2e/kWh}$$
+
+The generation component is the eGRID2024 US national CO₂e output rate, reconstructed using EPA's published eGRID methodology and 2024 inputs [@cornerstone2026egrid]. The national loss rate applies at every grid rung, including region-specific factors at rung 1, because published regional loss rates differ in scope and most include distribution losses that transmission-connected facilities do not incur. Large AI data centers typically connect at transmission voltage and bypass distribution losses, so the grid-average rate is likely to overstate losses for these facilities. A factor that already includes losses is not grossed up again. Rung 4 generation is on site or dedicated and carries no grid losses. US data centers are disproportionately located in regions with above-average grid carbon intensity, so the national default may understate actual serving emissions [@guidi2024datacenter].
 
 ## 6.4 Behind-the-Meter Generation {#behind-the-meter-generation}
 
@@ -759,7 +766,7 @@ Except for reporting-period activity data, factors are fixed and versioned throu
 1. **Serving accelerator energy:** $E_{\mathrm{acc}}=\sum_m [T_{\mathrm{in}}(m)\bar e_{\mathrm{in}}(m)+T_c(m)r(m)\bar e_{\mathrm{in}}(m)+T_{\mathrm{out}}(m)\bar e_{\mathrm{out}}(m)]$.
 2. **Development accelerator energy:** $E_{\mathrm{dev}}=\sum_v d(v)E_{\mathrm{acc}}(v)$, with default $d=1.6$.
 3. **Facility energy:** $E_{\mathrm{fac}}=E_{\mathrm{acc}}\times h\times1.10\times1.45+E_{\mathrm{dev}}\times h\times1.45$, where $h=1.50$ for GPU-served and $h=1.43$ for TPU-served models.
-4. **Operational emissions:** $Op=E_{\mathrm{fac}}\times CI$, recording the provider's grid-factor rung.
+4. **Operational emissions:** $Op=E_{\mathrm{fac}}\times CI$, recording the provider's grid-factor rung. CI includes grid losses at rungs 1 to 3.
 5. **Construction:** $Con=E_{\mathrm{fac}}\times0.007\,\mathrm{kgCO_2e/kWh}$.
 6. **Embodied IT:** $Emb=(E_{\mathrm{acc}}+E_{\mathrm{dev}})\times I_{\mathrm{emb}}$, with $I_{\mathrm{emb}}=0.090$ for GPU-served and $0.145\,\mathrm{kgCO_2e/kWh}$ for TPU-served models.
 7. **Reported emissions:** $Op+Con+Emb$.
@@ -768,19 +775,19 @@ Market-based emissions are calculated and reported alongside the location-based 
 
 ## 10.2 Worked Example {#worked-example}
 
-Assume serving accelerator energy of 80.3 MWh, GPU-served hardware, the rung-3 grid factor of 0.41 kgCO₂e/kWh and d = 1.6.
+Assume serving accelerator energy of 80.3 MWh, GPU-served hardware, the rung-3 grid factor of 0.43 kgCO₂e/kWh (0.429 before rounding) and d = 1.6.
 
 
 | Term | Calculation | Result |
 | :---- | :---- | ----: |
 | Development accelerator energy | 80.3 MWh × 1.6 | 128.5 MWh |
 | Facility energy | 80.3 × 2.3925 + 128.48 × 2.175 | 471.6 MWh |
-| Operational emissions, location-based | 471.6 MWh × 0.41 kg/kWh | 193.3 tCO₂e |
+| Operational emissions, location-based | 471.6 MWh × 0.429 kg/kWh | 202.3 tCO₂e |
 | Data center construction | 471.6 MWh × 7 g/kWh | 3.3 tCO₂e |
 | Embodied IT | 208.8 MWh × 90 g/kWh | 18.8 tCO₂e |
-| **Inventory footprint, location-based** |  | **215.4 tCO₂e** |
-| Of which model development |  | 128.1 tCO₂e |
-| **Inference footprint, location-based** | Serving component only | **87.3 tCO₂e** |
+| **Inventory footprint, location-based** |  | **224.4 tCO₂e** |
+| Of which model development |  | 133.4 tCO₂e |
+| **Inference footprint, location-based** | Serving component only | **91.0 tCO₂e** |
 : Worked example of the assembled inventory calculation. {#tbl-worked-example-of-the-assembled-inventory-calculation}
 
 
@@ -788,7 +795,7 @@ Assume serving accelerator energy of 80.3 MWh, GPU-served hardware, the rung-3 g
 ![Worked-example emissions shown by inventory boundary and by emission source. The two decompositions are complementary; model development is included within operational, embodied and construction totals.](assets/fig-emissions-breakdown.svg){#fig-emissions-breakdown width=100%}
 
 ::: {.callout-important title="Key finding" icon=false}
-In the worked example, the inventory footprint is 215.4 tCO₂e, 2.47 times the inference footprint. Model development contributes 128.1 tCO₂e, or 59%. Embodied IT and construction together contribute approximately 10%.
+In the worked example, the inventory footprint is 224.4 tCO₂e, 2.47 times the inference footprint. Model development contributes 133.4 tCO₂e, or 59%. Embodied IT and construction together contribute approximately 10%.
 :::
 
 ## 10.3 Boundary Integrity Checks {#boundary-integrity-checks}
@@ -859,6 +866,7 @@ The model-development factor carries three principal systematic uncertainties: c
 | PUE at global average | 1.50 × 1.10 × 1.56 | +8% [@uptime2024survey] |
 | Data center networking included | ×1.14 | +14% [@oviedo2026joule; @epoch2025gb200] |
 | Hardware life of 6 years | Embodied intensity halved | ~−4% of inventory footprint |
+| Grid losses excluded (transmission-connected assumption) | CI × (1 − 0.044) | −4.4% of operational emissions at rungs 1 to 3 |
 | Development ratio, free-tier compute counted as serving | d = 1.0 | −22% of inventory footprint [@anthropic2026s1a] |
 | Development ratio, unaudited 2026 interim | d = 2.9 | +48% of inventory footprint [@anthropic2026s1a] |
 | Compounded upper bound | 1.82 × 1.20 × 1.56 × 1.14 | +62% |
@@ -1131,6 +1139,7 @@ Energy is expressed in kWh, emissions in kgCO₂e and power in W unless otherwis
 | p | Power usage effectiveness | 5.4 |
 | E_fac | Facility energy | 5, 10 |
 | CI | Electricity carbon intensity, kgCO₂e/kWh | 6 |
+| GGL | Grid gross loss rate, the share of generated electricity lost in transmission and distribution | 6.3 |
 | k_c | Data center construction intensity, kgCO₂e/kWh of facility electricity | 8 |
 | M | Embodied carbon of a serving machine, kgCO₂e | 7 |
 | L | Hardware service life, years | 7 |
@@ -1168,7 +1177,7 @@ This register identifies the evidence supporting each input and distinguishes pr
 | Watershed (2026) | @watershed2026ai | Published framework | Default PUE; framework alignment; training share |
 | LBNL (2024) | @lbnl2024datacenter | Published | US PUE series |
 | Uptime Institute (2024) | @uptime2024survey | Industry survey | Global PUE scenario |
-| Cornerstone Sustainability Data Initiative (2026) | @cornerstone2026egrid | EPA-method reconstruction | Rung-3 generation factor |
+| Cornerstone Sustainability Data Initiative (2026) | @cornerstone2026egrid | EPA-method reconstruction | Rung-3 generation factor; grid gross loss rate |
 | Argonne National Laboratory, GREET (2025) | @argonne2025greet | Published LCA model | Upstream fuel factors |
 | Guidi et al. (2024) | @guidi2024datacenter | Published study | Data center grid-intensity comparison |
 | SemiAnalysis, Holbrook et al. (2026) | @holbrook2026behindthemeter | Analyst publication | Behind-the-meter technology mix |
