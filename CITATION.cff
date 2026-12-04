@@ -12,8 +12,8 @@ authors:
     given-names: Sasha
     affiliation: Sustainable AI Group
 doi: 10.5281/zenodo.24438875
-version: CAIEC-0926
-date-released: 2026-09-29
+version: CAIEC-1226
+date-released: 2026-12-04
 license: CC-BY-4.0
 url: "https://reports.sustainableaigroup.com/ai-emissions/0926/"
 repository-code: "https://github.com/sustainableaigroup/ai-emissions"
@@ -31,6 +31,6 @@ preferred-citation:
     name: Sustainable AI Group
   year: 2026
   month: 9
-  version: CAIEC-0926
+  version: CAIEC-1226
   doi: 10.5281/zenodo.24438875
   url: "https://reports.sustainableaigroup.com/ai-emissions/0926/"

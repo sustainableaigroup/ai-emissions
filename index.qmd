@@ -2,14 +2,13 @@
 pagetitle: "Closed AI Emissions Calculation"
 
 # TEMPLATE: update only this block for each new report.
-# RELEASE DRAFT: confirm date before release (see VERSIONING.md).
 report:
   type: "COMPANION TO CLEER TECHNICAL REPORT"
   title: "Closed AI Emissions Calculation"
   subtitle: "Converting CLEER accelerator energy into greenhouse gas emissions for enterprise use of closed AI models"
   authors: "By Boris Gamazaychikov, Nidhal Jegham, and Sasha Luccioni"
   version: "CAIEC-1226"
-  date: "DECEMBER 2026"
+  date: "4 DECEMBER 2026"
   pdf-file: "CAIEC-1226.pdf"
   permalink: "https://reports.sustainableaigroup.com/ai-emissions/1226/"
   cite-month: "dec"

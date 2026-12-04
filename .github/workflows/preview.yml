@@ -1,0 +1,80 @@
+name: Preview site and PDF
+
+# Renders the report exactly as the deploy workflow does, without publishing.
+# Runs on pull requests into main or a release branch, or by hand from the
+# Actions tab. Two downloads appear on the run's summary page:
+#   CAIEC-pdf       the PDF alone
+#   site-preview    the whole versioned site, laid out under ai-emissions/
+#                   as on the live server. Unzip it, run
+#                   `python3 -m http.server 8000` in the unzipped folder and
+#                   open http://localhost:8000/ai-emissions/
+
+on:
+  pull_request:
+    branches:
+      - main
+      - "release/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      # Same pinned version as the deploy workflow.
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.19
+
+      - name: Verify archived versions are unchanged
+        run: |
+          set -euo pipefail
+          for d in archive/*/; do
+            echo "Checking ${d}"
+            (cd "$d" && sha256sum --check --quiet SHA256SUMS)
+          done
+
+      - name: Render current version
+        run: quarto render
+
+      - name: Assemble versioned site as on the live server
+        run: |
+          set -euo pipefail
+          rm -rf docs/archive
+          latest=$(jq -r '.latest' versions.json)
+          for d in archive/*/; do
+            v=$(basename "$d")
+            cp -R "$d" "docs/${v}"
+          done
+          if [ ! -d "docs/${latest}" ]; then
+            mkdir "docs/${latest}"
+            (cd docs && find . -mindepth 1 -maxdepth 1 ! -name "${latest}" ! -regex './[0-9][0-9][0-9][0-9]' \
+              -exec cp -R {} "${latest}/" \;)
+          fi
+          mkdir -p preview
+          mv docs preview/ai-emissions
+          echo "Latest: ${latest}"
+          ls preview/ai-emissions
+
+      - name: Upload the PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: CAIEC-pdf
+          path: preview/ai-emissions/*.pdf
+          if-no-files-found: error
+
+      - name: Upload the site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: preview
