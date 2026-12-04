@@ -351,7 +351,7 @@ def scenario_value(d, s):
     P, m = d["P"], s["measure"]
     if not s["changes"]:
         return None, False
-    S, shares = apply_changes(d, s["changes"])
+    S, shares = apply_changes(d, "" if s["changes"] == "-" else s["changes"])   # "-": the central inputs
     if m == "serving_chain_gpu_change":
         return 100 * (serving_chain_gpu(S) / serving_chain_gpu(P) - 1), True
     if m in ("worked_example_inventory_change", "reference_inventory_change"):

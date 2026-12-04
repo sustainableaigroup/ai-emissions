@@ -533,7 +533,7 @@ Both location-based and market-based emissions are reported. Location-based emis
 
 All factors are stated on a lifecycle basis. The customer reports these emissions under Scope 3 Category 1, which covers the cradle-to-gate emissions of a purchased service. Upstream emissions of US grid electricity exceed the 1% threshold in §2.4 and are included.
 
-Grid factors at rungs 1 to 3 have two components: the generation component is the eGRID CO₂e total output rate for the applicable region, and the upstream component is the fossil heat input per MWh of net generation in that region, derived from eGRID fuel-specific output and input emission rates and resource mix, multiplied by a fuel-specific upstream intensity. Natural gas uses 16.7 kgCO₂e/GJ, an author calculation combining supply-chain methane at the 2.3% leakage rate [@alvarez2018methane], converted at the AR6 GWP100 value [@ipcc2021ar6ch7], with non-methane upstream emissions [@argonne2025greet]. Coal uses 6.0 kgCO₂e/GJ and oil 12.0 kgCO₂e/GJ [@argonne2025greet]. Upstream emissions of non-fossil generation are below the §2.4 threshold and are excluded.
+Grid factors at rungs 1 to 3 have two components: the generation component is the eGRID CO₂e total output rate for the applicable region, and the upstream component is the fossil heat input per MWh of net generation in that region, derived from eGRID fuel-specific output and input emission rates and resource mix, multiplied by a fuel-specific upstream intensity. Natural gas uses 16.7 kgCO₂e/GJ, an author calculation combining supply-chain methane at the 2.3% leakage rate [@alvarez2018methane], converted at the AR6 GWP100 value for fossil methane because supply-chain methane is a fugitive emission [@ipcc2021ar6ch7; @ghgprotocol_gwp], with non-methane upstream emissions [@argonne2025greet]. Coal uses 6.0 kgCO₂e/GJ and oil 12.0 kgCO₂e/GJ [@argonne2025greet]. Upstream emissions of non-fossil generation are below the §2.4 threshold and are excluded.
 
 Applied to eGRID2024 national data, fossil heat input is 3.47 GJ/MWh of gas, 1.72 GJ/MWh of coal and 0.06 GJ/MWh of oil. The upstream component is 0.069 kgCO₂e/kWh and the rung-3 default is:
 
@@ -547,9 +547,13 @@ A grid-average factor is not representative where the electricity serving a faci
 
 The share of provider load served behind the meter is not inferred. Where exposure is documented and no load share is available, rung 4 is applied unblended at provider level as the conservative fallback. Because conservatism is applied at this step, the rung-4 factor is set as a central estimate, not an upper bound.
 
-The factor includes combustion CO₂, combustion CH₄ and N₂O, upstream methane leakage, other upstream supply chain emissions and plant infrastructure. Methane and nitrous oxide are converted using 100-year global warming potentials from the IPCC Sixth Assessment Report (CH₄ 29.8, N₂O 273), the basis required by the GHG Protocol [@ipcc2021ar6ch7; @ghgprotocol_gwp].
+::: {.change #C1226-02 type="data" from="0926" anchor="behind-the-meter-generation"}
+Methane from combustion, including engine slip, is converted at the AR6 non-fossil GWP (27.0) instead of the fossil value (29.8), which counted the carbon in slipped methane twice. The rung-4 factor falls from 0.640 to 0.636 kgCO₂e/kWh and the reciprocating engine factor from 0.73 to 0.72. The F.4 reference inventory falls by 0.6%.
+:::
 
-Heat rates are derived from rated manufacturer efficiencies on a lower heating value (LHV) basis and converted to higher heating value (LHV/HHV = 0.901). Combustion CO₂ is 53.06 kgCO₂/MMBtu [@epa_40cfr98_c1]. Combustion CH₄ and N₂O for turbines, and methane slip from lean-burn reciprocating engines, follow EPA AP-42 Tables 3.1-2a and 3.2-2 [@epa_ap42]. Upstream methane is calculated at the measured national supply chain leakage rate of 2.3% [@alvarez2018methane]. Other upstream emissions are calibrated so that a combustion turbine at 33% HHV efficiency and 1.3% leakage reproduces the harmonized lifecycle median of 670 gCO₂e/kWh [@odonoughue2014harmonization].
+The factor includes combustion CO₂, combustion CH₄ and N₂O, upstream methane leakage, other upstream supply chain emissions and plant infrastructure. Gases are converted using 100-year global warming potentials from the IPCC Sixth Assessment Report, as recommended by the GHG Protocol [@ipcc2021ar6ch7; @ghgprotocol_gwp]. Upstream methane leakage is a fugitive emission of fossil methane and uses the fossil value (CH₄ 29.8). Combustion CH₄, including methane slip, uses the non-fossil value (CH₄ 27.0), because the carbon in unburned fuel is already counted in combustion CO₂. N₂O uses 273.
+
+Heat rates are derived from rated manufacturer efficiencies on a lower heating value (LHV) basis and converted to higher heating value (LHV/HHV = 0.901). Combustion CO₂ is 53.06 kgCO₂/MMBtu [@epa_40cfr98_c1]. Combustion CH₄ and N₂O for turbines (8.6 × 10⁻³ and 3.0 × 10⁻³ lb/MMBtu), and methane slip from four-stroke lean-burn reciprocating engines (1.25 lb/MMBtu), follow EPA AP-42 Tables 3.1-2a and 3.2-2 [@epa_ap42]. Upstream methane is calculated at the measured national supply chain leakage rate of 2.3% [@alvarez2018methane]. Other upstream emissions are calibrated so that a combustion turbine at 33% HHV efficiency and 1.3% leakage reproduces the harmonized lifecycle median of 670 gCO₂e/kWh [@odonoughue2014harmonization]. The calibration keeps the values it was set with in CAIEC-0926; with the methane values above, the same turbine gives 670 gCO₂e/kWh to the nearest gram.
 
 The factor is blended across the technology mix of binding behind-the-meter generation orders for US AI data centers, approximately 75 GW as of Q3 2026\. Steam turbines are treated as the bottoming cycle of combined-cycle blocks, and undisclosed capacity is assigned the fleet average [@holbrook2026behindthemeter].
 
@@ -557,18 +561,18 @@ The factor is blended across the technology mix of binding behind-the-meter gene
 | Technology | LHV efficiency | Emission factor kgCO₂e/kWh | Share of generation |
 | :---- | :---- | :---- | :---- |
 | Gas turbines, simple cycle | 38% | 0.70 | 35.3% |
-| Reciprocating engines | 45% | 0.73 | 32.3% |
+| Reciprocating engines | 45% | 0.72 | 32.3% |
 | Combined cycle (gas turbine and steam) | 55% | 0.49 | 26.0% |
 | Solid oxide fuel cells | 54% | 0.49 | 5.1% |
 | Other or undisclosed | Fleet average | 0.64 | 1.3% |
 | **Fleet blended** | **—** | **0.64** | **100.0%** |
-: Behind-the-meter technology mix and emission factors. {#tbl-behind-the-meter-technology-mix-and-emission-factors tbl-colwidths="[30,25,30,15]"}
+: Behind-the-meter technology mix and emission factors. The fleet-blended factor used in the calculation is 0.636 kgCO₂e/kWh before rounding. {#tbl-behind-the-meter-technology-mix-and-emission-factors tbl-colwidths="[30,25,30,15]"}
 
 The same method applied to a combustion turbine at 33% HHV efficiency yields 0.73 kgCO₂e/kWh at 2.3% leakage, consistent with the leakage-adjusted harmonized estimate. The difference between the two factors reflects the higher-efficiency combined-cycle and fuel cell capacity in the current behind-the-meter mix.
 
-At the EPA inventory-implied leakage rate of 1.4%, the factor is 0.60 kgCO₂e/kWh [@alvarez2018methane]. At the 2.43% weighted average from aerial measurement of six US production regions, it is 0.65 kgCO₂e/kWh [@sherwin2024methane]. At 3.7% Permian Basin leakage, it is 0.71 kgCO₂e/kWh [@zhang2020permian]. Excluding reciprocating engine methane slip reduces the factor to 0.60 kgCO₂e/kWh. On a 20-year GWP basis, reported for context only, the factor is 0.92 kgCO₂e/kWh.
+At the EPA inventory-implied leakage rate of 1.4%, the factor is 0.59 kgCO₂e/kWh [@alvarez2018methane]. At the 2.43% weighted average from aerial measurement of six US production regions, it is 0.64 kgCO₂e/kWh [@sherwin2024methane]. At 3.7% Permian Basin leakage, it is 0.71 kgCO₂e/kWh [@zhang2020permian]. Excluding reciprocating engine methane slip reduces the factor to 0.59 kgCO₂e/kWh. On a 20-year GWP basis (CH₄ 82.5 fossil and 79.7 non-fossil), reported for context only, the factor is 0.91 kgCO₂e/kWh.
 
-Rated efficiencies are used because they are published and verifiable. Islanded plants hold spinning reserves and follow rapid AI load fluctuations, which lowers operating efficiency below rated values [@holbrook2026behindthemeter]. A 5% relative efficiency loss would raise the factor to 0.68 kgCO₂e/kWh, so the adopted factor is more likely to understate than overstate operating emissions. The 0.64 kgCO₂e/kWh factor is a modelled proxy, not provider-specific measured generation data, and is replaced where a provider discloses verifiable generation data. Technology weights are updated as the behind-the-meter order book and operating fleet evolve.
+Rated efficiencies are used because they are published and verifiable. Islanded plants hold spinning reserves and follow rapid AI load fluctuations, which lowers operating efficiency below rated values [@holbrook2026behindthemeter]. A 5% relative efficiency loss would raise the factor to 0.67 kgCO₂e/kWh, so the adopted factor is more likely to understate than overstate operating emissions. The 0.64 kgCO₂e/kWh factor is a modelled proxy, not provider-specific measured generation data, and is replaced where a provider discloses verifiable generation data. Technology weights are updated as the behind-the-meter order book and operating fleet evolve. The technology factors and every sensitivity in this section are calculated from the inputs above, held with the other factors in the report's data tables, so each can be reproduced and every change traced.
 
 # 7. Embodied Carbon of IT Hardware {#embodied-carbon-of-it-hardware}
 
@@ -1173,7 +1177,7 @@ This register identifies the evidence supporting each input and distinguishes pr
 | Sherwin et al. (2024) | @sherwin2024methane | Peer-reviewed measurement | Aerial leakage sensitivity |
 | Zhang et al. (2020) | @zhang2020permian | Peer-reviewed measurement | Permian leakage sensitivity |
 | EPA, 40 CFR 98 Table C-1; AP-42 | @epa_40cfr98_c1; @epa_ap42 | Regulatory emission factors | Combustion factors |
-| IPCC AR6 WGI Chapter 7 (2021); GHG Protocol GWP values | @ipcc2021ar6ch7; @ghgprotocol_gwp | Assessment; standard | GWP100 values |
+| IPCC AR6 WGI Chapter 7 (2021); GHG Protocol GWP values (2024) | @ipcc2021ar6ch7; @ghgprotocol_gwp | Assessment; standard | GWP100 values; fossil and non-fossil methane |
 | Climate Power and Cleanview tracker | @cleanview_tracker | Secondary tracker | Behind-the-meter exposure |
 | Nibler and Ropars (2025) | @nibler2025storage | Peer-reviewed | Storage power |
 | Coroamă (2021); Green Coding IO (2026); Mytton, Lundén and Malmodin (2024) | @coroama2021network; @greencoding2026co2formulas; @mytton2024network | Published; peer-reviewed | Network intensity and marginal-energy caveat |

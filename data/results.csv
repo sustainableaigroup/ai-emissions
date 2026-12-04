@@ -7,6 +7,13 @@ embodied_machine_kgco2e_gpu,5324.057971,"5,324",amortization,no
 embodied_derived_gco2e_per_kwh_gpu,90.441841,90,amortization,no
 embodied_machine_kgco2e_tpu,4664,"4,664",amortization,no
 embodied_derived_gco2e_per_kwh_tpu,144.994578,145,amortization,no
+btm_factor_kgco2e_per_kwh_sc,0.702641,0.703,behind-the-meter-generation,no
+btm_factor_kgco2e_per_kwh_rc,0.718162,0.718,behind-the-meter-generation,no
+btm_factor_kgco2e_per_kwh_cc,0.485461,0.485,behind-the-meter-generation,no
+btm_factor_kgco2e_per_kwh_fc,0.491107,0.491,behind-the-meter-generation,no
+btm_fleet_model_gco2e_per_kwh,639.579692,639.6,behind-the-meter-generation,no
+btm_other_upstream_kgco2e_per_mmbtu,3.989009,3.989,,no
+btm_reference_turbine_at_calibration_gco2e_per_kwh,669.887063,670 gCO₂e/kWh,behind-the-meter-generation,yes
 worked_example_development_energy_mwh,128.48,128.5 MWh,worked-example,yes
 worked_example_facility_energy_mwh,471.56175,471.6 MWh,worked-example,yes
 worked_example_operational_t,193.340317,193.3 tCO₂e,worked-example,yes
@@ -17,12 +24,12 @@ worked_example_development_t,128.091348,128.1 tCO₂e,worked-example,yes
 worked_example_inference_t,87.340102,87.3 tCO₂e,worked-example,yes
 worked_example_inventory_to_inference,2.466581,2.47,worked-example,yes
 worked_example_development_share_pct,59.458054,59%,worked-example,yes
-reference_inventory_gpu_inventory_t,403.35075,403.4,f.4-reference-inventory,no
-reference_inventory_gpu_inference_t,163.79475,163.8,f.4-reference-inventory,no
-reference_inventory_gpu_development_t,239.556,239.6,f.4-reference-inventory,no
-reference_inventory_tpu_inventory_t,399.919715,399.9,f.4-reference-inventory,no
-reference_inventory_tpu_inference_t,162.070995,162.1,f.4-reference-inventory,no
-reference_inventory_tpu_development_t,237.84872,237.8,f.4-reference-inventory,no
-reference_inventory_inventory_t,803.270465,803.3,f.4-reference-inventory,no
-reference_inventory_inference_t,325.865745,325.9,f.4-reference-inventory,no
-reference_inventory_development_t,477.40472,477.4,f.4-reference-inventory,no
+reference_inventory_gpu_inventory_t,401.00175,401.0,f.4-reference-inventory,no
+reference_inventory_gpu_inference_t,162.83775,162.8,f.4-reference-inventory,no
+reference_inventory_gpu_development_t,238.164,238.2,f.4-reference-inventory,no
+reference_inventory_tpu_inventory_t,397.680335,397.7,f.4-reference-inventory,no
+reference_inventory_tpu_inference_t,161.158655,161.2,f.4-reference-inventory,no
+reference_inventory_tpu_development_t,236.52168,236.5,f.4-reference-inventory,no
+reference_inventory_inventory_t,798.682085,798.7,f.4-reference-inventory,no
+reference_inventory_inference_t,323.996405,324.0,f.4-reference-inventory,no
+reference_inventory_development_t,474.68568,474.7,f.4-reference-inventory,no
