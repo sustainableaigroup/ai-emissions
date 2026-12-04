@@ -1,0 +1,28 @@
+result,value,shown,section,in_text
+serving_uplift_gpu,2.3925,×2.39,adopted-factors-1,yes
+serving_uplift_tpu,2.28085,×2.28,adopted-factors-1,yes
+development_uplift_gpu,2.175,=2.18,application-in-the-calculation,yes
+development_uplift_tpu,2.0735,2.07,,no
+embodied_machine_kgco2e_gpu,5324.057971,"5,324",amortization,no
+embodied_derived_gco2e_per_kwh_gpu,90.441841,90,amortization,no
+embodied_machine_kgco2e_tpu,4664,"4,664",amortization,no
+embodied_derived_gco2e_per_kwh_tpu,144.994578,145,amortization,no
+worked_example_development_energy_mwh,120.45,120.5 MWh,worked-example,yes
+worked_example_facility_energy_mwh,454.0965,454.1 MWh,worked-example,yes
+worked_example_operational_t,186.179565,186.2 tCO₂e,worked-example,yes
+worked_example_construction_t,3.178675,3.2 tCO₂e,worked-example,yes
+worked_example_embodied_t,18.0675,18.1 tCO₂e,worked-example,yes
+worked_example_inventory_t,207.42574,207.4 tCO₂e,worked-example,yes
+worked_example_development_t,120.085639,120.1 tCO₂e,worked-example,yes
+worked_example_inference_t,87.340102,87.3 tCO₂e,worked-example,yes
+worked_example_inventory_to_inference,2.37492,2.37,worked-example,yes
+worked_example_development_share_pct,57.893316,58%,worked-example,yes
+reference_inventory_gpu_inventory_t,388.3785,388.4,f.4-reference-inventory,no
+reference_inventory_gpu_inference_t,163.79475,163.8,f.4-reference-inventory,no
+reference_inventory_gpu_development_t,224.58375,224.6,f.4-reference-inventory,no
+reference_inventory_tpu_inventory_t,385.05417,385.1,f.4-reference-inventory,no
+reference_inventory_tpu_inference_t,162.070995,162.1,f.4-reference-inventory,no
+reference_inventory_tpu_development_t,222.983175,223.0,f.4-reference-inventory,no
+reference_inventory_inventory_t,773.43267,773.4,f.4-reference-inventory,no
+reference_inventory_inference_t,325.865745,325.9,f.4-reference-inventory,no
+reference_inventory_development_t,447.566925,447.6,f.4-reference-inventory,no
