@@ -2,14 +2,13 @@
 pagetitle: "Closed AI Emissions Calculation"
 
 # TEMPLATE: update only this block for each new report.
-# RELEASE DRAFT: confirm date before release (see VERSIONING.md).
 report:
   type: "COMPANION TO CLEER TECHNICAL REPORT"
   title: "Closed AI Emissions Calculation"
   subtitle: "Converting CLEER accelerator energy into greenhouse gas emissions for enterprise use of closed AI models"
   authors: "By Boris Gamazaychikov, Nidhal Jegham, and Sasha Luccioni"
   version: "CAIEC-1226"
-  date: "DECEMBER 2026"
+  date: "4 DECEMBER 2026"
   pdf-file: "CAIEC-1226.pdf"
   permalink: "https://reports.sustainableaigroup.com/ai-emissions/1226/"
   cite-month: "dec"
@@ -98,7 +97,7 @@ format:
     #set par(justify: false, leading: 0.25em)
     #align(left)[
       #text(font: "Inter", size: 46pt, weight: "medium",
-            hyphenate: false, fill: rgb("#023845"))[
+            hyphenate: false, fill: rgb("#000000"))[
         {{< meta report.title >}}
       ]
     ]
@@ -717,7 +716,7 @@ The calculation does not forecast a model's lifetime output or amortize an indiv
 The development ratio rises from 1.5 to 1.6, based on Anthropic's audited 2025 compute costs. The F.4 reference inventory rises by 3.9%; inference footprints do not change.
 :::
 
-The ratio d is derived from Anthropic's audited financial statements, the first provider disclosure that separates the cost of compute used to serve paying customers from total compute spending [@anthropic2026s1a]. Two earlier estimates from independent sources corroborate its magnitude.
+The ratio d is derived from Anthropic's audited financial statements, the first provider disclosure that separates the cost of compute used to serve paying customers from total compute spending [@anthropic2026s1a]. SAIG's Beyond Inference report sets out the derivation, its adjustments and their bounds in more detail [@gamazaychikov2026beyond]. Two earlier estimates from independent sources corroborate its magnitude.
 
 
 | Source | Basis | d |
@@ -1216,6 +1215,7 @@ This register identifies the evidence supporting each input and distinguishes pr
 | IEA (2025), *Energy and AI* | @iea2025energyai | Published | Storage context |
 | Artificial Analysis (2026) | @artificialanalysis2026pricing | Continuously updated benchmark | Cache-read price ratios |
 | Anthropic, Form S-1/A (2026) | @anthropic2026s1a | Audited financial statements | Development ratio |
+| Gamazaychikov and Luccioni, *Beyond Inference* (2026) | @gamazaychikov2026beyond | SAIG published report | Development ratio derivation |
 | Epoch AI (2026), compute expenses | @epoch2026compute_expenses | Published analysis | Development ratio corroboration |
 | Epoch AI (2025, 2026), R&D compute composition | @epoch2025openai_experiments; @epoch2026final_runs | Published analysis | Final-training share |
 | SemiAnalysis (2026) | @semianalysis2026allocation | Analyst interview | Laboratory compute allocation; development ratio corroboration |
