@@ -1,0 +1,40 @@
+name: Freeze a released version
+
+# Release checklist step 5, run on GitHub so it uses the pinned Quarto and can
+# reach the live site. Push a branch named freeze-<code> (e.g. freeze-1226)
+# from main: this runs scripts/freeze-version.sh with the PDF downloaded from
+# the live site, renders the source at main, and commits archive/<code>/ to the
+# same branch. Then open a pull request into main.
+
+on:
+  push:
+    branches: ["freeze-[0-9][0-9][0-9][0-9]"]
+
+permissions:
+  contents: write
+
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.19
+
+      - name: Freeze
+        run: |
+          set -euo pipefail
+          code="${GITHUB_REF_NAME#freeze-}"
+          if [ -d "archive/${code}" ]; then echo "archive/${code} already exists; nothing to do."; exit 0; fi
+          curl -fsSL -o "${RUNNER_TEMP}/CAIEC-${code}.pdf" "https://reports.sustainableaigroup.com/ai-emissions/CAIEC-${code}.pdf"
+          echo "Live PDF sha256: $(sha256sum "${RUNNER_TEMP}/CAIEC-${code}.pdf" | cut -c1-64)"
+          git config user.name "Boris Gamazaychikov"
+          git config user.email "136664511+bgamazay@users.noreply.github.com"
+          bash scripts/freeze-version.sh "${code}" "${RUNNER_TEMP}/CAIEC-${code}.pdf" origin/main
+          git add "archive/${code}"
+          git commit -q -m "Freeze CAIEC-${code} into archive/${code}"
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"
