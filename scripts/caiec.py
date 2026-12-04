@@ -314,7 +314,7 @@ def results(d):
         for k in ("inventory_t", "inference_t", "development_t"):
             add(f"reference_inventory_{short}_{k}", fp[k], 1, sec, in_text=False)
     for k in ("inventory_t", "inference_t", "development_t"):
-        add(f"reference_inventory_{k}", f4[k], 1, sec, in_text=False)
+        add(f"reference_inventory_{k}", f4[k], 1, sec)
     return rows
 
 

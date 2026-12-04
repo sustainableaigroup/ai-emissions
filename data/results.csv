@@ -30,6 +30,6 @@ reference_inventory_gpu_development_t,238.164,238.2,f.4-reference-inventory,no
 reference_inventory_tpu_inventory_t,397.680335,397.7,f.4-reference-inventory,no
 reference_inventory_tpu_inference_t,161.158655,161.2,f.4-reference-inventory,no
 reference_inventory_tpu_development_t,236.52168,236.5,f.4-reference-inventory,no
-reference_inventory_inventory_t,798.682085,798.7,f.4-reference-inventory,no
-reference_inventory_inference_t,323.996405,324.0,f.4-reference-inventory,no
-reference_inventory_development_t,474.68568,474.7,f.4-reference-inventory,no
+reference_inventory_inventory_t,798.682085,798.7,f.4-reference-inventory,yes
+reference_inventory_inference_t,323.996405,324.0,f.4-reference-inventory,yes
+reference_inventory_development_t,474.68568,474.7,f.4-reference-inventory,yes
