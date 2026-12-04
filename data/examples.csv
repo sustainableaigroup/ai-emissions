@@ -1,0 +1,4 @@
+example,provider,hardware_class,serving_accelerator_mwh,grid_ci_rung,section,notes
+worked-example,default,gpu-served,80.3,3,worked-example,§10.2 assumes the rung-3 grid factor
+reference-inventory,default,gpu-served,100,,f.4-reference-inventory,Fixed across releases; grid rung from the provider row
+reference-inventory,google,tpu-served,100,,f.4-reference-inventory,Fixed across releases; grid rung from the provider row
