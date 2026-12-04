@@ -1,0 +1,61 @@
+<!--
+Annex F is the authoritative change record for this report (see VERSIONING.md).
+Change IDs: CMMYY-NN. Types: Method, Data, Clarification, Editorial.
+Method and Data changes also get a ::: {.change} block where they occur in the text.
+Effect on results: % change in total kgCO2e on the reference inventory (F.4),
+for each change on its own, plus the combined effect of the release.
+-->
+
+## F.1 Compatibility With CLEER Factor Releases {#f.1-compatibility-with-cleer-factor-releases}
+
+Each version of this calculation is designed for a specific release of CLEER per-token accelerator energy factors.
+
+| Calculation version | Published | CLEER factor release | Status |
+|---|---|---|---|
+| CAIEC-1226 | 4 December 2026 | 1226 | Latest |
+| CAIEC-0926 | 29 September 2026 | 0926 | Superseded |
+: Calculation versions and the CLEER factor releases they apply to. {#tbl-version-compatibility tbl-colwidths="[25,25,25,25]"}
+
+## F.2 Changes in CAIEC-1226 {#f.2-changes-in-caiec-1226}
+
+Changes from CAIEC-0926. On the reference inventory (F.4), this release raises the inventory footprint by 3.3% and lowers the inference footprint by 0.6%. Effects are for each change on its own.
+
+| ID | Section | Type | Trigger | Change | Effect on results |
+|---|---|---|---|---|---|
+| C1226-01 | §9.3, §9.4 | Data | Anthropic Form S-1/A (November 2026), as derived in SAIG's Beyond Inference | Development ratio 1.5 → 1.6, from audited 2025 compute costs; evidence hierarchy for d | Inventory +3.9%; inference none |
+| C1226-02 | §6.3, §6.4 | Data | Assurance review of a licensee's FY26 inventory | Combustion methane at the non-fossil GWP (29.8 → 27.0); rung-4 factor 0.640 → 0.636 kgCO₂e/kWh; reciprocating engines 0.73 → 0.72; §6.4 sensitivities regenerated | Inventory and inference −0.6% |
+| C1226-03 | §2.3, §6.1, §6.3, §10.1, §11.3, Annex D | Method | Assurance review of a licensee's FY26 inventory | Grid losses added at rungs 1–3 at the national rate of 4.4%; rung-3 default 0.41 → 0.43 kgCO₂e/kWh | None on F.4 (rung 4); operational emissions at rungs 1–3 +4.6% |
+| C1226-04 | §6.3 | Clarification | Assurance review of a licensee's FY26 inventory | eGRID's AR5 basis disclosed; GWP basis described as recommended by the GHG Protocol | None |
+| C1226-05 | §7.3 | Clarification | GPU state-of-health study | Service life defined as time in the provider's fleet; second life not credited | None |
+| C1226-06 | §6.4 | Data | Methane measurement evidence | Part-load engine slip and Permian Basin cases (Texas, New Mexico) replace the single Permian case; on-site leaks disclosed | None (sensitivity) |
+| C1226-07 | §6.4 | Data | Earthjustice and Better Data Center Project (October 2026) | Planned-capacity technology mix case, 0.60 kgCO₂e/kWh | None (sensitivity) |
+| C1226-08 | §4.4 | Clarification | Licensee question | Reasoning tokens reported separately are counted as output | None |
+| C1226-09 | §5.4, §11.3 | Data | LBNL 2025 update (June 2026) | Default PUE 1.45 sourced to LBNL's 2024 US average; 1.145 AI-optimized facility case | None (sensitivity) |
+| C1226-10 | §5.4, §11.3 | Data | Uptime Institute survey 2026 | Global-average PUE case 1.56 → 1.52; compounded upper bound +62% → +58% | None (sensitivity) |
+| C1226-11 | §10.2 | Editorial | Internal check | Worked example shows unrounded totals rather than sums of rounded rows | None |
+| C1226-12 | Annex F.4 | Clarification | Internal | Reference inventory defined | None |
+| C1226-13 | §5.4, §11.3 | Editorial | Google 2026 Environmental Report | Measured fleet PUE of 1.09 cited to the 2026 report | None |
+: Changes in CAIEC-1226. {#tbl-changes-1226 tbl-colwidths="[10,10,12,18,30,20]"}
+
+C1226-01 and C1226-02 are knowledge improvements and apply to earlier periods; licensees restate those periods where the combined effect crosses their own significance threshold. C1226-03 changes results only at grid rungs 1 to 3.
+
+A line-by-line comparison of the two versions is available at <https://github.com/sustainableaigroup/ai-emissions/compare/CAIEC-0926...CAIEC-1226>.
+
+## F.3 Earlier Versions {#f.3-earlier-versions}
+
+| Version | Published | Summary | Permanent URL | DOI |
+|---|---|---|---|---|
+| CAIEC-0926 | 29 September 2026 | Initial public release | <https://reports.sustainableaigroup.com/ai-emissions/0926/> | [10.5281/zenodo.24438875](https://doi.org/10.5281/zenodo.24438875) |
+: Earlier versions of this report. {#tbl-earlier-versions tbl-colwidths="[13,15,17,32,23]"}
+
+## F.4 Reference Inventory {#f.4-reference-inventory}
+
+The effect of each change is measured on a fixed reference inventory, kept the same across releases so that effects are comparable. It holds 100 MWh of serving accelerator energy on GPU-served hardware and 100 MWh on TPU-served hardware, calculated with the factors of the version being assessed: the sector development ratio and the grid-factor rung that applies to the providers in scope. Because it starts from accelerator energy, it measures changes from that point onward. Changes to per-token accelerator energy (§§3–4) are reported with the CLEER factor release they belong to.
+
+| Version | Inventory footprint (tCO₂e) | Inference footprint (tCO₂e) | Model development (tCO₂e) |
+|---|---:|---:|---:|
+| CAIEC-1226 | 798.7 | 324.0 | 474.7 |
+| CAIEC-0926 | 773.4 | 325.9 | 447.6 |
+: Reference inventory results by version. {#tbl-reference-inventory tbl-colwidths="[25,25,25,25]"}
+
+The inputs and calculation are in the report repository (`data/` and `scripts/caiec.py`), which recalculates the reference inventory and the effect of each change.
