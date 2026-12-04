@@ -11,7 +11,7 @@ authors:
   - family-names: Luccioni
     given-names: Sasha
     affiliation: Sustainable AI Group
-doi: 10.5281/zenodo.24438875
+doi: 10.5281/zenodo.24836888
 version: CAIEC-1226
 date-released: 2026-12-04
 license: CC-BY-4.0
@@ -32,5 +32,5 @@ preferred-citation:
   year: 2026
   month: 9
   version: CAIEC-1226
-  doi: 10.5281/zenodo.24438875
+  doi: 10.5281/zenodo.24836888
   url: "https://reports.sustainableaigroup.com/ai-emissions/0926/"
