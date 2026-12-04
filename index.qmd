@@ -489,7 +489,7 @@ The default PUE of 1.45 is now sourced to LBNL's 2025 update, which puts the US 
 The global-average PUE scenario moves from 1.56 to 1.52 with Uptime Institute's 2026 survey, and the compounded upper bound in §11.3 from +62% to +58%. The central value and the F.4 reference inventory do not change.
 :::
 
-The value of 1.45 is a proxy, not a measurement of the serving facility[^2]. Documented scenarios are 1.09 for Google's measured fleet [@google2025environmental], 1.145 for AI-optimized facilities in LBNL's 2025 update [@lbnl2025update], 1.20 for a purpose-built AI facility [@oviedo2026joule] and 1.52 for the global data center average, or 1.36 when weighted by facility capacity [@uptime2026survey; @uptime2026pue]. The 1.09 scenario reduces the serving chain by approximately 25%.
+The value of 1.45 is a proxy, not a measurement of the serving facility[^2]. Documented scenarios are 1.09 for Google's measured fleet in 2025 [@google2026environmental], 1.145 for AI-optimized facilities in LBNL's 2025 update [@lbnl2025update], 1.20 for a purpose-built AI facility [@oviedo2026joule] and 1.52 for the global data center average, or 1.36 when weighted by facility capacity [@uptime2026survey; @uptime2026pue]. The 1.09 scenario reduces the serving chain by approximately 25%.
 
 ## 5.5 Adopted Factors {#adopted-factors-1}
 
@@ -877,7 +877,7 @@ The model-development factor carries three principal systematic uncertainties: c
 | Host at nameplate ceiling | 1.82 × 1.10 × 1.45 | +21% [@nvidia_dgx_h100] |
 | Idle at highly utilized fleet | 1.50 × 1.05 × 1.45 | −4.5% [@google2025environmental; @oviedo2026joule] |
 | Idle at low-utilization bound | 1.50 × 1.20 × 1.45 | +9% [@oviedo2026joule] |
-| PUE at measured hyperscaler fleet | 1.50 × 1.10 × 1.09 | −25% [@google2025environmental] |
+| PUE at measured hyperscaler fleet | 1.50 × 1.10 × 1.09 | −25% [@google2026environmental] |
 | PUE at AI-optimized facility, LBNL | 1.50 × 1.10 × 1.145 | −21% [@lbnl2025update] |
 | PUE at purpose-built AI facility | 1.50 × 1.10 × 1.20 | −17% [@oviedo2026joule] |
 | PUE at global average | 1.50 × 1.10 × 1.52 | +5% [@uptime2026survey] |
@@ -1172,7 +1172,8 @@ This register identifies the evidence supporting each input and distinguishes pr
 | Source | Key | Status | Principal use |
 | :---- | :---- | :---- | :---- |
 | SAIG, CLEER Technical Report (2026) | @saig2026cleer | Published methodology | Per-token accelerator energy |
-| Google, *Measuring the Environmental Impact of Delivering AI at Google Scale* (2025) | @google2025environmental | Published first-party fleet telemetry | Prompt-energy decomposition; host, idle and PUE evidence |
+| Google, *Measuring the Environmental Impact of Delivering AI at Google Scale* (2025) | @google2025environmental | Published first-party fleet telemetry | Prompt-energy decomposition; host and idle evidence |
+| Google, *Environmental Report* (2026) | @google2026environmental | Published first-party disclosure | Measured fleet PUE |
 | Schneider et al. (Google), *Life-Cycle Emissions of AI Hardware* (2025) | @schneider2025tpulca | Published first-party LCA | TPU embodied carbon and power, construction, host share, distribution, end-of-life |
 | Jouppi et al., *IEEE Micro* (2026) | @jouppi2026micro | Google-primary | TPU amortization convention and lifecycle split |
 | Latif et al. (2025) | @latif2025empirical | Peer-reviewed, physically metered | GPU host-power range |
