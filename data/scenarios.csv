@@ -17,8 +17,10 @@ embodied-b200,average-accelerator-power,embodied_gpu,gpu_baseboard_kgco2e=2274;g
 embodied-ecoserve-host,host-tray,embodied_gpu_change,gpu_host_share=0.75,,approximately 10%,li2025ecoserve,
 btm-leakage-epa,behind-the-meter-generation,btm_factor,methane_leakage_rate=0.014,,0.59,alvarez2018methane,Leakage 1.4%
 btm-leakage-aerial,behind-the-meter-generation,btm_factor,methane_leakage_rate=0.0243,,0.64,sherwin2024methane,Leakage 2.43%
-btm-leakage-permian,behind-the-meter-generation,btm_factor,methane_leakage_rate=0.037,,0.71,zhang2020permian,Leakage 3.7%
+btm-leakage-permian-tx,behind-the-meter-generation,btm_factor,methane_leakage_rate=0.040,,0.72,sherwin2024methane,"Permian Basin, Texas: 4.0%"
+btm-leakage-permian-nm,behind-the-meter-generation,btm_factor,methane_leakage_rate=0.094,,1.01,sherwin2024methane,"Permian Basin, New Mexico: 9.4%"
 btm-no-engine-slip,behind-the-meter-generation,btm_factor,btm_engine_slip_multiplier=0,,0.59,,Excluding reciprocating engine methane slip
+btm-part-load-slip,behind-the-meter-generation,btm_factor,btm_engine_slip_multiplier=2,,0.68,epa_ap42,"Engine slip at twice the AP-42 full-load rate (about 6%), for engines run at part load"
 btm-gwp20,behind-the-meter-generation,btm_factor,gwp100_ch4=82.5;gwp100_ch4_combustion=79.7,,0.91,ipcc2021ar6ch7,20-year GWP; context only
 btm-efficiency-loss,behind-the-meter-generation,btm_factor,btm_efficiency_factor=0.95,,0.67,holbrook2026behindthemeter,5% relative efficiency loss
 btm-reference-turbine,behind-the-meter-generation,btm_reference_turbine,-,,0.73,odonoughue2014harmonization,Combustion turbine at 33% HHV and 2.3% leakage
