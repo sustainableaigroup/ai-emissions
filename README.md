@@ -4,6 +4,7 @@ The latest version is always at <https://reports.sustainableaigroup.com/ai-emiss
 
 | Version | Published | Permanent URL | DOI |
 |---|---|---|---|
+| CAIEC-1226 | 4 December 2026 | <https://reports.sustainableaigroup.com/ai-emissions/1226/> | To follow |
 | CAIEC-0926 | 29 September 2026 | <https://reports.sustainableaigroup.com/ai-emissions/0926/> | [10.5281/zenodo.24438875](https://doi.org/10.5281/zenodo.24438875) |
 
 Please cite the specific version you used. The concept DOI [10.5281/zenodo.24438874](https://doi.org/10.5281/zenodo.24438874) always resolves to the latest version. Releases, PDFs and DOIs are listed under [Releases](https://github.com/sustainableaigroup/ai-emissions/releases). See [VERSIONING.md](VERSIONING.md) for the versioning and change-record policy.
