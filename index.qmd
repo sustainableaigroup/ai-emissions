@@ -259,7 +259,7 @@ The table below lists the central factors used at each stage of the calculation.
 | Behind-the-meter override | 0.64 kgCO₂e/kWh | 0.64 kgCO₂e/kWh | Modelled lifecycle gas generation | 6.4 |
 | Embodied IT intensity, I_emb | 90 gCO₂e/kWh | 145 gCO₂e/kWh | Per kWh of accelerator energy | 7 |
 | Data center construction, k_c | 7 gCO₂e/kWh | 7 gCO₂e/kWh | Per kWh of facility electricity | 8 |
-| Model-development ratio, d | 1.5 | 1.5 | Sector-level proxy | 9 |
+| Model-development ratio, d | 1.6 | 1.6 | Provider audited disclosure, applied sector-wide | 9 |
 : Adopted factors. Values apply to the central calculation; sensitivities are reported in §11. {#tbl-adopted-factors-values-apply-to-the-central-calculatio tbl-colwidths="[26,20,20,30,4]"}
 
 ## 1.5 AI Terms in GHG Accounting Language {#ai-terms-in-ghg-accounting-language}
@@ -682,29 +682,49 @@ The calculation does not forecast a model's lifetime output or amortize an indiv
 
 ## 9.3 Development Ratio {#development-ratio}
 
-The ratio d is derived from two independent sources; both describe how frontier providers divide accelerator capacity between building models and serving requests, and neither is a direct energy measurement.
+::: {.change #C1226-01 type="data" from="0926" anchor="development-ratio"}
+The development ratio rises from 1.5 to 1.6, based on Anthropic's audited 2025 compute costs. The F.4 reference inventory rises by 3.9%; inference footprints do not change.
+:::
+
+The ratio d is derived from Anthropic's audited financial statements, the first provider disclosure that separates the cost of compute used to serve paying customers from total compute spending [@anthropic2026s1a]. Two earlier estimates from independent sources corroborate its magnitude.
 
 
 | Source | Basis | d |
 | :---- | :---- | ----: |
+| Anthropic S-1/A (2026), Note 8 | Audited 2025 compute: \$7,326m in total, of which \$2,773m in cost of revenue serving paying customers; d = (7,326 − 2,773) ÷ 2,773 [@anthropic2026s1a] | 1.64 |
 | Epoch AI (2026) | Anthropic 2025 compute spending: \$4.1bn development compute from press reporting, against \$2.7bn serving compute implied by reported revenue of \$4.5bn and a 40% gross margin [@epoch2026compute_expenses] | 1.52 |
 | SemiAnalysis (2026) | Allocation of frontier-lab accelerator capacity: 50% research and experimentation, 10% final training runs, 40% request serving; d = 60 ÷ 40 [@semianalysis2026allocation] | 1.50 |
-| **Applied value** |  | **1.5** |
-: Evidence supporting the default model-development ratio. {#tbl-evidence-supporting-the-default-model-development-rati tbl-colwidths="[15,80,5]"}
+| **Applied value** |  | **1.6** |
+: Evidence supporting the model-development ratio. {#tbl-evidence-supporting-the-default-model-development-rati tbl-colwidths="[15,80,5]"}
 
-The two derivations rely on different evidence, a financial reconstruction in the first case and an industry compute allocation in the second. They differ by 0.019, or 1.2% of the lower estimate. The lower value is applied.
+The audited 2025 value of 1.64 is applied, rounded down to 1.6. It is the only figure in the table drawn from audited accounts rather than reconstructed from reporting or interviews, and it lies above both earlier estimates.
+
+Compute serving free-tier users is recorded in sales and marketing (\$911m in 2025), not in cost of revenue, so it is counted on the development side of the 2025 ratio. Treating it as serving lowers d to 0.99, so 0.99–1.64 brackets the 2025 value. The unaudited nine months to September 2026 give 2.91, but include \$5.0bn of short-term compute bought at a premium in the third quarter and sales-and-marketing compute of \$6.6bn, which bound the period between 0.65 and 2.91. These are reported as sensitivities in §11.3 and are not used for the central value. The 2024 value, 2.35, reflects a year in which serving revenue was still small.
 
 The SemiAnalysis allocation implies that final training runs account for 10 ÷ 60, or 16.7%, of development compute, with the remaining 83.3% covering research, failed runs, experimentation and unreleased models. Epoch AI's separate estimates of 9.6% to 22.6% bracket this value. A method limited to published training-compute figures would capture roughly one sixth of the development activity it is intended to measure.
 
-The result is consistent with Watershed's framework, which reports training at 32–56% of a model's total footprint depending on assumptions [@watershed2026ai]. In the worked example in §10.2, development accounts for 58% of the inventory footprint, slightly above that range, as expected for a boundary that includes research and experimentation as well as training.
+The result is consistent with Watershed's framework, which reports training at 32–56% of a model's total footprint depending on assumptions [@watershed2026ai]. In the worked example in §10.2, development accounts for 59% of the inventory footprint, slightly above that range, as expected for a boundary that includes research and experimentation as well as training.
 
 ::: {.callout-important title="Key finding" icon=false}
-The calculation adopts a development-to-serving accelerator-energy ratio of **1.5**, a sector-level proxy supported by two independent estimates, not a provider measurement. A provider does not receive a lower development factor solely because it publishes less information.
+The calculation adopts a development-to-serving accelerator-energy ratio of **1.6**, from a provider's audited compute costs and applied to every provider. It is a spending ratio, not an energy measurement. A provider does not receive a lower development factor solely because it publishes less information.
 :::
 
 ## 9.4 Provider Classification {#provider-classification}
 
 Corporate-level allocation is appropriate only where the provider activity being allocated is sufficiently homogeneous. For providers whose operations substantially comprise development and serving of language models, the sector-level factor applies. Diversified providers require a more granular assessment where evidence permits.
+
+The development ratio applied to each provider follows an evidence hierarchy.
+
+
+| Tier | Basis | Applied in this version |
+| :---- | :---- | :---- |
+| 1 | Provider disclosure of development and serving energy | None |
+| 2 | Provider life-cycle assessment separating development from serving | None |
+| 3 | Provider audited financial disclosure separating serving compute from total compute | Anthropic |
+| 4 | Sector ratio derived from tier-3 evidence | All other providers |
+: Evidence hierarchy for the development ratio. {#tbl-evidence-hierarchy-for-the-development-ratio tbl-colwidths="[6,64,30]"}
+
+A provider with tier-1 or tier-2 evidence replaces the sector ratio with its own. Tier-3 evidence for Anthropic currently gives the same value as the sector ratio, because the sector ratio is derived from it.
 
 Google's published 60:40 inference-to-training split for its broader machine-learning fleet is not used as the central factor [@patterson2022goodnews] \- although first-party and energy-denominated, it covers a machine-learning estate that includes search, advertising and recommendation systems and is not representative of a frontier-model business line. It is retained as a lower-bound reference.
 
@@ -722,7 +742,7 @@ Where a provider serves a model developed by another organization, including ope
 
 ## 9.6 Measurement Basis and Direction of Error {#measurement-basis-and-direction-of-error}
 
-Both sources measure the allocation of spending or capacity, not energy. Development workloads generally sustain higher accelerator utilization than serving and are typically contracted on reserved (versus on-demand) terms, so a dollar of development compute likely represents more accelerator-hours and higher average power than a dollar of serving compute. The energy-basis ratio is therefore likely higher than 1.5, and the adopted value is more likely to understate than overstate development emissions. No adjustment is made because the evidence does not quantify the conversion.
+All three sources measure the allocation of spending or capacity, not energy. Development workloads generally sustain higher accelerator utilization than serving and are typically contracted on reserved (versus on-demand) terms, so a dollar of development compute likely represents more accelerator-hours and higher average power than a dollar of serving compute. The energy-basis ratio is therefore likely higher than 1.6, and the adopted value is more likely to understate than overstate development emissions. No adjustment is made because the evidence does not quantify the conversion.
 
 An opposing effect applies to embodied emissions. Development hardware likely operates at higher average power than the 40%-of-TDP assumption behind the central GPU embodied factor, so applying that factor to development may overstate development-related embodied emissions. Both effects are disclosed separately and are not netted.
 
@@ -733,7 +753,7 @@ Except for reporting-period activity data, factors are fixed and versioned throu
 ## 10.1 Calculation Steps {#calculation-steps}
 
 1. **Serving accelerator energy:** $E_{\mathrm{acc}}=\sum_m [T_{\mathrm{in}}(m)\bar e_{\mathrm{in}}(m)+T_c(m)r(m)\bar e_{\mathrm{in}}(m)+T_{\mathrm{out}}(m)\bar e_{\mathrm{out}}(m)]$.
-2. **Development accelerator energy:** $E_{\mathrm{dev}}=\sum_v d(v)E_{\mathrm{acc}}(v)$, with default $d=1.5$.
+2. **Development accelerator energy:** $E_{\mathrm{dev}}=\sum_v d(v)E_{\mathrm{acc}}(v)$, with default $d=1.6$.
 3. **Facility energy:** $E_{\mathrm{fac}}=E_{\mathrm{acc}}\times h\times1.10\times1.45+E_{\mathrm{dev}}\times h\times1.45$, where $h=1.50$ for GPU-served and $h=1.43$ for TPU-served models.
 4. **Operational emissions:** $Op=E_{\mathrm{fac}}\times CI$, recording the provider's grid-factor rung.
 5. **Construction:** $Con=E_{\mathrm{fac}}\times0.007\,\mathrm{kgCO_2e/kWh}$.
@@ -744,18 +764,18 @@ Market-based emissions are calculated and reported alongside the location-based 
 
 ## 10.2 Worked Example {#worked-example}
 
-Assume serving accelerator energy of 80.3 MWh, GPU-served hardware, the rung-3 grid factor of 0.41 kgCO₂e/kWh and d = 1.5.
+Assume serving accelerator energy of 80.3 MWh, GPU-served hardware, the rung-3 grid factor of 0.41 kgCO₂e/kWh and d = 1.6.
 
 
 | Term | Calculation | Result |
 | :---- | :---- | ----: |
-| Development accelerator energy | 80.3 MWh × 1.5 | 120.5 MWh |
-| Facility energy | 80.3 × 2.3925 + 120.45 × 2.175 | 454.1 MWh |
-| Operational emissions, location-based | 454.2 MWh × 0.41 kg/kWh | 186.2 tCO₂e |
-| Data center construction | 454.2 MWh × 7 g/kWh | 3.2 tCO₂e |
-| Embodied IT | 200.8 MWh × 90 g/kWh | 18.1 tCO₂e |
-| **Inventory footprint, location-based** |  | **207.4 tCO₂e** |
-| Of which model development |  | 120.1 tCO₂e |
+| Development accelerator energy | 80.3 MWh × 1.6 | 128.5 MWh |
+| Facility energy | 80.3 × 2.3925 + 128.48 × 2.175 | 471.6 MWh |
+| Operational emissions, location-based | 471.6 MWh × 0.41 kg/kWh | 193.3 tCO₂e |
+| Data center construction | 471.6 MWh × 7 g/kWh | 3.3 tCO₂e |
+| Embodied IT | 208.8 MWh × 90 g/kWh | 18.8 tCO₂e |
+| **Inventory footprint, location-based** |  | **215.4 tCO₂e** |
+| Of which model development |  | 128.1 tCO₂e |
 | **Inference footprint, location-based** | Serving component only | **87.3 tCO₂e** |
 : Worked example of the assembled inventory calculation. {#tbl-worked-example-of-the-assembled-inventory-calculation}
 
@@ -764,7 +784,7 @@ Assume serving accelerator energy of 80.3 MWh, GPU-served hardware, the rung-3 g
 ![Worked-example emissions shown by inventory boundary and by emission source. The two decompositions are complementary; model development is included within operational, embodied and construction totals.](assets/fig-emissions-breakdown.svg){#fig-emissions-breakdown width=100%}
 
 ::: {.callout-important title="Key finding" icon=false}
-In the worked example, the inventory footprint is 207.4 tCO₂e, 2.37 times the inference footprint. Model development contributes 120.1 tCO₂e, or 58%. Embodied IT and construction together contribute approximately 10%.
+In the worked example, the inventory footprint is 215.4 tCO₂e, 2.47 times the inference footprint. Model development contributes 128.1 tCO₂e, or 59%. Embodied IT and construction together contribute approximately 10%.
 :::
 
 ## 10.3 Boundary Integrity Checks {#boundary-integrity-checks}
@@ -792,7 +812,7 @@ The calculation produces two related footprints. The **inference footprint** rep
 | Public model-efficiency comparison | Inference | Avoids introducing a provider-level development factor unrelated to serving efficiency |
 : Footprint by reporting use. {#tbl-footprint-by-reporting-use tbl-colwidths="[30,10,60]"}
 
-Every reported figure identifies whether it is an inference or an inventory footprint. Where the inference footprint is reported, the ratio between the two is provided where relevant; in the worked example, it is 2.37.
+Every reported figure identifies whether it is an inference or an inventory footprint. Where the inference footprint is reported, the ratio between the two is provided where relevant; in the worked example, it is 2.47.
 
 
 # 11. Uncertainty {#uncertainty}
@@ -835,8 +855,10 @@ The model-development factor carries three principal systematic uncertainties: c
 | PUE at global average | 1.50 × 1.10 × 1.56 | +8% [@uptime2024survey] |
 | Data center networking included | ×1.14 | +14% [@oviedo2026joule; @epoch2025gb200] |
 | Hardware life of 6 years | Embodied intensity halved | ~−4% of inventory footprint |
+| Development ratio, free-tier compute counted as serving | d = 1.0 | −22% of inventory footprint [@anthropic2026s1a] |
+| Development ratio, unaudited 2026 interim | d = 2.9 | +48% of inventory footprint [@anthropic2026s1a] |
 | Compounded upper bound | 1.82 × 1.20 × 1.56 × 1.14 | +62% |
-: Sensitivity of the GPU serving chain and related embodied-emissions assumptions. {#tbl-sensitivity-of-the-gpu-serving-chain-and-related-embod}
+: Sensitivity of the GPU serving chain, embodied emissions and the development ratio. {#tbl-sensitivity-of-the-gpu-serving-chain-and-related-embod}
 
 The compounded upper bound assumes that several independent factor selections are simultaneously wrong in the same direction – as such, it is a stress case, not an expected outcome.
 
@@ -1158,9 +1180,10 @@ This register identifies the evidence supporting each input and distinguishes pr
 | OpenAI (2026); Anthropic (2026) | @openai2026tokens; @anthropic2026glossary | Provider documentation | Characters per token |
 | IEA (2025), *Energy and AI* | @iea2025energyai | Published | Storage context |
 | Artificial Analysis (2026) | @artificialanalysis2026pricing | Continuously updated benchmark | Cache-read price ratios |
-| Epoch AI (2026), compute expenses | @epoch2026compute_expenses | Published analysis | Development-to-serving ratio |
+| Anthropic, Form S-1/A (2026) | @anthropic2026s1a | Audited financial statements | Development ratio |
+| Epoch AI (2026), compute expenses | @epoch2026compute_expenses | Published analysis | Development ratio corroboration |
 | Epoch AI (2025, 2026), R&D compute composition | @epoch2025openai_experiments; @epoch2026final_runs | Published analysis | Final-training share |
-| SemiAnalysis (2026) | @semianalysis2026allocation | Analyst interview | Laboratory compute allocation |
+| SemiAnalysis (2026) | @semianalysis2026allocation | Analyst interview | Laboratory compute allocation; development ratio corroboration |
 | Bashir et al. (2026) | @bashir2026amortizing | Peer-reviewed | Corporate versus product allocation |
 | Patterson et al. (2022) | @patterson2022goodnews | Google-primary | Lower-bound development reference |
 | GHG Protocol Scope 3 Standard (2011); Scope 2 Guidance (2015); ICT Sector Guidance (2017) | @ghgp_scope3; @ghgprotocol2015scope2; @ghgp_ict | Published standards | Boundary, allocation, electricity accounting |

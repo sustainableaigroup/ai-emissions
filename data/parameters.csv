@@ -24,4 +24,4 @@ tpu_machine_kgco2e,4664,kgCO2e,"4,664 kgCO₂e",Embodied derivation (TPU),accele
 tpu_chip_power_w,153,W,153 W,Embodied derivation (TPU),average-accelerator-power;amortization,schneider2025tpulca,Measured fleet mean per TPU v6e excluding host
 tpu_chips_per_machine,8,count,8 × 153 W,Embodied derivation (TPU),amortization,schneider2025tpulca,
 service_life_years,3,years,**3 years**,Embodied derivation (both),hardware-service-life;amortization,,3-6 year sensitivity range
-dev_ratio,1.5,x,**1.5**,Sector default development ratio,development-ratio;adopted-factors;calculation-steps;application-in-the-calculation;worked-example,epoch2026compute_expenses;semianalysis2026allocation,Provider rows in providers.csv may differ
+dev_ratio,1.6,x,**1.6**,Sector development ratio,development-ratio;adopted-factors;calculation-steps;measurement-basis-and-direction-of-error;worked-example,anthropic2026s1a;epoch2026compute_expenses;semianalysis2026allocation,"Anthropic audited 2025 compute: (7,326 − 2,773) ÷ 2,773 = 1.64, applied as 1.6 to every provider"

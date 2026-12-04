@@ -22,3 +22,5 @@ btm-no-engine-slip,behind-the-meter-generation,btm_factor,,0.60,0.60,,Excluding 
 btm-gwp20,behind-the-meter-generation,btm_factor,,0.92,0.92,ipcc2021ar6ch7,20-year GWP; context only; from the calculation workbook
 btm-efficiency-loss,behind-the-meter-generation,btm_factor,,0.68,0.68,holbrook2026behindthemeter,5% relative efficiency loss; from the calculation workbook
 btm-reference-turbine,behind-the-meter-generation,btm_factor,,0.73,0.73,odonoughue2014harmonization,Combustion turbine at 33% HHV and 2.3% leakage; from the calculation workbook
+dev-ratio-free-tier,sensitivity-scenarios,worked_example_inventory_change,dev_ratio=1.0,,−22% of inventory footprint,anthropic2026s1a,2025 with free-tier compute counted as serving (0.99)
+dev-ratio-2026-interim,sensitivity-scenarios,worked_example_inventory_change,dev_ratio=2.9,,+48% of inventory footprint,anthropic2026s1a,Unaudited nine months to September 2026 (2.91)
