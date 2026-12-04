@@ -1,5 +1,5 @@
 provider,hardware_class,pue_rung,grid_ci_rung,dev_ratio,dev_ratio_rel_sd,dev_ratio_rung,sections,notes
-anthropic,gpu-served,3,4,,0,2,power-usage-effectiveness;behind-the-meter-generation;development-ratio;provider-classification,dev_ratio rung 2: third-party reconstruction from financial results. Blank dev_ratio = sector default
-google,tpu-served,3,4,,0,3,power-usage-effectiveness;behind-the-meter-generation;development-ratio;provider-classification,TPU host uplift and embodied factor
-openai,gpu-served,3,4,,0,3,power-usage-effectiveness;behind-the-meter-generation;development-ratio;provider-classification,
-default,gpu-served,3,4,,0,3,power-usage-effectiveness;behind-the-meter-generation;development-ratio;provider-classification,Any provider without its own row
+anthropic,gpu-served,3,4,,0,3,power-usage-effectiveness;behind-the-meter-generation;development-ratio;provider-classification,Development ratio tier 3: the provider's own audited financial disclosure. Blank dev_ratio = sector default
+google,tpu-served,3,4,,0,4,power-usage-effectiveness;behind-the-meter-generation;development-ratio;provider-classification,TPU host uplift and embodied factor
+openai,gpu-served,3,4,,0,4,power-usage-effectiveness;behind-the-meter-generation;development-ratio;provider-classification,
+default,gpu-served,3,4,,0,4,power-usage-effectiveness;behind-the-meter-generation;development-ratio;provider-classification,Any provider without its own row. Development ratio tier 4: sector ratio

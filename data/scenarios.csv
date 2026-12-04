@@ -3,11 +3,12 @@ host-nameplate,sensitivity-scenarios,serving_chain_gpu_change,host_uplift_gpu=1.
 idle-high-utilization,sensitivity-scenarios,serving_chain_gpu_change,idle_uplift=1.05,,−4.5%,google2025environmental;oviedo2026joule,
 idle-low-utilization,sensitivity-scenarios,serving_chain_gpu_change,idle_uplift=1.20,,+9%,oviedo2026joule,
 pue-hyperscaler-fleet,sensitivity-scenarios,serving_chain_gpu_change,pue=1.09,,−25%,google2025environmental,Also quoted in §5.4
+pue-lbnl-ai-facility,sensitivity-scenarios,serving_chain_gpu_change,pue=1.145,,−21%,lbnl2025update,AI-optimized facilities
 pue-ai-facility,sensitivity-scenarios,serving_chain_gpu_change,pue=1.20,,−17%,oviedo2026joule,
-pue-global-average,sensitivity-scenarios,serving_chain_gpu_change,pue=1.56,,+8%,uptime2024survey,
+pue-global-average,sensitivity-scenarios,serving_chain_gpu_change,pue=1.52,,+5%,uptime2026survey,
 dc-networking,sensitivity-scenarios,serving_chain_gpu_change,dc_networking_uplift=1.14,,+14%,oviedo2026joule;epoch2025gb200,
 life-6-years,sensitivity-scenarios,worked_example_inventory_change,service_life_years=6,,~−4%,,Embodied intensity halved
-compounded-upper-bound,sensitivity-scenarios,serving_chain_gpu_change,host_uplift_gpu=1.82;idle_uplift=1.20;pue=1.56;dc_networking_uplift=1.14,,+62%,,Stress case
+compounded-upper-bound,sensitivity-scenarios,serving_chain_gpu_change,host_uplift_gpu=1.82;idle_uplift=1.20;pue=1.52;dc_networking_uplift=1.14,,+58%,,Stress case
 embodied-power-22,average-accelerator-power,embodied_gpu,gpu_avg_power_share=0.22,,164 g/kWh,spheron2026inference,
 embodied-power-68,average-accelerator-power,embodied_gpu,gpu_avg_power_share=0.68,,53 g/kWh,spheron2026inference,
 embodied-power-100,average-accelerator-power,embodied_gpu,gpu_avg_power_share=1.0,,36 g/kWh,,Structural floor
@@ -15,10 +16,16 @@ embodied-life-6-gpu,average-accelerator-power,embodied_gpu,service_life_years=6,
 embodied-life-6-tpu,average-accelerator-power,embodied_tpu,service_life_years=6,,72 g/kWh,,
 embodied-b200,average-accelerator-power,embodied_gpu,gpu_baseboard_kgco2e=2274;gpu_tray_tdp_kw=8.0,,110 g/kWh,nvidia2025pcf,HGX B200 baseboard at 1000 W per accelerator
 embodied-ecoserve-host,host-tray,embodied_gpu_change,gpu_host_share=0.75,,approximately 10%,li2025ecoserve,
-btm-leakage-epa,behind-the-meter-generation,btm_factor,,0.60,0.60,alvarez2018methane,Leakage 1.4%; from the calculation workbook
-btm-leakage-aerial,behind-the-meter-generation,btm_factor,,0.65,0.65,sherwin2024methane,Leakage 2.43%; from the calculation workbook
-btm-leakage-permian,behind-the-meter-generation,btm_factor,,0.71,0.71,zhang2020permian,Leakage 3.7%; from the calculation workbook
-btm-no-engine-slip,behind-the-meter-generation,btm_factor,,0.60,0.60,,Excluding reciprocating engine methane slip; from the calculation workbook
-btm-gwp20,behind-the-meter-generation,btm_factor,,0.92,0.92,ipcc2021ar6ch7,20-year GWP; context only; from the calculation workbook
-btm-efficiency-loss,behind-the-meter-generation,btm_factor,,0.68,0.68,holbrook2026behindthemeter,5% relative efficiency loss; from the calculation workbook
-btm-reference-turbine,behind-the-meter-generation,btm_factor,,0.73,0.73,odonoughue2014harmonization,Combustion turbine at 33% HHV and 2.3% leakage; from the calculation workbook
+btm-leakage-epa,behind-the-meter-generation,btm_factor,methane_leakage_rate=0.014,,0.59,alvarez2018methane,Leakage 1.4%
+btm-leakage-aerial,behind-the-meter-generation,btm_factor,methane_leakage_rate=0.0243,,0.64,sherwin2024methane,Leakage 2.43%
+btm-leakage-permian-tx,behind-the-meter-generation,btm_factor,methane_leakage_rate=0.040,,0.72,sherwin2024methane,"Permian Basin, Texas: 4.0%"
+btm-leakage-permian-nm,behind-the-meter-generation,btm_factor,methane_leakage_rate=0.094,,1.01,sherwin2024methane,"Permian Basin, New Mexico: 9.4%"
+btm-no-engine-slip,behind-the-meter-generation,btm_factor,btm_engine_slip_multiplier=0,,0.59,,Excluding reciprocating engine methane slip
+btm-part-load-slip,behind-the-meter-generation,btm_factor,btm_engine_slip_multiplier=2,,0.68,epa_ap42,"Engine slip at twice the AP-42 full-load rate (about 6%), for engines run at part load"
+btm-gwp20,behind-the-meter-generation,btm_factor,gwp100_ch4=82.5;gwp100_ch4_combustion=79.7,,0.91,ipcc2021ar6ch7,20-year GWP; context only
+btm-efficiency-loss,behind-the-meter-generation,btm_factor,btm_efficiency_factor=0.95,,0.67,holbrook2026behindthemeter,5% relative efficiency loss
+btm-reference-turbine,behind-the-meter-generation,btm_reference_turbine,-,,0.73,odonoughue2014harmonization,Combustion turbine at 33% HHV and 2.3% leakage
+dev-ratio-free-tier,sensitivity-scenarios,worked_example_inventory_change,dev_ratio=1.0,,−22% of inventory footprint,anthropic2026s1a,2025 with free-tier compute counted as serving (0.99)
+dev-ratio-2026-interim,sensitivity-scenarios,worked_example_inventory_change,dev_ratio=2.9,,+48% of inventory footprint,anthropic2026s1a,Unaudited nine months to September 2026 (2.91)
+grid-losses-excluded,sensitivity-scenarios,grid_rung3_change,grid_gross_loss=0,,−4.4% of operational emissions at rungs 1 to 3,cornerstone2026egrid,Transmission-connected assumption
+btm-planned-capacity-mix,behind-the-meter-generation,btm_factor,share.sc=0.25;share.rc=0.27;share.cc=0.42;share.fc=0.06;share.other=0,,0.60,earthjustice2026gasrush,Planned behind-the-meter capacity mix (GW)

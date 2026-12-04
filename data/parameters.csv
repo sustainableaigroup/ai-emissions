@@ -3,15 +3,29 @@ host_uplift_gpu,1.50,x,×1.50,GPU-served accelerator energy,adopted-factors-1;ad
 host_uplift_tpu,1.43,x,×1.43,TPU-served accelerator energy,adopted-factors-1;adopted-factors;evidence-for-non-accelerator-power;included-sources;calculation-steps,google2025environmental,First-party production measurement
 idle_uplift,1.10,x,×1.10,Serving accelerator energy,idle-and-provisioned-capacity;adopted-factors;adopted-factors-1;calculation-steps;application-in-the-calculation;sensitivity-scenarios,google2025environmental;oviedo2026joule,
 dev_idle_uplift,1.00,x,,Development accelerator energy,application-in-the-calculation;calculation-steps,,The idle uplift does not apply to development energy
-pue,1.45,x,**1.45**,Facility energy (PUE rung 3),power-usage-effectiveness;adopted-factors;adopted-factors-1;calculation-steps;application-in-the-calculation;sensitivity-scenarios,watershed2026ai;lbnl2024datacenter,No current provider disclosure meets rungs 1-2
+pue,1.45,x,**1.45**,Facility energy (PUE rung 3),power-usage-effectiveness;adopted-factors;adopted-factors-1;calculation-steps;application-in-the-calculation;sensitivity-scenarios,lbnl2025update;watershed2026ai,US average for 2024 (LBNL 2025 update); no current provider disclosure meets rungs 1-2
 dc_networking_uplift,1.00,x,,Facility energy,sensitivity-scenarios,oviedo2026joule;epoch2025gb200,Excluded from the central calculation; ×1.14 sensitivity case
-grid_ci_rung3,410,gCO2e/kWh,0.41,Facility energy at grid rung 3,default-grid-factor;data-hierarchy;adopted-factors;worked-example,cornerstone2026egrid;alvarez2018methane,Generation plus upstream; shown in the text in kgCO2e/kWh
+grid_ci_rung3,429,gCO2e/kWh,0.43,Facility energy at grid rung 3,default-grid-factor;data-hierarchy;adopted-factors;worked-example,cornerstone2026egrid;alvarez2018methane,(generation + upstream) ÷ (1 − grid gross loss); shown in the text in kgCO2e/kWh
 grid_ci_rung3_generation,341,gCO2e/kWh,0.341,Component of grid_ci_rung3,default-grid-factor,cornerstone2026egrid,eGRID2024 US national CO2e total output rate
 grid_ci_rung3_upstream,69,gCO2e/kWh,0.069,Component of grid_ci_rung3,default-grid-factor,alvarez2018methane;argonne2025greet,Upstream fuel supply
-grid_ci_rung4,640,gCO2e/kWh,0.64,Facility energy at grid rung 4,behind-the-meter-generation;data-hierarchy;adopted-factors,holbrook2026behindthemeter;odonoughue2014harmonization;alvarez2018methane,Blended behind-the-meter gas; derivation in the calculation workbook
+grid_gross_loss,0.044,fraction,4.4%,"Grid factors at rungs 1-3, including licensee regional factors",default-grid-factor;data-hierarchy;included-sources;calculation-steps;sensitivity-scenarios,cornerstone2026egrid,eGRID2024 US grid gross loss; one national rate at every grid rung (decided 3 Dec 2026)
+grid_ci_rung4,636,gCO2e/kWh,0.636,Facility energy at grid rung 4,behind-the-meter-generation;data-hierarchy;adopted-factors,holbrook2026behindthemeter;odonoughue2014harmonization;alvarez2018methane,CAIEC-0926 value (640) less the methane correction (C1226-02); technology factors and sensitivities from the model
 methane_leakage_rate,0.023,fraction,2.3%,Upstream natural gas,behind-the-meter-generation;default-grid-factor,alvarez2018methane,
-gwp100_ch4,29.8,x,CH₄ 29.8,Methane,behind-the-meter-generation;default-grid-factor,ipcc2021ar6ch7;ghgprotocol_gwp,AR6 fossil value applied to all methane in 0926
-gwp100_n2o,273,x,N₂O 273,Nitrous oxide,behind-the-meter-generation,ipcc2021ar6ch7;ghgprotocol_gwp,
+gwp100_ch4,29.8,x,CH₄ 29.8,Fossil methane: upstream supply-chain leakage,behind-the-meter-generation;default-grid-factor,ipcc2021ar6ch7;ghgprotocol_gwp,AR6 fossil value
+gwp100_n2o,273,x,N₂O uses 273,Nitrous oxide,behind-the-meter-generation,ipcc2021ar6ch7;ghgprotocol_gwp,
+gwp100_ch4_combustion,27.0,x,CH₄ 27.0,"Methane from combustion, including engine slip",behind-the-meter-generation,ghgprotocol_gwp;ipcc2021ar6ch7,AR6 non-fossil value; combustion CO2 already counts the fuel carbon
+btm_lhv_to_hhv,0.901,x,LHV/HHV = 0.901,Rung-4 model,behind-the-meter-generation,,
+combustion_co2_kg_per_mmbtu,53.06,kgCO2/MMBtu,53.06 kgCO₂/MMBtu,Rung-4 model,behind-the-meter-generation,epa_40cfr98_c1,
+turbine_ch4_lb_per_mmbtu,0.0086,lb/MMBtu,,Rung-4 model,behind-the-meter-generation,epa_ap42,"AP-42 Table 3.1-2a, uncontrolled gas turbines"
+turbine_n2o_lb_per_mmbtu,0.003,lb/MMBtu,,Rung-4 model,behind-the-meter-generation,epa_ap42,AP-42 Table 3.1-2a
+engine_slip_ch4_lb_per_mmbtu,1.25,lb/MMBtu,1.25 lb/MMBtu,Rung-4 model,behind-the-meter-generation,epa_ap42,"AP-42 Table 3.2-2, four-stroke lean-burn engines"
+gas_ch4_kg_per_mmbtu,18.5,kg/MMBtu,,Rung-4 model,behind-the-meter-generation,,Methane delivered per MMBtu (HHV); model input set so the model reproduces the CAIEC-0926 technology factors and sensitivities
+btm_calibration_hhv_efficiency,0.33,fraction,33% HHV efficiency,Rung-4 model calibration,behind-the-meter-generation,odonoughue2014harmonization,
+btm_calibration_leakage,0.013,fraction,1.3% leakage,Rung-4 model calibration,behind-the-meter-generation,odonoughue2014harmonization,
+btm_calibration_target_gco2e_per_kwh,670,gCO2e/kWh,670 gCO₂e/kWh,Rung-4 model calibration,behind-the-meter-generation,odonoughue2014harmonization,Harmonized lifecycle median
+btm_calibration_gwp_ch4,29.8,x,,Rung-4 model calibration,behind-the-meter-generation,,The calibration keeps the GWP it was set with in CAIEC-0926 (decided 3 Dec 2026)
+btm_engine_slip_multiplier,1,x,,Rung-4 model sensitivity,behind-the-meter-generation,,1 = AP-42 full-load slip
+btm_efficiency_factor,1,x,,Rung-4 model sensitivity,behind-the-meter-generation,,1 = rated efficiency
 construction_gco2e_per_kwh,7,gCO2e/kWh,k_c=7,Facility energy,data-center-construction;adopted-factors;calculation-steps;worked-example,schneider2025tpulca;carbontrust2026video,
 embodied_gco2e_per_kwh_gpu,90,gCO2e/kWh,≈90 gCO₂e/kWh,GPU-served accelerator energy,amortization;adopted-factors;calculation-steps;worked-example;average-accelerator-power,nvidia2025pcf;ecologits,Adopted value; must equal the rounded derivation from the inputs below
 embodied_gco2e_per_kwh_tpu,145,gCO2e/kWh,≈145 gCO₂e/kWh,TPU-served accelerator energy,amortization;adopted-factors;calculation-steps,schneider2025tpulca,Adopted value; must equal the rounded derivation from the inputs below
@@ -24,4 +38,4 @@ tpu_machine_kgco2e,4664,kgCO2e,"4,664 kgCO₂e",Embodied derivation (TPU),accele
 tpu_chip_power_w,153,W,153 W,Embodied derivation (TPU),average-accelerator-power;amortization,schneider2025tpulca,Measured fleet mean per TPU v6e excluding host
 tpu_chips_per_machine,8,count,8 × 153 W,Embodied derivation (TPU),amortization,schneider2025tpulca,
 service_life_years,3,years,**3 years**,Embodied derivation (both),hardware-service-life;amortization,,3-6 year sensitivity range
-dev_ratio,1.5,x,**1.5**,Sector default development ratio,development-ratio;adopted-factors;calculation-steps;application-in-the-calculation;worked-example,epoch2026compute_expenses;semianalysis2026allocation,Provider rows in providers.csv may differ
+dev_ratio,1.6,x,**1.6**,Sector development ratio,development-ratio;adopted-factors;calculation-steps;measurement-basis-and-direction-of-error;worked-example,anthropic2026s1a;epoch2026compute_expenses;semianalysis2026allocation,"Anthropic audited 2025 compute: (7,326 − 2,773) ÷ 2,773 = 1.64, applied as 1.6 to every provider"

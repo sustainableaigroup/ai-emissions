@@ -255,11 +255,11 @@ The table below lists the central factors used at each stage of the calculation.
 | Idle and provisioned capacity, i | ×1.10 | ×1.10 | Production measurement | 5.3 |
 | Power usage effectiveness, p | ×1.45 | ×1.45 | Default proxy | 5.4 |
 | Combined serving uplift, h × i × p | ×2.39 | ×2.28 | Calculated | 5.5 |
-| Grid carbon intensity, CI | 0.41 kgCO₂e/kWh | 0.41 kgCO₂e/kWh | US lifecycle average | 6 |
+| Grid carbon intensity, CI | 0.43 kgCO₂e/kWh | 0.43 kgCO₂e/kWh | US lifecycle average, including grid losses | 6 |
 | Behind-the-meter override | 0.64 kgCO₂e/kWh | 0.64 kgCO₂e/kWh | Modelled lifecycle gas generation | 6.4 |
 | Embodied IT intensity, I_emb | 90 gCO₂e/kWh | 145 gCO₂e/kWh | Per kWh of accelerator energy | 7 |
 | Data center construction, k_c | 7 gCO₂e/kWh | 7 gCO₂e/kWh | Per kWh of facility electricity | 8 |
-| Model-development ratio, d | 1.5 | 1.5 | Sector-level proxy | 9 |
+| Model-development ratio, d | 1.6 | 1.6 | Provider audited disclosure, applied sector-wide | 9 |
 : Adopted factors. Values apply to the central calculation; sensitivities are reported in §11. {#tbl-adopted-factors-values-apply-to-the-central-calculatio tbl-colwidths="[26,20,20,30,4]"}
 
 ## 1.5 AI Terms in GHG Accounting Language {#ai-terms-in-ghg-accounting-language}
@@ -313,10 +313,11 @@ Factors that vary by serving hardware are assigned to a hardware class: **TPU-se
 | Serving accelerator energy | CLEER estimate per token and model [@saig2026cleer] | 4 |
 | Host CPU, DRAM, NICs, storage, fans and PSU losses | ×1.50 GPU-served; ×1.43 TPU-served [@google2025environmental; @latif2025empirical; @nvidia_dgx_h100] | 5.2 |
 | Idle and provisioned capacity | ×1.10; serving energy only [@google2025environmental; @oviedo2026joule] | 5.3 |
-| Facility overhead | PUE; default 1.45 [@watershed2026ai; @lbnl2024datacenter] | 5.4 |
+| Facility overhead | PUE; default 1.45 [@lbnl2025update; @watershed2026ai] | 5.4 |
 | Model development | Development ratio d applied to serving accelerator energy | 9 |
 | Embodied IT hardware | Accelerator, host tray and distribution, amortized | 7 |
 | Data center construction | 7 gCO₂e/kWh of facility electricity [@schneider2025tpulca] | 8 |
+| Grid transmission and distribution losses | Grid factors at rungs 1–3 divided by (1 − 4.4%) [@cornerstone2026egrid] | 6.3 |
 : Sources included in the system boundary. {#tbl-sources-included-in-the-system-boundary tbl-colwidths="[46,50,4]"}
 
 ## 2.4 Excluded Sources {#excluded-sources}
@@ -411,7 +412,7 @@ Google does not make TPU power telemetry available through an equivalent of NVID
 
 ## 4.4 Reasoning Modes {#reasoning-modes}
 
-Reasoning levels of the same model are not treated as separate models \- reasoning level changes the amount of generation permitted rather than the per-token energy intensity of a distinct model, so additional reasoning increases emissions through the output token count, `Tₒᵤₜ`, rather than through a separate `ēₒᵤₜ`. Where provider telemetry already includes reasoning tokens within completion tokens, no additional reasoning multiplier is applied.
+Reasoning levels of the same model are not treated as separate models \- reasoning level changes the amount of generation permitted rather than the per-token energy intensity of a distinct model, so additional reasoning increases emissions through the output token count, `Tₒᵤₜ`, rather than through a separate `ēₒᵤₜ`. Where provider telemetry already includes reasoning tokens within completion tokens, no additional reasoning multiplier is applied. Where telemetry reports reasoning tokens separately from completion tokens, as Gemini does with its thinking-token count, they are added to `Tₒᵤₜ`. Tokens fed back to the model from tool use are input tokens. Activity data are reconciled against the provider's total token count, so that no token class is counted twice or left out.
 
 
 # 5. Facility Energy {#facility-energy}
@@ -473,14 +474,22 @@ PUE is the ratio of total facility electricity to IT equipment electricity.
 | :---- | :---- |
 | 1 | Facility-specific PUE where both serving site and site PUE are disclosed |
 | 2 | Provider fleet-average PUE where the disclosure demonstrably covers the capacity serving the workload |
-| 3 | **1.45**, the US average applied in Watershed's open AI emissions framework, derived from LBNL (2024) Figure 4.6 [@watershed2026ai; @lbnl2024datacenter] |
+| 3 | **1.45**, the US data center average for 2024 in LBNL's 2025 update, also applied in Watershed's open AI emissions framework [@lbnl2025update; @watershed2026ai] |
 : Hierarchy for selecting the PUE factor. {#tbl-hierarchy-for-selecting-the-pue-factor tbl-colwidths="[4,96]"}
 
 If a provider can specify the region/site serving the AI workload, that specific site’s PUE shall be used (rung 1). If a provider does not share this information but can guarantee that the workload is served only on first-party data centers, provider fleet-average PUE shall be used (rung 2). However, public evidence[^1] exists connecting every hyperscaler to third-party data center providers (e.g. neoclouds).
 
 Hyperscaler fleet-average PUE values do not include third-party data centers. Therefore, no current provider disclosure is treated as satisfying rung 2, because providers may use contracted third-party capacity outside their reported owned-facility fleets. Due to this situation, rung 3 is the likely scenario unless rung 1 is satisfied.
 
-The value of 1.45 is a proxy, not a measurement of the serving facility[^2]. Documented scenarios are 1.09 for Google's measured fleet [@google2025environmental], 1.20 for a purpose-built AI facility [@oviedo2026joule] and 1.56 for the global data center average [@uptime2024survey]. The 1.09 scenario reduces the serving chain by approximately 25%.
+::: {.change #C1226-09 type="data" from="0926" anchor="power-usage-effectiveness"}
+The default PUE of 1.45 is now sourced to LBNL's 2025 update, which puts the US average at 1.45 for 2024, and a 1.145 scenario for AI-optimized facilities is added. The central value and the F.4 reference inventory do not change.
+:::
+
+::: {.change #C1226-10 type="data" from="0926" anchor="power-usage-effectiveness"}
+The global-average PUE scenario moves from 1.56 to 1.52 with Uptime Institute's 2026 survey, and the compounded upper bound in §11.3 from +62% to +58%. The central value and the F.4 reference inventory do not change.
+:::
+
+The value of 1.45 is a proxy, not a measurement of the serving facility[^2]. Documented scenarios are 1.09 for Google's measured fleet in 2025 [@google2026environmental], 1.145 for AI-optimized facilities in LBNL's 2025 update [@lbnl2025update], 1.20 for a purpose-built AI facility [@oviedo2026joule] and 1.52 for the global data center average, or 1.36 when weighted by facility capacity [@uptime2026survey; @uptime2026pue]. The 1.09 scenario reduces the serving chain by approximately 25%.
 
 ## 5.5 Adopted Factors {#adopted-factors-1}
 
@@ -519,9 +528,9 @@ Request-level serving location and electricity supply are generally unavailable 
 
 | Rung | Basis |
 | :---- | :---- |
-| 1\. Preferred | Region-specific grid factor where serving region is disclosed |
-| 2\. Fallback | Provider-disclosed fleet-average emissions factor |
-| 3\. Default | **0.41 kgCO₂e/kWh** lifecycle: eGRID2024 US national CO₂e total output rate plus upstream fuel supply [@cornerstone2026egrid; @alvarez2018methane] |
+| 1\. Preferred | Region-specific grid factor where serving region is disclosed, grossed up by the national grid loss rate unless the factor already includes losses |
+| 2\. Fallback | Provider-disclosed fleet-average emissions factor, grossed up by the national grid loss rate unless the factor already includes losses |
+| 3\. Default | **0.43 kgCO₂e/kWh** lifecycle: eGRID2024 US national CO₂e total output rate plus upstream fuel supply, including grid losses [@cornerstone2026egrid; @alvarez2018methane] |
 | 4\. Behind-the-meter override | **0.64 kgCO₂e/kWh** lifecycle natural-gas generation, blended across the US behind-the-meter technology mix, where documented exposure exists and actual generation data are unavailable [@holbrook2026behindthemeter; @odonoughue2014harmonization; @alvarez2018methane] |
 : Hierarchy for selecting the electricity carbon-intensity factor. {#tbl-hierarchy-for-selecting-the-electricity-carbon-intensi tbl-colwidths="[15,85]"}
 
@@ -533,13 +542,19 @@ Both location-based and market-based emissions are reported. Location-based emis
 
 All factors are stated on a lifecycle basis. The customer reports these emissions under Scope 3 Category 1, which covers the cradle-to-gate emissions of a purchased service. Upstream emissions of US grid electricity exceed the 1% threshold in §2.4 and are included.
 
-Grid factors at rungs 1 to 3 have two components: the generation component is the eGRID CO₂e total output rate for the applicable region, and the upstream component is the fossil heat input per MWh of net generation in that region, derived from eGRID fuel-specific output and input emission rates and resource mix, multiplied by a fuel-specific upstream intensity. Natural gas uses 16.7 kgCO₂e/GJ, an author calculation combining supply-chain methane at the 2.3% leakage rate [@alvarez2018methane], converted at the AR6 GWP100 value [@ipcc2021ar6ch7], with non-methane upstream emissions [@argonne2025greet]. Coal uses 6.0 kgCO₂e/GJ and oil 12.0 kgCO₂e/GJ [@argonne2025greet]. Upstream emissions of non-fossil generation are below the §2.4 threshold and are excluded.
+Grid factors at rungs 1 to 3 have two components: the generation component is the eGRID CO₂e total output rate for the applicable region, and the upstream component is the fossil heat input per MWh of net generation in that region, derived from eGRID fuel-specific output and input emission rates and resource mix, multiplied by a fuel-specific upstream intensity. Natural gas uses 16.7 kgCO₂e/GJ, an author calculation combining supply-chain methane at the 2.3% leakage rate [@alvarez2018methane], converted at the AR6 GWP100 value for fossil methane because supply-chain methane is a fugitive emission [@ipcc2021ar6ch7; @ghgprotocol_gwp], with non-methane upstream emissions [@argonne2025greet]. Coal uses 6.0 kgCO₂e/GJ and oil 12.0 kgCO₂e/GJ [@argonne2025greet]. Upstream emissions of non-fossil generation are below the §2.4 threshold and are excluded.
 
-Applied to eGRID2024 national data, fossil heat input is 3.47 GJ/MWh of gas, 1.72 GJ/MWh of coal and 0.06 GJ/MWh of oil. The upstream component is 0.069 kgCO₂e/kWh and the rung-3 default is:
+::: {.change #C1226-03 type="method" from="0926" anchor="default-grid-factor"}
+Grid factors at rungs 1 to 3 now include transmission and distribution losses, at the eGRID2024 US grid gross loss rate of 4.4%. The rung-3 default rises from 0.41 to 0.43 kgCO₂e/kWh, and operational emissions at rungs 1 to 3 rise by 4.6%. Rung 4, which applies to every provider in this version, does not change, so the F.4 reference inventory does not change.
+:::
 
-$$CI=0.341_{\text{generation}}+0.069_{\text{upstream}}=0.41\ \mathrm{kgCO_2e/kWh}$$
+Applied to eGRID2024 national data, fossil heat input is 3.47 GJ/MWh of gas, 1.72 GJ/MWh of coal and 0.06 GJ/MWh of oil. The upstream component is 0.069 kgCO₂e/kWh.
 
-The generation component is the eGRID2024 US national CO₂e output rate, reconstructed using EPA's published eGRID methodology and 2024 inputs [@cornerstone2026egrid]. Transmission and distribution losses are not added, as large data centers connect at transmission voltage, where losses are below the grid-average rate; this is a simplifying assumption. US data centers are disproportionately located in regions with above-average grid carbon intensity, so the national default may understate actual serving emissions [@guidi2024datacenter].
+Grid factors at rungs 1 to 3 include transmission and distribution losses. The factor is divided by (1 − GGL), where GGL is the eGRID2024 US grid gross loss rate of 4.4% [@cornerstone2026egrid]. The rung-3 default is:
+
+$$CI=\frac{0.341_{\text{generation}}+0.069_{\text{upstream}}}{1-0.044}=0.43\ \mathrm{kgCO_2e/kWh}$$
+
+The generation component is the eGRID2024 US national CO₂e output rate, reconstructed using EPA's published eGRID methodology and 2024 inputs [@cornerstone2026egrid]. eGRID converts CH₄ and N₂O using AR5 values. These gases contribute about 0.5% of the generation rate, and restating them to AR6 changes the factor by less than 0.01%. The national loss rate applies at every grid rung, including region-specific factors at rung 1, because published regional loss rates differ in scope and most include distribution losses that transmission-connected facilities do not incur. Large AI data centers typically connect at transmission voltage and bypass distribution losses, so the grid-average rate is likely to overstate losses for these facilities. A factor that already includes losses is not grossed up again. Rung 4 generation is on site or dedicated and carries no grid losses. US data centers are disproportionately located in regions with above-average grid carbon intensity, so the national default may understate actual serving emissions [@guidi2024datacenter].
 
 ## 6.4 Behind-the-Meter Generation {#behind-the-meter-generation}
 
@@ -547,9 +562,13 @@ A grid-average factor is not representative where the electricity serving a faci
 
 The share of provider load served behind the meter is not inferred. Where exposure is documented and no load share is available, rung 4 is applied unblended at provider level as the conservative fallback. Because conservatism is applied at this step, the rung-4 factor is set as a central estimate, not an upper bound.
 
-The factor includes combustion CO₂, combustion CH₄ and N₂O, upstream methane leakage, other upstream supply chain emissions and plant infrastructure. Methane and nitrous oxide are converted using 100-year global warming potentials from the IPCC Sixth Assessment Report (CH₄ 29.8, N₂O 273), the basis required by the GHG Protocol [@ipcc2021ar6ch7; @ghgprotocol_gwp].
+::: {.change #C1226-02 type="data" from="0926" anchor="behind-the-meter-generation"}
+Methane from combustion, including engine slip, is converted at the AR6 non-fossil GWP (27.0) instead of the fossil value (29.8), which counted the carbon in slipped methane twice. The rung-4 factor falls from 0.640 to 0.636 kgCO₂e/kWh and the reciprocating engine factor from 0.73 to 0.72. The F.4 reference inventory falls by 0.6%.
+:::
 
-Heat rates are derived from rated manufacturer efficiencies on a lower heating value (LHV) basis and converted to higher heating value (LHV/HHV = 0.901). Combustion CO₂ is 53.06 kgCO₂/MMBtu [@epa_40cfr98_c1]. Combustion CH₄ and N₂O for turbines, and methane slip from lean-burn reciprocating engines, follow EPA AP-42 Tables 3.1-2a and 3.2-2 [@epa_ap42]. Upstream methane is calculated at the measured national supply chain leakage rate of 2.3% [@alvarez2018methane]. Other upstream emissions are calibrated so that a combustion turbine at 33% HHV efficiency and 1.3% leakage reproduces the harmonized lifecycle median of 670 gCO₂e/kWh [@odonoughue2014harmonization].
+The factor includes combustion CO₂, combustion CH₄ and N₂O, upstream methane leakage, other upstream supply chain emissions and plant infrastructure. Gases are converted using 100-year global warming potentials from the IPCC Sixth Assessment Report, as recommended by the GHG Protocol [@ipcc2021ar6ch7; @ghgprotocol_gwp]. Upstream methane leakage is a fugitive emission of fossil methane and uses the fossil value (CH₄ 29.8). Combustion CH₄, including methane slip, uses the non-fossil value (CH₄ 27.0), because the carbon in unburned fuel is already counted in combustion CO₂. N₂O uses 273.
+
+Heat rates are derived from rated manufacturer efficiencies on a lower heating value (LHV) basis and converted to higher heating value (LHV/HHV = 0.901). Combustion CO₂ is 53.06 kgCO₂/MMBtu [@epa_40cfr98_c1]. Combustion CH₄ and N₂O for turbines (8.6 × 10⁻³ and 3.0 × 10⁻³ lb/MMBtu), and methane slip from four-stroke lean-burn reciprocating engines (1.25 lb/MMBtu), follow EPA AP-42 Tables 3.1-2a and 3.2-2 [@epa_ap42]. Upstream methane is calculated at the measured national supply chain leakage rate of 2.3% [@alvarez2018methane]. Other upstream emissions are calibrated so that a combustion turbine at 33% HHV efficiency and 1.3% leakage reproduces the harmonized lifecycle median of 670 gCO₂e/kWh [@odonoughue2014harmonization]. The calibration keeps the values it was set with in CAIEC-0926; with the methane values above, the same turbine gives 670 gCO₂e/kWh to the nearest gram.
 
 The factor is blended across the technology mix of binding behind-the-meter generation orders for US AI data centers, approximately 75 GW as of Q3 2026\. Steam turbines are treated as the bottoming cycle of combined-cycle blocks, and undisclosed capacity is assigned the fleet average [@holbrook2026behindthemeter].
 
@@ -557,18 +576,30 @@ The factor is blended across the technology mix of binding behind-the-meter gene
 | Technology | LHV efficiency | Emission factor kgCO₂e/kWh | Share of generation |
 | :---- | :---- | :---- | :---- |
 | Gas turbines, simple cycle | 38% | 0.70 | 35.3% |
-| Reciprocating engines | 45% | 0.73 | 32.3% |
+| Reciprocating engines | 45% | 0.72 | 32.3% |
 | Combined cycle (gas turbine and steam) | 55% | 0.49 | 26.0% |
 | Solid oxide fuel cells | 54% | 0.49 | 5.1% |
 | Other or undisclosed | Fleet average | 0.64 | 1.3% |
 | **Fleet blended** | **—** | **0.64** | **100.0%** |
-: Behind-the-meter technology mix and emission factors. {#tbl-behind-the-meter-technology-mix-and-emission-factors tbl-colwidths="[30,25,30,15]"}
+: Behind-the-meter technology mix and emission factors. The fleet-blended factor used in the calculation is 0.636 kgCO₂e/kWh before rounding. {#tbl-behind-the-meter-technology-mix-and-emission-factors tbl-colwidths="[30,25,30,15]"}
 
 The same method applied to a combustion turbine at 33% HHV efficiency yields 0.73 kgCO₂e/kWh at 2.3% leakage, consistent with the leakage-adjusted harmonized estimate. The difference between the two factors reflects the higher-efficiency combined-cycle and fuel cell capacity in the current behind-the-meter mix.
 
-At the EPA inventory-implied leakage rate of 1.4%, the factor is 0.60 kgCO₂e/kWh [@alvarez2018methane]. At the 2.43% weighted average from aerial measurement of six US production regions, it is 0.65 kgCO₂e/kWh [@sherwin2024methane]. At 3.7% Permian Basin leakage, it is 0.71 kgCO₂e/kWh [@zhang2020permian]. Excluding reciprocating engine methane slip reduces the factor to 0.60 kgCO₂e/kWh. On a 20-year GWP basis, reported for context only, the factor is 0.92 kgCO₂e/kWh.
+::: {.change #C1226-06 type="data" from="0926" anchor="behind-the-meter-generation"}
+New sensitivity cases for engine slip at part load (0.68 kgCO₂e/kWh) and for Permian Basin leakage measured separately in Texas (0.72) and New Mexico (1.01), replacing the single 3.7% Permian case. On-site facility leaks are disclosed as an unquantified omission. The central factor and the F.4 reference inventory do not change.
+:::
 
-Rated efficiencies are used because they are published and verifiable. Islanded plants hold spinning reserves and follow rapid AI load fluctuations, which lowers operating efficiency below rated values [@holbrook2026behindthemeter]. A 5% relative efficiency loss would raise the factor to 0.68 kgCO₂e/kWh, so the adopted factor is more likely to understate than overstate operating emissions. The 0.64 kgCO₂e/kWh factor is a modelled proxy, not provider-specific measured generation data, and is replaced where a provider discloses verifiable generation data. Technology weights are updated as the behind-the-meter order book and operating fleet evolve.
+At the EPA inventory-implied leakage rate of 1.4%, the factor is 0.59 kgCO₂e/kWh [@alvarez2018methane]. At the 2.43% weighted average from aerial measurement of six US production regions, it is 0.64 kgCO₂e/kWh [@sherwin2024methane]. In the Permian Basin, aerial measurement found 4.0% leakage on the Texas side and 9.4% on the New Mexico side, giving 0.72 and 1.01 kgCO₂e/kWh [@sherwin2024methane]. Excluding reciprocating engine methane slip reduces the factor to 0.59 kgCO₂e/kWh. Slip rises when engines run at part load, which manufacturers do not characterize; at twice the AP-42 full-load rate, about 6% of fuel methane, the factor is 0.68 kgCO₂e/kWh. On a 20-year GWP basis (CH₄ 82.5 fossil and 79.7 non-fossil), reported for context only, the factor is 0.91 kgCO₂e/kWh.
+
+Rated efficiencies are used because they are published and verifiable. Islanded plants hold spinning reserves and follow rapid AI load fluctuations, which lowers operating efficiency below rated values [@holbrook2026behindthemeter]. A 5% relative efficiency loss would raise the factor to 0.67 kgCO₂e/kWh, so the adopted factor is more likely to understate than overstate operating emissions. Leaks within the generation site, between the pipeline connection and the generators, are not quantified in published evidence and are not included; they would raise the factor. The 0.64 kgCO₂e/kWh factor is a modelled proxy, not provider-specific measured generation data, and is replaced where a provider discloses verifiable generation data. Technology weights are updated as the behind-the-meter order book and operating fleet evolve.
+
+::: {.change #C1226-07 type="data" from="0926" anchor="behind-the-meter-generation"}
+New sensitivity case weighting the technology factors by planned behind-the-meter capacity (0.60 kgCO₂e/kWh). The central factor and the F.4 reference inventory do not change.
+:::
+
+Weighted instead by all planned behind-the-meter capacity for data centers (reciprocating engines 27%, simple-cycle turbines 25%, combined cycle 42% and fuel cells 6%), the factor is 0.60 kgCO₂e/kWh [@earthjustice2026gasrush]. The central value keeps the binding-order mix, because planned capacity includes projects that may not be built, and the same study corroborates the technology factors and documents exposure for the providers in scope.
+
+The technology factors and every sensitivity in this section are calculated from the inputs above, held with the other factors in the report's data tables, so each can be reproduced and every change traced.
 
 # 7. Embodied Carbon of IT Hardware {#embodied-carbon-of-it-hardware}
 
@@ -631,7 +662,7 @@ where `M` is embodied emissions per serving machine, `L` is service life in year
 
 ### Hardware Service Life {#hardware-service-life}
 
-Published and practitioner assumptions range from 3 to 6 years [@schneiderelectric2023wp99; @falk2025a100; @ademe2026gpu; @ostrouchov2020gpu]. Google applies 6 years uniformly across five TPU generations as an accounting convention [@schneider2025tpulca; @jouppi2026micro]. The calculation adopts **3 years**, with a 3–6 year sensitivity range. A shorter life allocates the same manufacturing emissions across fewer lifetime accelerator kWh, so the choice is conservative; but it is not a measured mean hardware life and will be reviewed as fleet-survival evidence for H100-class and later hardware becomes available. The same life applies to both hardware classes because its evidentiary basis does not vary by accelerator vendor.
+Published and practitioner assumptions range from 3 to 6 years [@schneiderelectric2023wp99; @falk2025a100; @ademe2026gpu; @ostrouchov2020gpu]. Google applies 6 years uniformly across five TPU generations as an accounting convention [@schneider2025tpulca; @jouppi2026micro]. The calculation adopts **3 years**, with a 3–6 year sensitivity range. A shorter life allocates the same manufacturing emissions across fewer lifetime accelerator kWh, so the choice is conservative; but it is not a measured mean hardware life and will be reviewed as fleet-survival evidence for H100-class and later hardware becomes available. The same life applies to both hardware classes because its evidentiary basis does not vary by accelerator vendor. Service life is the time the hardware serves in the provider's fleet. Hardware resold or reused after it leaves that fleet is not credited: its later use belongs to another inventory, and providers do not publish the condition or destination of retired hardware.
 
 ### Average Accelerator Power {#average-accelerator-power}
 
@@ -682,29 +713,49 @@ The calculation does not forecast a model's lifetime output or amortize an indiv
 
 ## 9.3 Development Ratio {#development-ratio}
 
-The ratio d is derived from two independent sources; both describe how frontier providers divide accelerator capacity between building models and serving requests, and neither is a direct energy measurement.
+::: {.change #C1226-01 type="data" from="0926" anchor="development-ratio"}
+The development ratio rises from 1.5 to 1.6, based on Anthropic's audited 2025 compute costs. The F.4 reference inventory rises by 3.9%; inference footprints do not change.
+:::
+
+The ratio d is derived from Anthropic's audited financial statements, the first provider disclosure that separates the cost of compute used to serve paying customers from total compute spending [@anthropic2026s1a]. Two earlier estimates from independent sources corroborate its magnitude.
 
 
 | Source | Basis | d |
 | :---- | :---- | ----: |
+| Anthropic S-1/A (2026), Note 8 | Audited 2025 compute: \$7,326m in total, of which \$2,773m in cost of revenue serving paying customers; d = (7,326 − 2,773) ÷ 2,773 [@anthropic2026s1a] | 1.64 |
 | Epoch AI (2026) | Anthropic 2025 compute spending: \$4.1bn development compute from press reporting, against \$2.7bn serving compute implied by reported revenue of \$4.5bn and a 40% gross margin [@epoch2026compute_expenses] | 1.52 |
 | SemiAnalysis (2026) | Allocation of frontier-lab accelerator capacity: 50% research and experimentation, 10% final training runs, 40% request serving; d = 60 ÷ 40 [@semianalysis2026allocation] | 1.50 |
-| **Applied value** |  | **1.5** |
-: Evidence supporting the default model-development ratio. {#tbl-evidence-supporting-the-default-model-development-rati tbl-colwidths="[15,80,5]"}
+| **Applied value** |  | **1.6** |
+: Evidence supporting the model-development ratio. {#tbl-evidence-supporting-the-default-model-development-rati tbl-colwidths="[15,80,5]"}
 
-The two derivations rely on different evidence, a financial reconstruction in the first case and an industry compute allocation in the second. They differ by 0.019, or 1.2% of the lower estimate. The lower value is applied.
+The audited 2025 value of 1.64 is applied, rounded down to 1.6. It is the only figure in the table drawn from audited accounts rather than reconstructed from reporting or interviews, and it lies above both earlier estimates.
+
+Compute serving free-tier users is recorded in sales and marketing (\$911m in 2025), not in cost of revenue, so it is counted on the development side of the 2025 ratio. Treating it as serving lowers d to 0.99, so 0.99–1.64 brackets the 2025 value. The unaudited nine months to September 2026 give 2.91, but include \$5.0bn of short-term compute bought at a premium in the third quarter and sales-and-marketing compute of \$6.6bn, which bound the period between 0.65 and 2.91. These are reported as sensitivities in §11.3 and are not used for the central value. The 2024 value, 2.35, reflects a year in which serving revenue was still small.
 
 The SemiAnalysis allocation implies that final training runs account for 10 ÷ 60, or 16.7%, of development compute, with the remaining 83.3% covering research, failed runs, experimentation and unreleased models. Epoch AI's separate estimates of 9.6% to 22.6% bracket this value. A method limited to published training-compute figures would capture roughly one sixth of the development activity it is intended to measure.
 
-The result is consistent with Watershed's framework, which reports training at 32–56% of a model's total footprint depending on assumptions [@watershed2026ai]. In the worked example in §10.2, development accounts for 58% of the inventory footprint, slightly above that range, as expected for a boundary that includes research and experimentation as well as training.
+The result is consistent with Watershed's framework, which reports training at 32–56% of a model's total footprint depending on assumptions [@watershed2026ai]. In the worked example in §10.2, development accounts for 59% of the inventory footprint, slightly above that range, as expected for a boundary that includes research and experimentation as well as training.
 
 ::: {.callout-important title="Key finding" icon=false}
-The calculation adopts a development-to-serving accelerator-energy ratio of **1.5**, a sector-level proxy supported by two independent estimates, not a provider measurement. A provider does not receive a lower development factor solely because it publishes less information.
+The calculation adopts a development-to-serving accelerator-energy ratio of **1.6**, from a provider's audited compute costs and applied to every provider. It is a spending ratio, not an energy measurement. A provider does not receive a lower development factor solely because it publishes less information.
 :::
 
 ## 9.4 Provider Classification {#provider-classification}
 
 Corporate-level allocation is appropriate only where the provider activity being allocated is sufficiently homogeneous. For providers whose operations substantially comprise development and serving of language models, the sector-level factor applies. Diversified providers require a more granular assessment where evidence permits.
+
+The development ratio applied to each provider follows an evidence hierarchy.
+
+
+| Tier | Basis | Applied in this version |
+| :---- | :---- | :---- |
+| 1 | Provider disclosure of development and serving energy | None |
+| 2 | Provider life-cycle assessment separating development from serving | None |
+| 3 | Provider audited financial disclosure separating serving compute from total compute | Anthropic |
+| 4 | Sector ratio derived from tier-3 evidence | All other providers |
+: Evidence hierarchy for the development ratio. {#tbl-evidence-hierarchy-for-the-development-ratio tbl-colwidths="[6,64,30]"}
+
+A provider with tier-1 or tier-2 evidence replaces the sector ratio with its own. Tier-3 evidence for Anthropic currently gives the same value as the sector ratio, because the sector ratio is derived from it.
 
 Google's published 60:40 inference-to-training split for its broader machine-learning fleet is not used as the central factor [@patterson2022goodnews] \- although first-party and energy-denominated, it covers a machine-learning estate that includes search, advertising and recommendation systems and is not representative of a frontier-model business line. It is retained as a lower-bound reference.
 
@@ -722,7 +773,7 @@ Where a provider serves a model developed by another organization, including ope
 
 ## 9.6 Measurement Basis and Direction of Error {#measurement-basis-and-direction-of-error}
 
-Both sources measure the allocation of spending or capacity, not energy. Development workloads generally sustain higher accelerator utilization than serving and are typically contracted on reserved (versus on-demand) terms, so a dollar of development compute likely represents more accelerator-hours and higher average power than a dollar of serving compute. The energy-basis ratio is therefore likely higher than 1.5, and the adopted value is more likely to understate than overstate development emissions. No adjustment is made because the evidence does not quantify the conversion.
+All three sources measure the allocation of spending or capacity, not energy. Development workloads generally sustain higher accelerator utilization than serving and are typically contracted on reserved (versus on-demand) terms, so a dollar of development compute likely represents more accelerator-hours and higher average power than a dollar of serving compute. The energy-basis ratio is therefore likely higher than 1.6, and the adopted value is more likely to understate than overstate development emissions. No adjustment is made because the evidence does not quantify the conversion.
 
 An opposing effect applies to embodied emissions. Development hardware likely operates at higher average power than the 40%-of-TDP assumption behind the central GPU embodied factor, so applying that factor to development may overstate development-related embodied emissions. Both effects are disclosed separately and are not netted.
 
@@ -733,9 +784,9 @@ Except for reporting-period activity data, factors are fixed and versioned throu
 ## 10.1 Calculation Steps {#calculation-steps}
 
 1. **Serving accelerator energy:** $E_{\mathrm{acc}}=\sum_m [T_{\mathrm{in}}(m)\bar e_{\mathrm{in}}(m)+T_c(m)r(m)\bar e_{\mathrm{in}}(m)+T_{\mathrm{out}}(m)\bar e_{\mathrm{out}}(m)]$.
-2. **Development accelerator energy:** $E_{\mathrm{dev}}=\sum_v d(v)E_{\mathrm{acc}}(v)$, with default $d=1.5$.
+2. **Development accelerator energy:** $E_{\mathrm{dev}}=\sum_v d(v)E_{\mathrm{acc}}(v)$, with default $d=1.6$.
 3. **Facility energy:** $E_{\mathrm{fac}}=E_{\mathrm{acc}}\times h\times1.10\times1.45+E_{\mathrm{dev}}\times h\times1.45$, where $h=1.50$ for GPU-served and $h=1.43$ for TPU-served models.
-4. **Operational emissions:** $Op=E_{\mathrm{fac}}\times CI$, recording the provider's grid-factor rung.
+4. **Operational emissions:** $Op=E_{\mathrm{fac}}\times CI$, recording the provider's grid-factor rung. CI includes grid losses at rungs 1 to 3.
 5. **Construction:** $Con=E_{\mathrm{fac}}\times0.007\,\mathrm{kgCO_2e/kWh}$.
 6. **Embodied IT:** $Emb=(E_{\mathrm{acc}}+E_{\mathrm{dev}})\times I_{\mathrm{emb}}$, with $I_{\mathrm{emb}}=0.090$ for GPU-served and $0.145\,\mathrm{kgCO_2e/kWh}$ for TPU-served models.
 7. **Reported emissions:** $Op+Con+Emb$.
@@ -744,19 +795,19 @@ Market-based emissions are calculated and reported alongside the location-based 
 
 ## 10.2 Worked Example {#worked-example}
 
-Assume serving accelerator energy of 80.3 MWh, GPU-served hardware, the rung-3 grid factor of 0.41 kgCO₂e/kWh and d = 1.5.
+Assume serving accelerator energy of 80.3 MWh, GPU-served hardware, the rung-3 grid factor of 0.43 kgCO₂e/kWh (0.429 before rounding) and d = 1.6.
 
 
 | Term | Calculation | Result |
 | :---- | :---- | ----: |
-| Development accelerator energy | 80.3 MWh × 1.5 | 120.5 MWh |
-| Facility energy | 80.3 × 2.3925 + 120.5 × 2.175 | 454.2 MWh |
-| Operational emissions, location-based | 454.2 MWh × 0.41 kg/kWh | 186.2 tCO₂e |
-| Data center construction | 454.2 MWh × 7 g/kWh | 3.2 tCO₂e |
-| Embodied IT | 200.8 MWh × 90 g/kWh | 18.1 tCO₂e |
-| **Inventory footprint, location-based** |  | **207.5 tCO₂e** |
-| Of which model development |  | 120.1 tCO₂e |
-| **Inference footprint, location-based** | Serving component only | **87.4 tCO₂e** |
+| Development accelerator energy | 80.3 MWh × 1.6 | 128.5 MWh |
+| Facility energy | 80.3 × 2.3925 + 128.48 × 2.175 | 471.6 MWh |
+| Operational emissions, location-based | 471.6 MWh × 0.429 kg/kWh | 202.3 tCO₂e |
+| Data center construction | 471.6 MWh × 7 g/kWh | 3.3 tCO₂e |
+| Embodied IT | 208.8 MWh × 90 g/kWh | 18.8 tCO₂e |
+| **Inventory footprint, location-based** |  | **224.4 tCO₂e** |
+| Of which model development |  | 133.4 tCO₂e |
+| **Inference footprint, location-based** | Serving component only | **91.0 tCO₂e** |
 : Worked example of the assembled inventory calculation. {#tbl-worked-example-of-the-assembled-inventory-calculation}
 
 
@@ -764,7 +815,7 @@ Assume serving accelerator energy of 80.3 MWh, GPU-served hardware, the rung-3 g
 ![Worked-example emissions shown by inventory boundary and by emission source. The two decompositions are complementary; model development is included within operational, embodied and construction totals.](assets/fig-emissions-breakdown.svg){#fig-emissions-breakdown width=100%}
 
 ::: {.callout-important title="Key finding" icon=false}
-In the worked example, the inventory footprint is 207.5 tCO₂e, 2.37 times the inference footprint. Model development contributes 120.1 tCO₂e, or 58%. Embodied IT and construction together contribute approximately 10%.
+In the worked example, the inventory footprint is 224.4 tCO₂e, 2.47 times the inference footprint. Model development contributes 133.4 tCO₂e, or 59%. Embodied IT and construction together contribute approximately 10%.
 :::
 
 ## 10.3 Boundary Integrity Checks {#boundary-integrity-checks}
@@ -792,7 +843,7 @@ The calculation produces two related footprints. The **inference footprint** rep
 | Public model-efficiency comparison | Inference | Avoids introducing a provider-level development factor unrelated to serving efficiency |
 : Footprint by reporting use. {#tbl-footprint-by-reporting-use tbl-colwidths="[30,10,60]"}
 
-Every reported figure identifies whether it is an inference or an inventory footprint. Where the inference footprint is reported, the ratio between the two is provided where relevant; in the worked example, it is 2.37.
+Every reported figure identifies whether it is an inference or an inventory footprint. Where the inference footprint is reported, the ratio between the two is provided where relevant; in the worked example, it is 2.47.
 
 
 # 11. Uncertainty {#uncertainty}
@@ -830,13 +881,17 @@ The model-development factor carries three principal systematic uncertainties: c
 | Host at nameplate ceiling | 1.82 × 1.10 × 1.45 | +21% [@nvidia_dgx_h100] |
 | Idle at highly utilized fleet | 1.50 × 1.05 × 1.45 | −4.5% [@google2025environmental; @oviedo2026joule] |
 | Idle at low-utilization bound | 1.50 × 1.20 × 1.45 | +9% [@oviedo2026joule] |
-| PUE at measured hyperscaler fleet | 1.50 × 1.10 × 1.09 | −25% [@google2025environmental] |
+| PUE at measured hyperscaler fleet | 1.50 × 1.10 × 1.09 | −25% [@google2026environmental] |
+| PUE at AI-optimized facility, LBNL | 1.50 × 1.10 × 1.145 | −21% [@lbnl2025update] |
 | PUE at purpose-built AI facility | 1.50 × 1.10 × 1.20 | −17% [@oviedo2026joule] |
-| PUE at global average | 1.50 × 1.10 × 1.56 | +8% [@uptime2024survey] |
+| PUE at global average | 1.50 × 1.10 × 1.52 | +5% [@uptime2026survey] |
 | Data center networking included | ×1.14 | +14% [@oviedo2026joule; @epoch2025gb200] |
 | Hardware life of 6 years | Embodied intensity halved | ~−4% of inventory footprint |
-| Compounded upper bound | 1.82 × 1.20 × 1.56 × 1.14 | +62% |
-: Sensitivity of the GPU serving chain and related embodied-emissions assumptions. {#tbl-sensitivity-of-the-gpu-serving-chain-and-related-embod}
+| Grid losses excluded (transmission-connected assumption) | CI × (1 − 0.044) | −4.4% of operational emissions at rungs 1 to 3 |
+| Development ratio, free-tier compute counted as serving | d = 1.0 | −22% of inventory footprint [@anthropic2026s1a] |
+| Development ratio, unaudited 2026 interim | d = 2.9 | +48% of inventory footprint [@anthropic2026s1a] |
+| Compounded upper bound | 1.82 × 1.20 × 1.52 × 1.14 | +58% |
+: Sensitivity of the GPU serving chain, embodied emissions and the development ratio. {#tbl-sensitivity-of-the-gpu-serving-chain-and-related-embod}
 
 The compounded upper bound assumes that several independent factor selections are simultaneously wrong in the same direction – as such, it is a stress case, not an expected outcome.
 
@@ -1105,6 +1160,7 @@ Energy is expressed in kWh, emissions in kgCO₂e and power in W unless otherwis
 | p | Power usage effectiveness | 5.4 |
 | E_fac | Facility energy | 5, 10 |
 | CI | Electricity carbon intensity, kgCO₂e/kWh | 6 |
+| GGL | Grid gross loss rate, the share of generated electricity lost in transmission and distribution | 6.3 |
 | k_c | Data center construction intensity, kgCO₂e/kWh of facility electricity | 8 |
 | M | Embodied carbon of a serving machine, kgCO₂e | 7 |
 | L | Hardware service life, years | 7 |
@@ -1120,7 +1176,8 @@ This register identifies the evidence supporting each input and distinguishes pr
 | Source | Key | Status | Principal use |
 | :---- | :---- | :---- | :---- |
 | SAIG, CLEER Technical Report (2026) | @saig2026cleer | Published methodology | Per-token accelerator energy |
-| Google, *Measuring the Environmental Impact of Delivering AI at Google Scale* (2025) | @google2025environmental | Published first-party fleet telemetry | Prompt-energy decomposition; host, idle and PUE evidence |
+| Google, *Measuring the Environmental Impact of Delivering AI at Google Scale* (2025) | @google2025environmental | Published first-party fleet telemetry | Prompt-energy decomposition; host and idle evidence |
+| Google, *Environmental Report* (2026) | @google2026environmental | Published first-party disclosure | Measured fleet PUE |
 | Schneider et al. (Google), *Life-Cycle Emissions of AI Hardware* (2025) | @schneider2025tpulca | Published first-party LCA | TPU embodied carbon and power, construction, host share, distribution, end-of-life |
 | Jouppi et al., *IEEE Micro* (2026) | @jouppi2026micro | Google-primary | TPU amortization convention and lifecycle split |
 | Latif et al. (2025) | @latif2025empirical | Peer-reviewed, physically metered | GPU host-power range |
@@ -1140,27 +1197,28 @@ This register identifies the evidence supporting each input and distinguishes pr
 | Spheron Network (2026) | @spheron2026inference | Vendor publication | GPU utilization sensitivity range |
 | Carbon Trust (2026) | @carbontrust2026video | Expert-reviewed study | Materiality precedent; construction comparison |
 | Watershed (2026) | @watershed2026ai | Published framework | Default PUE; framework alignment; training share |
-| LBNL (2024) | @lbnl2024datacenter | Published | US PUE series |
-| Uptime Institute (2024) | @uptime2024survey | Industry survey | Global PUE scenario |
-| Cornerstone Sustainability Data Initiative (2026) | @cornerstone2026egrid | EPA-method reconstruction | Rung-3 generation factor |
+| LBNL (2024); LBNL 2025 update (2026) | @lbnl2024datacenter; @lbnl2025update | Published | Default PUE; US PUE series; AI-optimized facility scenario |
+| Uptime Institute (2026) | @uptime2026survey; @uptime2026pue | Industry survey | Global PUE scenario |
+| Cornerstone Sustainability Data Initiative (2026) | @cornerstone2026egrid | EPA-method reconstruction | Rung-3 generation factor; grid gross loss rate |
 | Argonne National Laboratory, GREET (2025) | @argonne2025greet | Published LCA model | Upstream fuel factors |
 | Guidi et al. (2024) | @guidi2024datacenter | Published study | Data center grid-intensity comparison |
 | SemiAnalysis, Holbrook et al. (2026) | @holbrook2026behindthemeter | Analyst publication | Behind-the-meter technology mix |
+| Earthjustice and Better Data Center Project (2026) | @earthjustice2026gasrush | Advocacy research with published dataset | Planned-capacity technology mix; provider exposure |
 | O'Donoughue et al. (2014) | @odonoughue2014harmonization | Peer-reviewed harmonization | Gas lifecycle calibration |
 | Alvarez et al. (2018) | @alvarez2018methane | Peer-reviewed measurement | National methane leakage |
-| Sherwin et al. (2024) | @sherwin2024methane | Peer-reviewed measurement | Aerial leakage sensitivity |
-| Zhang et al. (2020) | @zhang2020permian | Peer-reviewed measurement | Permian leakage sensitivity |
+| Sherwin et al. (2024) | @sherwin2024methane | Peer-reviewed measurement | Aerial leakage sensitivity; Permian Basin cases |
 | EPA, 40 CFR 98 Table C-1; AP-42 | @epa_40cfr98_c1; @epa_ap42 | Regulatory emission factors | Combustion factors |
-| IPCC AR6 WGI Chapter 7 (2021); GHG Protocol GWP values | @ipcc2021ar6ch7; @ghgprotocol_gwp | Assessment; standard | GWP100 values |
+| IPCC AR6 WGI Chapter 7 (2021); GHG Protocol GWP values (2024) | @ipcc2021ar6ch7; @ghgprotocol_gwp | Assessment; standard | GWP100 values; fossil and non-fossil methane |
 | Climate Power and Cleanview tracker | @cleanview_tracker | Secondary tracker | Behind-the-meter exposure |
 | Nibler and Ropars (2025) | @nibler2025storage | Peer-reviewed | Storage power |
 | Coroamă (2021); Green Coding IO (2026); Mytton, Lundén and Malmodin (2024) | @coroama2021network; @greencoding2026co2formulas; @mytton2024network | Published; peer-reviewed | Network intensity and marginal-energy caveat |
 | OpenAI (2026); Anthropic (2026) | @openai2026tokens; @anthropic2026glossary | Provider documentation | Characters per token |
 | IEA (2025), *Energy and AI* | @iea2025energyai | Published | Storage context |
 | Artificial Analysis (2026) | @artificialanalysis2026pricing | Continuously updated benchmark | Cache-read price ratios |
-| Epoch AI (2026), compute expenses | @epoch2026compute_expenses | Published analysis | Development-to-serving ratio |
+| Anthropic, Form S-1/A (2026) | @anthropic2026s1a | Audited financial statements | Development ratio |
+| Epoch AI (2026), compute expenses | @epoch2026compute_expenses | Published analysis | Development ratio corroboration |
 | Epoch AI (2025, 2026), R&D compute composition | @epoch2025openai_experiments; @epoch2026final_runs | Published analysis | Final-training share |
-| SemiAnalysis (2026) | @semianalysis2026allocation | Analyst interview | Laboratory compute allocation |
+| SemiAnalysis (2026) | @semianalysis2026allocation | Analyst interview | Laboratory compute allocation; development ratio corroboration |
 | Bashir et al. (2026) | @bashir2026amortizing | Peer-reviewed | Corporate versus product allocation |
 | Patterson et al. (2022) | @patterson2022goodnews | Google-primary | Lower-bound development reference |
 | GHG Protocol Scope 3 Standard (2011); Scope 2 Guidance (2015); ICT Sector Guidance (2017) | @ghgp_scope3; @ghgprotocol2015scope2; @ghgp_ict | Published standards | Boundary, allocation, electricity accounting |
@@ -1180,6 +1238,6 @@ This register identifies the evidence supporting each input and distinguishes pr
 
 [^1]:  Examples of hyperscaler-neocloud exposure evidence: [Microsoft Azure](https://www.bloomberg.com/news/articles/2025-11-04/microsoft-neocloud-deals-cross-60-billion-in-ai-spending-frenzy), [Google Cloud](https://www.forbes.com/sites/iainmartin/2026/09/03/a-tiny-startup-helping-google-take-on-nvidia-is-now-worth-18-billion/), [Amazon Web Services](https://finance.yahoo.com/technology/ai/articles/prediction-amazon-ceo-andy-jassy-104500880.html), [Meta](https://nebius.com/newsroom/nebius-signs-new-ai-infrastructure-agreement-with-meta), [Oracle](https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live)
 
-[^2]:  LBNL's series reaches approximately 1.43 in 2023, and its 2024 scenarios range from approximately 1.33 to 1.45 [@lbnl2024datacenter]. The adopted value is at the upper end of that range and keeps this calculation directly aligned with Watershed's framework.
+[^2]:  LBNL's 2025 update puts the US average at 1.45 for 2024 [@lbnl2025update]; its 2024 report placed 2023 at approximately 1.43 [@lbnl2024datacenter]. The adopted value matches the latest national average and keeps this calculation directly aligned with Watershed's framework. LBNL's lower value for AI-optimized facilities is not applied centrally because the facilities serving a given workload are not disclosed, and providers also use third-party capacity.
 
 [^3]: Every AI provider and hyperscaler has some documented exposure to behind-the-meter gas generation.

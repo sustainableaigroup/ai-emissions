@@ -175,6 +175,69 @@ def serving_chain_gpu(P):
 
 
 # ---------------------------------------------------------------------------
+# Behind-the-meter gas generation (report §6.4). A reconstruction of the
+# calculation workbook from the method the report sets out. The published
+# central factor (grid_ci_rung4) is the reference; the model supplies the
+# technology factors and the change in the central factor under each
+# sensitivity, so every §6.4 value comes from one set of inputs.
+
+LB = 0.45359237           # kg per lb
+KWH_BTU = 3412.14         # Btu per kWh
+
+
+def btm_shares(d):
+    return {r["key"]: float(r["share"]) for r in d["btm"]}
+
+
+def btm_lhv(d):
+    return {r["key"]: float(r["lhv_efficiency"]) for r in d["btm"] if r["lhv_efficiency"]}
+
+
+def btm_generator(P, kind, hhv_eff, leakage=None, gwp_ch4=None, gwp_ch4_combustion=None, other=None):
+    """gCO2e per kWh generated, for one generator: combustion CO2, combustion CH4 and N2O (engine slip
+    for reciprocating engines), upstream methane leakage and other upstream emissions."""
+    fuel = KWH_BTU / hhv_eff / 1e6                                     # MMBtu (HHV) per kWh
+    leakage = P["methane_leakage_rate"] if leakage is None else leakage
+    gwp_f = P["gwp100_ch4"] if gwp_ch4 is None else gwp_ch4
+    gwp_c = P["gwp100_ch4_combustion"] if gwp_ch4_combustion is None else gwp_ch4_combustion
+    if kind == "rc":
+        ch4 = P["engine_slip_ch4_lb_per_mmbtu"] * P["btm_engine_slip_multiplier"]
+        n2o = 0.0
+    elif kind in ("sc", "cc", "turbine"):
+        ch4, n2o = P["turbine_ch4_lb_per_mmbtu"], P["turbine_n2o_lb_per_mmbtu"]
+    else:                                                               # fuel cells: no combustion
+        ch4 = n2o = 0.0
+    upstream_ch4 = P["gas_ch4_kg_per_mmbtu"] * leakage / (1 - leakage)
+    other = btm_other_upstream(P) if other is None else other
+    kg = fuel * (P["combustion_co2_kg_per_mmbtu"] + ch4 * LB * gwp_c + n2o * LB * P["gwp100_n2o"]
+                 + upstream_ch4 * gwp_f + other)
+    return kg * 1000
+
+
+def btm_other_upstream(P):
+    """Other upstream supply-chain emissions, kgCO2e per MMBtu, calibrated so that a combustion turbine
+    at the calibration efficiency and leakage reproduces the harmonized lifecycle median. The calibration
+    keeps the GWP it was set with (btm_calibration_gwp_ch4)."""
+    g = P["btm_calibration_gwp_ch4"]
+    without = btm_generator(P, "turbine", P["btm_calibration_hhv_efficiency"], P["btm_calibration_leakage"],
+                            g, g, other=0.0)
+    fuel = KWH_BTU / P["btm_calibration_hhv_efficiency"] / 1e6
+    return (P["btm_calibration_target_gco2e_per_kwh"] - without) / 1000 / fuel
+
+
+def btm_technology(P, d, key):
+    hhv = btm_lhv(d)[key] * P["btm_lhv_to_hhv"] * P["btm_efficiency_factor"]
+    return btm_generator(P, key, hhv)
+
+
+def btm_fleet(P, d, shares=None):
+    """Share-weighted fleet factor, gCO2e/kWh. 'other' capacity takes the fleet average."""
+    shares = shares or btm_shares(d)
+    named = {k: s for k, s in shares.items() if k != "other" and s}
+    return sum(s * btm_technology(P, d, k) for k, s in named.items()) / sum(named.values())
+
+
+# ---------------------------------------------------------------------------
 # Formatting
 
 def rnd(x, places):
@@ -220,6 +283,17 @@ def results(d):
         add(f"embodied_machine_kgco2e_{short}", M, 0, "amortization", thousands=True, in_text=False)
         add(f"embodied_derived_gco2e_per_kwh_{short}", intensity, 0, "amortization", in_text=False)
 
+    if "btm_lhv_to_hhv" in P:
+        for r in d["btm"]:
+            if r["key"] != "other":
+                add(f"btm_factor_kgco2e_per_kwh_{r['key']}", btm_technology(P, d, r["key"]) / 1000, 3,
+                    "behind-the-meter-generation", in_text=False)
+        add("btm_fleet_model_gco2e_per_kwh", btm_fleet(P, d), 1, "behind-the-meter-generation", in_text=False)
+        add("btm_other_upstream_kgco2e_per_mmbtu", btm_other_upstream(P), 3, in_text=False)
+        cal = btm_generator(P, "turbine", P["btm_calibration_hhv_efficiency"], P["btm_calibration_leakage"])
+        add("btm_reference_turbine_at_calibration_gco2e_per_kwh", cal, 0, "behind-the-meter-generation",
+            "", " gCO₂e/kWh")
+
     we, _ = example(d, "worked-example")
     sec = "worked-example"
     add("worked_example_development_energy_mwh", we["development_energy_mwh"], 1, sec, "", " MWh")
@@ -240,7 +314,7 @@ def results(d):
         for k in ("inventory_t", "inference_t", "development_t"):
             add(f"reference_inventory_{short}_{k}", fp[k], 1, sec, in_text=False)
     for k in ("inventory_t", "inference_t", "development_t"):
-        add(f"reference_inventory_{k}", f4[k], 1, sec, in_text=False)
+        add(f"reference_inventory_{k}", f4[k], 1, sec)
     return rows
 
 
@@ -255,14 +329,21 @@ def results_csv(rows):
 # ---------------------------------------------------------------------------
 # Scenarios
 
-def apply_changes(P, changes):
-    P2 = dict(P)
+def apply_changes(d, changes):
+    """Parameters and technology shares with a scenario's changes applied.
+    `name=value` sets a parameter; `share.<key>=value` sets a behind-the-meter technology share."""
+    P2, shares = dict(d["P"]), btm_shares(d)
     for part in filter(None, (c.strip() for c in changes.split(";"))):
-        k, v = part.split("=")
-        if k.strip() not in P2:
-            raise SystemExit(f"Scenario changes an unknown parameter: {k.strip()}")
-        P2[k.strip()] = float(v)
-    return P2
+        k, v = (x.strip() for x in part.split("="))
+        if k.startswith("share."):
+            if k[6:] not in shares:
+                raise SystemExit(f"Scenario changes an unknown technology share: {k}")
+            shares[k[6:]] = float(v)
+        elif k in P2:
+            P2[k] = float(v)
+        else:
+            raise SystemExit(f"Scenario changes an unknown parameter: {k}")
+    return P2, shares
 
 
 def scenario_value(d, s):
@@ -270,16 +351,25 @@ def scenario_value(d, s):
     P, m = d["P"], s["measure"]
     if not s["changes"]:
         return None, False
-    S = apply_changes(P, s["changes"])
+    S, shares = apply_changes(d, "" if s["changes"] == "-" else s["changes"])   # "-": the central inputs
     if m == "serving_chain_gpu_change":
         return 100 * (serving_chain_gpu(S) / serving_chain_gpu(P) - 1), True
-    if m == "worked_example_inventory_change":
-        base = example(d, "worked-example")[0]["inventory_t"]
-        return 100 * (example(d, "worked-example", S, central=P)[0]["inventory_t"] / base - 1), True
+    if m in ("worked_example_inventory_change", "reference_inventory_change"):
+        name = "worked-example" if m.startswith("worked") else "reference-inventory"
+        d2 = dict(d, prov={k: dict(v, dev_ratio="") if "dev_ratio" in s["changes"] else v for k, v in d["prov"].items()})
+        base = example(d, name)[0]["inventory_t"]
+        return 100 * (example(d2, name, S, central=P)[0]["inventory_t"] / base - 1), True
     if m in ("embodied_gpu", "embodied_tpu"):
         return embodied_derived(S, m.replace("embodied_", "") + "-served")[0], False
     if m == "embodied_gpu_change":
         return 100 * (embodied_derived(S, "gpu-served")[0] / embodied_derived(P, "gpu-served")[0] - 1), True
+    if m == "grid_rung3_change":    # grid factor rebuilt from its components and loss rate
+        rebuilt = lambda X: (X["grid_ci_rung3_generation"] + X["grid_ci_rung3_upstream"]) / (1 - X.get("grid_gross_loss", 0))
+        return 100 * (rebuilt(S) / rebuilt(P) - 1), True
+    if m == "btm_factor":           # kgCO2e/kWh: the published central plus the modelled change
+        return (P["grid_ci_rung4"] + btm_fleet(S, d, shares) - btm_fleet(P, d)) / 1000, False
+    if m == "btm_reference_turbine":
+        return btm_generator(S, "turbine", S["btm_calibration_hhv_efficiency"]) / 1000, False
     raise SystemExit(f"Unknown scenario measure: {m}")
 
 
@@ -315,8 +405,18 @@ def run_checks(d, secs, rows):
             fails.append(f"{key} = {P[key]:g} but its inputs give {derived:.1f} gCO2e/kWh")
 
     gen, up = P["grid_ci_rung3_generation"], P["grid_ci_rung3_upstream"]
-    if abs(gen + up - P["grid_ci_rung3"]) > 0.5:
-        fails.append(f"grid_ci_rung3 = {P['grid_ci_rung3']:g} but generation + upstream = {gen + up:g}")
+    delivered = (gen + up) / (1 - P.get("grid_gross_loss", 0))
+    if abs(delivered - P["grid_ci_rung3"]) > 0.5:
+        fails.append(f"grid_ci_rung3 = {P['grid_ci_rung3']:g} but its components give {delivered:.1f}")
+
+    if "btm_lhv_to_hhv" in P:
+        for r in d["btm"]:
+            if r["key"] == "other":
+                continue
+            model = btm_technology(P, d, r["key"]) / 1000
+            if rnd(model, 2) != rnd(float(r["factor_kgco2e_per_kwh"]), 2):
+                fails.append(f"{r['technology']}: the table shows {r['factor_kgco2e_per_kwh']} but the model "
+                             f"gives {model:.3f} kgCO2e/kWh")
 
     shares = sum(float(r["share"]) for r in d["btm"])
     blend = 1000 * sum(float(r["share"]) * float(r["factor_kgco2e_per_kwh"]) for r in d["btm"])
