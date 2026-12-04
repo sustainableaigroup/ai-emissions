@@ -750,13 +750,13 @@ Assume serving accelerator energy of 80.3 MWh, GPU-served hardware, the rung-3 g
 | Term | Calculation | Result |
 | :---- | :---- | ----: |
 | Development accelerator energy | 80.3 MWh × 1.5 | 120.5 MWh |
-| Facility energy | 80.3 × 2.3925 + 120.5 × 2.175 | 454.2 MWh |
+| Facility energy | 80.3 × 2.3925 + 120.45 × 2.175 | 454.1 MWh |
 | Operational emissions, location-based | 454.2 MWh × 0.41 kg/kWh | 186.2 tCO₂e |
 | Data center construction | 454.2 MWh × 7 g/kWh | 3.2 tCO₂e |
 | Embodied IT | 200.8 MWh × 90 g/kWh | 18.1 tCO₂e |
-| **Inventory footprint, location-based** |  | **207.5 tCO₂e** |
+| **Inventory footprint, location-based** |  | **207.4 tCO₂e** |
 | Of which model development |  | 120.1 tCO₂e |
-| **Inference footprint, location-based** | Serving component only | **87.4 tCO₂e** |
+| **Inference footprint, location-based** | Serving component only | **87.3 tCO₂e** |
 : Worked example of the assembled inventory calculation. {#tbl-worked-example-of-the-assembled-inventory-calculation}
 
 
@@ -764,7 +764,7 @@ Assume serving accelerator energy of 80.3 MWh, GPU-served hardware, the rung-3 g
 ![Worked-example emissions shown by inventory boundary and by emission source. The two decompositions are complementary; model development is included within operational, embodied and construction totals.](assets/fig-emissions-breakdown.svg){#fig-emissions-breakdown width=100%}
 
 ::: {.callout-important title="Key finding" icon=false}
-In the worked example, the inventory footprint is 207.5 tCO₂e, 2.37 times the inference footprint. Model development contributes 120.1 tCO₂e, or 58%. Embodied IT and construction together contribute approximately 10%.
+In the worked example, the inventory footprint is 207.4 tCO₂e, 2.37 times the inference footprint. Model development contributes 120.1 tCO₂e, or 58%. Embodied IT and construction together contribute approximately 10%.
 :::
 
 ## 10.3 Boundary Integrity Checks {#boundary-integrity-checks}

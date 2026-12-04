@@ -1,6 +1,6 @@
-technology,lhv_efficiency,factor_kgco2e_per_kwh,share,sections,notes
-Gas turbines simple cycle,0.38,0.70,0.353,behind-the-meter-generation,
-Reciprocating engines,0.45,0.73,0.323,behind-the-meter-generation,Includes lean-burn methane slip
-Combined cycle (gas turbine and steam),0.55,0.49,0.260,behind-the-meter-generation,Steam turbines treated as the bottoming cycle
-Solid oxide fuel cells,0.54,0.49,0.051,behind-the-meter-generation,
-Other or undisclosed,,0.64,0.013,behind-the-meter-generation,Assigned the fleet average
+key,technology,lhv_efficiency,factor_kgco2e_per_kwh,share,sections,notes
+sc,Gas turbines simple cycle,0.38,0.70,0.353,behind-the-meter-generation,
+rc,Reciprocating engines,0.45,0.73,0.323,behind-the-meter-generation,Includes lean-burn methane slip
+cc,Combined cycle (gas turbine and steam),0.55,0.49,0.260,behind-the-meter-generation,Steam turbines treated as the bottoming cycle
+fc,Solid oxide fuel cells,0.54,0.49,0.051,behind-the-meter-generation,
+other,Other or undisclosed,,0.64,0.013,behind-the-meter-generation,Assigned the fleet average
