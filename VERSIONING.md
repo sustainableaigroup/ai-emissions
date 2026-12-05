@@ -36,7 +36,7 @@ Each change record states the section, the type, the trigger (the review, disclo
 
 The full record is Annex F (Version History) in the report, written in `_changelog.qmd`, so the PDF carries it. GitHub release notes summarize it and link to the line-by-line comparison between tags (`/compare/CAIEC-0926...CAIEC-1226`).
 
-Method and Data changes are also marked where they occur in the text with a `.change` block, which renders as a "Changed in MMYY" badge in the web version (with a link to the same section in the previous version) and as a marked note in the PDF. Badges only cover changes since the previous version; older history lives in Annex F.
+Method and Data changes are also marked where they occur in the text with a `.change` block, which renders as a "Changed in MMYY" badge in the web version (with a link to the same section in the previous version) and as a marked note in the PDF. Badges only cover changes since the previous version; older history lives in Annex F. The `.version-note` block before §1 explains the badges on the web version only. Its version numbers, link and date fill in from `report.version` and `versions.json`, so it needs no edit at a new release.
 
 ```markdown
 ::: {.change #C1226-04 type="data" from="0926" anchor="model-development"}

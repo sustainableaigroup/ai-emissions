@@ -13,6 +13,15 @@ change-badge.lua: render ::: {.change} blocks as "Changed in <version>" badges.
 
 HTML: expandable pill with the note and a link to the same section in the
 previous version. Typst/PDF: a marked note. Other formats: the note as-is.
+
+  ::: {.version-note}
+  CAIEC-{version} updates [CAIEC-{previous}](/ai-emissions/{previous}/) ({previous-date}). ...
+  :::
+
+The note at the top of the web version that explains the badges. {version} is
+this version's code; {previous} and {previous-date} (e.g. "September 2026")
+are the next-older entry in versions.json. HTML only, shown open; dropped in
+other formats and when there is no earlier version.
 ]]
 
 local current = "?"
@@ -66,6 +75,58 @@ local function badge(div, section_id)
   return div.content
 end
 
+local MONTHS = { "January", "February", "March", "April", "May", "June", "July",
+                 "August", "September", "October", "November", "December" }
+
+-- The version listed after `code` in versions.json (newest first): code and "Month YYYY".
+local function previous_version(code)
+  local dir = (quarto.project and quarto.project.directory) or "."
+  local fh = io.open(dir .. "/versions.json", "r")
+  if not fh then return nil end
+  local text = fh:read("a")
+  fh:close()
+  local list = text:match('"versions"%s*:%s*(%b[])') or ""
+  local seen = false
+  for entry in list:gmatch("%b{}") do
+    local c = entry:match('"code"%s*:%s*"([^"]+)"')
+    if c and seen then
+      local y, m = entry:match('"date"%s*:%s*"(%d%d%d%d)%-(%d%d)')
+      return c, (y and (MONTHS[tonumber(m)] .. " " .. y) or "")
+    end
+    if c == code then seen = true end
+  end
+  return nil
+end
+
+local function version_note(div)
+  if not quarto.doc.is_format("html") then return {} end
+  local prev, prev_date = previous_version(current)
+  if not prev then return {} end
+  local function fill(s)
+    return (s:gsub("{version}", current):gsub("{previous%-date}", prev_date):gsub("{previous}", prev))
+  end
+  local content = pandoc.Div(div.content):walk({
+    Str = function(s) s.text = fill(s.text); return s end,
+    Link = function(l)
+      local t = fill(l.target:gsub("%%7[Bb]", "{"):gsub("%%7[Dd]", "}"))
+      if t:sub(1, 1) == "/" then
+        -- Site path: emitted as raw HTML so Quarto does not rewrite it as a project file.
+        return pandoc.RawInline("html", '<a href="' .. esc(t) .. '">' .. esc(pandoc.utils.stringify(l.content)) .. '</a>')
+      end
+      l.target = t
+      return l
+    end,
+  }).content
+  local out = pandoc.List({ pandoc.RawBlock("html",
+    '<div class="saig-change saig-change-note"><details open>' ..
+    '<summary><span class="saig-change-pill">Updated in ' .. esc(current) .. '</span>' ..
+    '<span class="saig-change-meta">About this version</span></summary>' ..
+    '<div class="saig-change-body">') })
+  out:extend(content)
+  out:insert(pandoc.RawBlock("html", '</div></details></div>'))
+  return out
+end
+
 function Pandoc(doc)
   local v = doc.meta.report and doc.meta.report.version
   if v then
@@ -81,6 +142,8 @@ function Pandoc(doc)
       if b.t == "Header" then
         section_id = b.identifier
         out:insert(b)
+      elseif b.t == "Div" and b.classes:includes("version-note") then
+        out:extend(version_note(b))
       elseif b.t == "Div" and b.classes:includes("change") then
         out:extend(badge(b, section_id))
       elseif b.t == "Div" then

@@ -177,6 +177,10 @@ format:
 )[#it]
 ```
 
+::: {.version-note}
+CAIEC-{version} updates [CAIEC-{previous}](/ai-emissions/{previous}/) ({previous-date}). Badges like this one appear only where a section's method or data changed. Open the badge to see what changed, how it affected the results, and a link to the corresponding section in CAIEC-{previous}. [Annex F](#annex-f-version-history) lists all changes, including clarifications and editorial fixes, and records their effects on the reference inventory in section [F.4](#f.4-reference-inventory).
+:::
+
 # 1. Introduction {#introduction}
 
 The CLEER Technical Report estimates the accelerator energy consumed per input and output token by closed AI models [@saig2026cleer]. This document converts those estimates into greenhouse gas (GHG) emissions suitable for inclusion in a corporate inventory.
