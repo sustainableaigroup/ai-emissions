@@ -45,7 +45,7 @@ typography:
       weight: [400, 500, 600]
       style: [normal, italic]
   base:
-    family: DM Sans
+    family: Source Serif 4
     size: 12pt
     line-height: 1.55
   headings:
