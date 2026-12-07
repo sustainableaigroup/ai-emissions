@@ -4,7 +4,7 @@
 (() => {
   const links = {
     dashboardUrl: "cleerdash.sustainableaigroup.com",
-    githubUrl: "https://github.com/sustainableaigroup/CLEER",
+    githubUrl: "https://github.com/sustainableaigroup/cleer-public",
     contactUrl: "https://sustainableaigroup.com/#contact"
   };
 
