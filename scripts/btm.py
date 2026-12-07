@@ -16,7 +16,8 @@ VOCAB = {
     ("sites", "site_type"): {"ai_campus", "hyperscale_campus", "neocloud_campus", "colocation"},
     ("sites", "site_status"): {"", "planned", "construction", "operating", "stalled", "cancelled"},
     ("generation", "fuel"): {"natural_gas", "unknown"},
-    ("generation", "role"): {"primary", "bridging", "backup", "unclear"},
+    ("generation", "role"): {"primary", "bridging", "firming", "backup", "unclear"},
+    ("generation", "permit_status"): {"", "applied", "draft_issued", "final_issued", "withdrawn", "void"},
     ("generation", "grid_connection"): {"off_grid", "behind_meter_grid_tied", "dedicated_grid_connected", "unknown"},
     ("generation", "status"): {"announced", "applied", "committed", "permitted", "construction", "operating",
                                "stalled", "cancelled", "retired"},
@@ -35,7 +36,7 @@ def load(name):
 
 def qualifies(g):
     """Gas generation that serves the site's load and is not a grid plant."""
-    return (g["fuel"] == "natural_gas" and g["role"] in ("primary", "bridging")
+    return (g["fuel"] == "natural_gas" and g["role"] in ("primary", "bridging", "firming")
             and g["grid_connection"] != "dedicated_grid_connected")
 
 
@@ -69,6 +70,8 @@ def main():
         for r in rows:
             if not r.get("checked"):
                 fails.append(f"{table}: a row has no checked date ({r.get('site_id')})")
+            if table == "generation" and r["permit_status"] and not r["permit_date"]:
+                fails.append(f"generation: permit_status without permit_date ({r['gen_id']})")
             if table != "sites" and len(r["evidence_url"].split("; ")) != len(r["evidence_source"].split("; ")):
                 fails.append(f"{table}: evidence_source and evidence_url counts differ ({r['site_id']})")
 

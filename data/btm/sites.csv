@@ -1,30 +1,35 @@
 site_id,name,country,admin1,locality,grid_zone,site_type,lat,lon,epoch_id,site_status,checked,notes
-colossus-1,Colossus 1,US,TN,Memphis,US-TEN-TVA,ai_campus,,,colossus-1,operating,2026-12-07,
-colossus-2,Colossus 2,US,TN,"Memphis (power plant in Southaven, MS)",US-TEN-TVA,ai_campus,,,colossus-2,operating,2026-12-07,
+colossus-1,Colossus 1,US,TN,Memphis,US-TEN-TVA,ai_campus,35.0592,-90.1557,colossus-1,operating,2026-12-07,
+colossus-2,Colossus 2,US,TN,"Memphis (power plant in Southaven, MS)",US-TEN-TVA,ai_campus,34.982,-90.0407,colossus-2,operating,2026-12-07,
 vineland-nj,Microsoft–Nebius Vineland,US,NJ,Vineland,US-MIDA-PJM,neocloud_campus,,,,operating,2026-12-07,Epoch lists it as Microsoft-Nebius New Jersey.
-stargate-abilene,Stargate Abilene,US,TX,Abilene,US-TEX-ERCO,ai_campus,,,openai-stargate-abilene,operating,2026-12-07,
-meta-new-albany,Meta New Albany (Prometheus),US,OH,New Albany,US-MIDA-PJM,hyperscale_campus,,,,operating,2026-12-07,
-vantage-va2,Vantage VA2,US,VA,Sterling (Loudoun County),US-MIDA-PJM,colocation,,,,operating,2026-12-07,"In Data Center Alley, the metro of AWS us-east-1 and Azure East US. Tenant not public."
-stargate-frontier,Stargate Frontier (Shackelford),US,TX,Shackelford County,US-TEX-ERCO,ai_campus,,,openai-stargate-shackelford,construction,2026-12-07,
-aws-hilliard,AWS Hilliard,US,OH,Hilliard,US-MIDA-PJM,hyperscale_campus,,,,,2026-12-07,
-monarch-wv,Monarch Compute Campus,US,WV,Point Pleasant (Mason County),US-MIDA-PJM,neocloud_campus,,,,,2026-12-07,Off-grid microgrid; grid zone is the area it sits in.
+stargate-abilene,Stargate Abilene,US,TX,Abilene,US-TEX-ERCO,ai_campus,32.5079,-99.7772,openai-stargate-abilene,operating,2026-12-07,
+meta-new-albany,Meta New Albany (Prometheus),US,OH,New Albany,US-MIDA-PJM,hyperscale_campus,40.0545,-82.7468,,operating,2026-12-07,
+vantage-va2,Vantage VA2,US,VA,Sterling (Loudoun County),US-MIDA-PJM,colocation,38.9985,-77.4285,,operating,2026-12-07,"In Data Center Alley, the metro of AWS us-east-1 and Azure East US. Tenant not public."
+stargate-frontier,Stargate Frontier (Shackelford),US,TX,Shackelford County,US-TEX-ERCO,ai_campus,32.5486,-99.5564,openai-stargate-shackelford,construction,2026-12-07,
+aws-hilliard,AWS Hilliard,US,OH,Hilliard,US-MIDA-PJM,hyperscale_campus,40.0152,-83.1225,,,2026-12-07,
+monarch-wv,Monarch Compute Campus,US,WV,Point Pleasant (Mason County),US-MIDA-PJM,neocloud_campus,38.9148,-82.1009,,,2026-12-07,Off-grid microgrid; grid zone is the area it sits in.
 msft-abilene-crusoe,Microsoft Abilene expansion,US,TX,Abilene,US-TEX-ERCO,ai_campus,,,,,2026-12-07,
-msft-chevron-west-texas,Microsoft–Chevron West Texas,US,TX,Reeves County,US-TEX-ERCO,hyperscale_campus,,,,,2026-12-07,
-amazon-gw-ranch,Amazon GW Ranch,US,TX,Pecos County,US-TEX-ERCO,hyperscale_campus,,,,,2026-12-07,
-homer-city,Homer City Energy Campus,US,PA,Homer City (Indiana County),US-MIDA-PJM,hyperscale_campus,,,,,2026-12-07,
-nexus-hubbard,Nexus Hubbard campus,US,TX,Hubbard (Hill County),US-TEX-ERCO,ai_campus,,,,,2026-12-07,
+msft-chevron-west-texas,Microsoft–Chevron West Texas,US,TX,Reeves County,US-TEX-ERCO,hyperscale_campus,31.1343,-103.4383,,,2026-12-07,
+amazon-gw-ranch,Amazon GW Ranch,US,TX,Pecos County,US-TEX-ERCO,hyperscale_campus,31.1621,-102.8964,,,2026-12-07,
+homer-city,Homer City Energy Campus,US,PA,Homer City (Indiana County),US-MIDA-PJM,hyperscale_campus,40.5131,-79.197,,,2026-12-07,
+nexus-hubbard,Nexus Hubbard campus,US,TX,Hubbard (Hill County),US-TEX-ERCO,ai_campus,31.8287,-96.7784,,,2026-12-07,
 cedar-creek-bastrop,Cedar Creek campus,US,TX,Bastrop County,US-TEX-ERCO,ai_campus,,,,,2026-12-07,
-google-goodnight,Google Goodnight,US,TX,Armstrong County,US-CENT-SWPP,hyperscale_campus,,,,construction,2026-12-07,
+google-goodnight,Google Goodnight,US,TX,Armstrong County,US-CENT-SWPP,hyperscale_campus,35.0205,-101.3226,,construction,2026-12-07,
 google-wyoming,Google Wyoming campus,US,WY,,,hyperscale_campus,,,,,2026-12-07,Site and balancing area not yet found.
 google-nebraska,Google Nebraska gas project,US,NE,,US-CENT-SWPP,hyperscale_campus,,,,,2026-12-07,
-project-jupiter,Project Jupiter (Stargate New Mexico),US,NM,Doña Ana County,US-SW-EPE,ai_campus,,,,,2026-12-07,
+project-jupiter,Project Jupiter (Stargate New Mexico),US,NM,Doña Ana County,US-SW-EPE,ai_campus,32.3882,-106.8177,,,2026-12-07,
 aligned-shippingport,Aligned Project Phoenix,US,PA,Shippingport (Beaver County),US-MIDA-PJM,colocation,,,,construction,2026-12-07,
-meta-hyperion,Meta Hyperion,US,LA,Richland Parish,US-MIDW-MISO,hyperscale_campus,,,,construction,2026-12-07,
+meta-hyperion,Meta Hyperion,US,LA,Richland Parish,US-MIDW-MISO,hyperscale_campus,32.5325,-91.6277,,construction,2026-12-07,
 pure-dc-dub01,Pure DC DUB01,IE,Dublin,Ballycoolin,IE,colocation,,,,operating,2026-12-07,Operator serves hyperscalers; tenant not public.
-msft-grange-castle,Microsoft Grange Castle,IE,Dublin,Grange Castle Business Park,IE,hyperscale_campus,,,,,2026-12-07,Azure North Europe metro.
-sdc-m40,SDC M40 Campus (Wapseys Wood),GB,Buckinghamshire,Gerrards Cross,GB,colocation,,,,,2026-12-07,
-meta-sturgeon,Meta Sturgeon County,CA,AB,Sturgeon County,CA-AB,hyperscale_campus,,,,,2026-12-07,
-beacon-heartland,Beacon Heartland hub,CA,AB,Sturgeon County,CA-AB,ai_campus,,,,,2026-12-07,
-beacon-indus,Beacon AI Hub (Indus),CA,AB,Rocky View County,CA-AB,ai_campus,,,,,2026-12-07,Area plan said grid power; developer then applied for an on-site plant.
-wonder-valley,Wonder Valley,CA,AB,Greenview (near Grande Prairie),CA-AB,ai_campus,,,,,2026-12-07,
+msft-grange-castle,Microsoft Grange Castle,IE,Dublin,Grange Castle Business Park,IE,hyperscale_campus,53.3225,-6.4403,,,2026-12-07,Azure North Europe metro.
+sdc-m40,SDC M40 Campus (Wapseys Wood),GB,Buckinghamshire,Gerrards Cross,GB,colocation,51.587,-0.597,,,2026-12-07,
+meta-sturgeon,Meta Sturgeon County,CA,AB,Sturgeon County,CA-AB,hyperscale_campus,53.8292,-113.1793,,,2026-12-07,
+beacon-heartland,Beacon Heartland hub,CA,AB,Sturgeon County,CA-AB,ai_campus,53.8403,-113.1922,,,2026-12-07,
+beacon-indus,Beacon AI Hub (Indus),CA,AB,Rocky View County,CA-AB,ai_campus,50.9434,-113.8072,,,2026-12-07,Area plan said grid power; developer then applied for an on-site plant.
+wonder-valley,Wonder Valley,CA,AB,Greenview (near Grande Prairie),CA-AB,ai_campus,55.02,-118.86,,,2026-12-07,
 stargate-uae,Stargate UAE,AE,Abu Dhabi,Abu Dhabi,AE,ai_campus,,,openai-stargate-uae,,2026-12-07,
+google-meitner,Google Meitner Energy Center,US,TX,Gray and Roberts Counties (near Pampa),US-TEX-ERCO,hyperscale_campus,35.5792,-100.7098,,construction,2026-12-07,"Baxtel says a new 345 kV switchyard ties the site to ERCOT; most of the Panhandle is SPP, so confirm."
+google-roman,Google Roman (Project Roman),US,TX,Deaf Smith County (near Hereford),US-TEX-ERCO,hyperscale_campus,35.0075,-102.5847,,planned,2026-12-07,Baxtel lists Oncor (ERCOT) as the utility.
+meta-bowling-green,Meta Bowling Green,US,OH,Middleton Township (Wood County),US-MIDA-PJM,hyperscale_campus,41.4622,-83.6264,meta-bowling-green,construction,2026-12-07,Data center is on the FirstEnergy grid; the gas plant serves only the data center (Cleanview).
+meta-lebanon,Meta Lebanon (LEAP District),US,IN,Lebanon (Boone County),US-MIDW-MISO,hyperscale_campus,40.0557,-86.5373,,construction,2026-12-07,Grid connection not expected before late 2027.
+spacex-starbase,SpaceX Starbase AI campus,US,TX,Starbase (Cameron County),US-TEX-ERCO,ai_campus,25.9532,-97.3723,,planned,2026-12-07,
