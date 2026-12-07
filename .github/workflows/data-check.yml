@@ -30,3 +30,6 @@ jobs:
 
       - name: Check the data tables against the report
         run: python scripts/caiec.py check
+
+      - name: Check the behind-the-meter evidence register
+        run: python scripts/btm.py

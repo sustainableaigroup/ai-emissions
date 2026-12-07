@@ -1,0 +1,56 @@
+site_id,party,party_type,role,cleer_provider,confidence,evidence_source,evidence_url,checked,notes
+colossus-1,SpaceXAI,ai_lab,operator,xai,confirmed,Epoch,https://epoch.ai/data/ai-data-centers/directory/colossus-1,2026-12-07,
+colossus-1,Anthropic,ai_lab,tenant,anthropic,confirmed,E&E News,https://www.eenews.net/articles/anthropic-moves-into-musks-memphis-data-center/,2026-12-07,All of Colossus 1's compute (May 2026).
+colossus-2,SpaceXAI,ai_lab,operator,xai,confirmed,Epoch,https://epoch.ai/data/ai-data-centers/directory/colossus-2,2026-12-07,
+colossus-2,Anthropic,ai_lab,tenant,anthropic,confirmed,SpaceX S-1 (via Simon Willison),https://simonwillison.net/2026/May/20/spacex-s1/,2026-12-07,Agreements across Colossus and Colossus II.
+colossus-2,Cursor,ai_lab,tenant,cursor,confirmed,Epoch,https://epoch.ai/data/ai-data-centers/directory/colossus-2,2026-12-07,Epoch cites the SpaceX-Cursor partnership.
+colossus-2,Google,hyperscaler,tenant,google,reported,Crypto Briefing,https://cryptobriefing.com/spacexai-colossus-2-largest-data-center/,2026-12-07,Secondary source only; find a primary one.
+colossus-2,Reflection,ai_lab,tenant,,reported,Wccftech,https://wccftech.com/spacex-rented-out-colossus-1-over-its-mish-mash-of-gpus-but-now-its-renting-out-colossus-2-capacity-as-well-raising-doubts-over-grok-ais-future/,2026-12-07,
+vineland-nj,DataOne,developer,operator,,confirmed,Yahoo Finance,https://finance.yahoo.com/energy/articles/vineland-residents-sued-over-62-032451518.html,2026-12-07,Builds and powers the campus.
+vineland-nj,Nebius,neocloud,tenant,,confirmed,Yahoo Finance,https://finance.yahoo.com/energy/articles/vineland-residents-sued-over-62-032451518.html,2026-12-07,
+vineland-nj,Microsoft,hyperscaler,end_user,microsoft,confirmed,Yahoo Finance,https://finance.yahoo.com/energy/articles/vineland-residents-sued-over-62-032451518.html,2026-12-07,Nebius contract Sep 2025.
+stargate-abilene,Crusoe,developer,operator,,confirmed,Cleanview,https://cleanview.co/reports/behind-the-meter-data-centers/full-report/stargate-abilene,2026-12-07,
+stargate-abilene,Oracle,hyperscaler,tenant,,confirmed,Epoch,https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene,2026-12-07,Chip owner.
+stargate-abilene,OpenAI,ai_lab,end_user,openai,confirmed,Epoch,https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene,2026-12-07,
+meta-new-albany,Meta,hyperscaler,operator,meta,confirmed,Ohio Power Siting Board,https://content.govdelivery.com/accounts/OHPUC/bulletins/3f348f9,2026-12-07,"Power consumer is Sidecat LLC, a Meta affiliate."
+meta-new-albany,Williams,power_provider,power_provider,,confirmed,Ohio Power Siting Board,https://content.govdelivery.com/accounts/OHPUC/bulletins/3e43bed,2026-12-07,Via Will-Power OH.
+vantage-va2,Vantage Data Centers,colocation,operator,,confirmed,Cleanview,https://cleanview.co/reports/behind-the-meter-data-centers/full-report/vantage-va2,2026-12-07,Tenant unknown.
+stargate-frontier,Vantage Data Centers,colocation,operator,,confirmed,Cleanview,https://cleanview.co/reports/behind-the-meter-data-centers/full-report/stargate-frontier,2026-12-07,
+stargate-frontier,VoltaGrid,power_provider,power_provider,,confirmed,Cleanview,https://cleanview.co/reports/behind-the-meter-data-centers/full-report/stargate-frontier,2026-12-07,
+stargate-frontier,Oracle,hyperscaler,tenant,,confirmed,Cleanview,https://cleanview.co/reports/behind-the-meter-data-centers/full-report/stargate-frontier,2026-12-07,
+stargate-frontier,OpenAI,ai_lab,end_user,openai,confirmed,Cleanview,https://cleanview.co/reports/behind-the-meter-data-centers/full-report/stargate-frontier,2026-12-07,Via Oracle.
+aws-hilliard,Amazon (AWS),hyperscaler,operator,amazon,confirmed,AEP Ohio,https://www.aepohio.com/community/projects/scioto-darby-creek/,2026-12-07,
+aws-hilliard,AEP Ohio,power_provider,power_provider,,confirmed,AEP Ohio,https://www.aepohio.com/community/projects/scioto-darby-creek/,2026-12-07,
+monarch-wv,Nscale,neocloud,operator,,confirmed,Cleanview,https://cleanview.co/reports/behind-the-meter-data-centers/full-report/monarch,2026-12-07,
+monarch-wv,Microsoft,hyperscaler,end_user,microsoft,confirmed,The Next Web,https://thenextweb.com/news/nscale-west-virginia-monarch-microsoft-vera-rubin,2026-12-07,Non-binding letter of intent for 1.35 GW.
+msft-abilene-crusoe,Crusoe,developer,operator,,confirmed,The Register,https://theregister.com/on-prem/2026/03/27/microsoft-lays-claim-to-crusoes-new-900-mw-dc-campus/5222886,2026-12-07,
+msft-abilene-crusoe,Microsoft,hyperscaler,end_user,microsoft,confirmed,The Register,https://theregister.com/on-prem/2026/03/27/microsoft-lays-claim-to-crusoes-new-900-mw-dc-campus/5222886,2026-12-07,
+msft-chevron-west-texas,Chevron,power_provider,power_provider,,confirmed,E&E News,https://www.eenews.net/articles/amazon-to-run-west-texas-data-center-on-massive-gas-plant/,2026-12-07,
+msft-chevron-west-texas,Microsoft,hyperscaler,end_user,microsoft,confirmed,E&E News,https://www.eenews.net/articles/amazon-to-run-west-texas-data-center-on-massive-gas-plant/,2026-12-07,20-year power agreement.
+amazon-gw-ranch,Amazon (AWS),hyperscaler,operator,amazon,confirmed,E&E News,https://www.eenews.net/articles/amazon-to-run-west-texas-data-center-on-massive-gas-plant/,2026-12-07,Amazon spokesperson confirmed.
+amazon-gw-ranch,Pacifico Energy,power_provider,power_provider,,confirmed,DCD,https://www.datacenterdynamics.com/en/news/amazon-acquires-8000-acre-site-in-pecos-texas-for-natural-gas-powered-behind-the-meter-data-center-report/,2026-12-07,
+homer-city,Homer City Redevelopment,developer,operator,,confirmed,Data Center Frontier,https://www.datacenterfrontier.com/energy/article/55404954/from-coal-to-compute-how-pennsylvania-is-rebuilding-power-for-ai-data-centers,2026-12-07,
+homer-city,Amazon (AWS),hyperscaler,end_user,amazon,reported,Data Center Frontier,https://www.datacenterfrontier.com/energy/article/55404954/from-coal-to-compute-how-pennsylvania-is-rebuilding-power-for-ai-data-centers,2026-12-07,Prospective occupant; county review pending.
+nexus-hubbard,Nexus Data Centers,developer,operator,,confirmed,Quartz,https://qz.com/morgan-stanley-anthropic-nexus-data-centers-texas-loan-073126,2026-12-07,
+nexus-hubbard,Anthropic,ai_lab,tenant,anthropic,confirmed,The Next Web,https://thenextweb.com/news/eagle-point-nexus-anthropic-texas-data-center-loan,2026-12-07,Primary tenant.
+nexus-hubbard,Google,hyperscaler,financier,google,confirmed,Quartz,https://qz.com/morgan-stanley-anthropic-nexus-data-centers-texas-loan-073126,2026-12-07,"Guarantees leases and PPAs. Not a user, so not counted."
+cedar-creek-bastrop,Anthropic,ai_lab,tenant,anthropic,reported,Axios,https://www.axios.com/local/austin/2026/08/26/anthropic-texas-data-centers-bastrop-rockdale,2026-12-07,In talks.
+google-goodnight,Crusoe,developer,operator,,confirmed,Yale E360,https://e360.yale.edu/digest/google-natural-gas-data-center,2026-12-07,
+google-goodnight,Google,hyperscaler,end_user,google,confirmed,Yale E360; Cleanview excerpt,https://e360.yale.edu/digest/google-natural-gas-data-center; https://storage.googleapis.com/report-googl-data-center-power-strategy/google-report-natural-gas-excerpt.pdf,2026-12-07,Google confirmed to Cleanview it partnered with Crusoe on the campus; reported as the single tenant. No gas offtake signed.
+google-wyoming,Google,hyperscaler,end_user,google,reported,SemiAnalysis,https://newsletter.semianalysis.com/p/what-is-so-hard-about-behind-the,2026-12-07,
+google-nebraska,Google,hyperscaler,end_user,google,reported,Cleanview,https://cleanview.co/reports/google-power-strategy,2026-12-07,Exploring.
+project-jupiter,OpenAI,ai_lab,end_user,openai,confirmed,POWER,https://www.powermag.com/oracle-taps-voltagrid-for-2-3-gw-modular-gas-fleet-to-power-ai-data-centers-across-texas/,2026-12-07,Announced Stargate site.
+aligned-shippingport,Aligned Data Centers,colocation,operator,,confirmed,Data Center Frontier,https://www.datacenterfrontier.com/energy/article/55404954/from-coal-to-compute-how-pennsylvania-is-rebuilding-power-for-ai-data-centers,2026-12-07,Tenant not named.
+meta-hyperion,Meta,hyperscaler,operator,meta,confirmed,SemiAnalysis,https://newsletter.semianalysis.com/p/what-is-so-hard-about-behind-the,2026-12-07,
+pure-dc-dub01,Pure DC,colocation,operator,,confirmed,tech.eu,https://tech.eu/2026/03/11/pure-data-centres-and-avk-deploy-europe-s-first-large-scale-microgrid/,2026-12-07,Tenant not public.
+pure-dc-dub01,AVK,power_provider,power_provider,,confirmed,tech.eu,https://tech.eu/2026/03/11/pure-data-centres-and-avk-deploy-europe-s-first-large-scale-microgrid/,2026-12-07,
+msft-grange-castle,Microsoft,hyperscaler,operator,microsoft,confirmed,DCD,https://www.datacenterdynamics.com/en/news/microsoft-granted-permission-to-run-its-dublin-data-center-on-gas,2026-12-07,
+sdc-m40,SDC Capital Partners,developer,operator,,confirmed,DCD,https://www.datacenterdynamics.com/en/news/uk-government-to-decide-whether-to-approve-300mw-data-center-in-buckinghamshire/,2026-12-07,With Veolia (site owner). Tenant not named.
+meta-sturgeon,Meta,hyperscaler,operator,meta,confirmed,CTV News,https://www.ctvnews.ca/edmonton/article/meta-to-build-13b-data-centre-north-of-edmonton-its-first-in-canada/,2026-12-07,
+meta-sturgeon,Pembina Pipeline,power_provider,power_provider,,confirmed,Pembina,https://www.pembina.com/operations/partnerships/greenlight-electricity-centre,2026-12-07,With Morgan Stanley Infrastructure Partners and Kineticor.
+beacon-heartland,Beacon AI Centers,developer,operator,,confirmed,The Logic,https://thelogic.co/briefing/power-plant-for-alberta-data-centre-campus-gets-green-light/,2026-12-07,Tenant not named.
+beacon-indus,Beacon AI Centers,developer,operator,,confirmed,Rocky View County,https://www.rockyview.ca/build-plan-and-develop/planning/planning-projects-underway/beacon-ai-hub-area-structure-plan,2026-12-07,Tenant not named.
+wonder-valley,O'Leary Digital,developer,operator,,confirmed,CBC,https://amp.cbc.ca/lite/story/1.7411530,2026-12-07,
+stargate-uae,G42 (Khazna),developer,operator,,confirmed,Business Wire,https://www.businesswire.com/news/home/20250522084566/en,2026-12-07,
+stargate-uae,Oracle,hyperscaler,tenant,,confirmed,Business Wire,https://www.businesswire.com/news/home/20250522084566/en,2026-12-07,
+stargate-uae,OpenAI,ai_lab,end_user,openai,confirmed,Business Wire,https://www.businesswire.com/news/home/20250522084566/en,2026-12-07,
