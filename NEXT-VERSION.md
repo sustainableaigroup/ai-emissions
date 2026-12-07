@@ -12,7 +12,10 @@ On release, move each item into `_changelog.qmd` with a change ID (see `VERSIONI
 3. **Clarification: application-stage plants.** State that an off-grid plant whose permit application is filed
    counts once the campus it would power is under construction (Google, Goodnight). Already within §6.4's
    trigger, which accepts air permits and filings; the text should say so. No numerical effect.
-4. **Method: regional test.** With the localization layer, a region-specific grid factor applies unless qualifying
+4. **Clarification: firming gas.** State that on-site gas covering a minority share of a campus's demand, beside
+   renewables or a grid connection, counts as qualifying generation (Google and Intersect at Meitner, Texas,
+   permitted May 2026). No numerical effect.
+5. **Method: regional test.** With the localization layer, a region-specific grid factor applies unless qualifying
    generation is operating in the same grid zone with a confirmed link to that region's provider. Provider-level
    exposure keeps the committed threshold.
 

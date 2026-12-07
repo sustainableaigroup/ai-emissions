@@ -21,8 +21,8 @@ Data checks run `scripts/btm.py` on every pull request.
 
 ## Rules
 
-**Qualifying generation:** natural gas whose role is `primary` or `bridging` and whose `grid_connection` is not
-`dedicated_grid_connected`. Backup plants and plants that feed the grid never count. Grid purchase agreements
+**Qualifying generation:** natural gas whose role is `primary`, `bridging` or `firming` and whose `grid_connection`
+is not `dedicated_grid_connected`. Backup plants and plants that feed the grid never count. Grid purchase agreements
 with off-site plants are not recorded.
 
 **Provider test (CAIEC-1226, rung 4):** a provider is exposed when a `confirmed` link with role `operator`,
@@ -50,7 +50,7 @@ the cloud regions table from the localization work.
 | `country`, `admin1`, `locality` | ISO country code, state or province, place |
 | `grid_zone` | Electricity Maps zone id, the same ids the water method uses |
 | `site_type` | `ai_campus`, `hyperscale_campus`, `neocloud_campus`, `colocation` |
-| `lat`, `lon` | For a map; blank until checked |
+| `lat`, `lon` | For a map. Taken from GEM or the permit record, so they mark the power plant, which is on or next to the campus; blank until checked |
 | `epoch_id` | Slug in Epoch AI's data center directory, where listed |
 | `site_status` | The campus, not its plant: `planned`, `construction`, `operating`, `stalled`, `cancelled`; blank where not yet checked |
 
@@ -59,11 +59,15 @@ the cloud regions table from the localization work.
 | Column | Meaning |
 | --- | --- |
 | `technology` | `simple_cycle_gt`, `recip_engine`, `combined_cycle`, `fuel_cell`, mixes, `unknown` |
-| `role` | `primary`, `bridging` (until a grid connection), `backup`, `unclear` |
+| `role` | `primary`, `bridging` (until a grid connection), `firming` (a minority share of demand at a campus mostly supplied by renewables or the grid), `backup`, `unclear` |
 | `grid_connection` | `off_grid`, `behind_meter_grid_tied`, `dedicated_grid_connected` (built for the site but feeding the grid), `unknown` |
 | `capacity_mw` | Nameplate, where published |
 | `status` | `announced`, `applied` (permit filed, not granted), `committed` (FID or equipment ordered), `permitted`, `construction`, `operating`, `stalled`, `cancelled`, `retired` |
 | `evidence_type` | What the source is: permit, regulator, company statement, news, satellite |
+| `permit_id` | The plant's main state air permit or registration number, as the regulator writes it |
+| `permit_status` | `applied`, `draft_issued`, `final_issued`, `withdrawn`, `void`; blank where no permit is recorded |
+| `permit_date` | Date of that permit status |
+| `gem_location_id` | The plant's location ID in GEM's Global Oil and Gas Plant Tracker, where listed |
 
 **links.csv**
 
@@ -79,6 +83,8 @@ order, and `checked` is the date the row was last confirmed against its source.
 
 ## Maintenance
 
-The working copy is a Claude Sheet. Edit there, then export to these files through a pull request. Check
-Goodnight (`g-goodnight`) once Texas resumes data-center air permits: if TCEQ denies permit 182880, the row
-falls out and Google returns to a gap.
+The working copy is a Claude Sheet. Edit there, then export to these files through a pull request. Review the
+register once a quarter, before each CAIEC release, following [QUARTERLY-CHECK.md](QUARTERLY-CHECK.md).
+
+Permit fields are public regulator records. Confirm a permit in the regulator's own portal before the report
+cites it.
