@@ -52,7 +52,7 @@ Each version records the CLEER factor release it is designed for (`cleer_factor_
 
 ## Release Checklist
 
-1. Create `release/MMYY` from `main`. Make all changes there.
+1. Create `release/MMYY` from `main`. Make all changes there. Start from `NEXT-VERSION.md`, which lists changes agreed since the last release.
 2. Log every change in `_changelog.qmd` and add `.change` blocks for Method and Data changes. Compute reference-inventory effects.
 3. Update the version block at the top of `index.qmd` (version, date, PDF name, permalink, citation month, typst output file); `version`, `publication_date` and the `isIdenticalTo` URL in `.zenodo.json`; `version` and dates in `CITATION.cff`; and add the new entry to `versions.json` with `latest` pointing to it (`doi` stays `null` for now).
 4. Open a pull request into `main`, review the preview, and merge on release day. The new version goes live at `/ai-emissions/` and `/ai-emissions/MMYY/`, and the previous version starts showing the superseded banner.
