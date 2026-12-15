@@ -33,3 +33,6 @@ jobs:
 
       - name: Check the behind-the-meter evidence register
         run: python scripts/btm.py
+
+      - name: Check the regional grid table
+        run: python scripts/regions.py check

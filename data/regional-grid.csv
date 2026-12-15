@@ -1,0 +1,25 @@
+region,grid_ci_gco2e_per_kwh,grid_ci_rung,regional_grid_ci_gco2e_per_kwh,btm_sites_in_zone,country,egrid_subregion,grid_zone,source,data_year
+aws:us-east-1,370,1,370,,US,SRVC,US-MIDA-PJM,eGRID2024 SRVC: generation 290.6 + upstream 63.4,2024
+aws:us-west-2,324,1,324,,US,NWPP,US-NW-BPAT,eGRID2024 NWPP: generation 264.2 + upstream 45.9,2024
+aws:eu-central-1,356,1,356,,DE,,DE,"Ember Yearly Electricity Data, Germany: lifecycle 339.873",2024
+aws:ap-northeast-1,507,1,507,,JP,,JP-TK,"Ember Yearly Electricity Data, Japan: lifecycle 484.34",2024
+aws:ap-southeast-2,575,1,575,,AU,,AU-NSW,"Ember Yearly Electricity Data, Australia: lifecycle 549.454",2024
+azure:eastus,636,4,370,vineland-nj,US,SRVC,US-MIDA-PJM,eGRID2024 SRVC: generation 290.6 + upstream 63.4,2024
+azure:eastus2,636,4,370,vineland-nj,US,SRVC,US-MIDA-PJM,eGRID2024 SRVC: generation 290.6 + upstream 63.4,2024
+azure:westus,247,1,247,,US,CAMX,US-CAL-CISO,eGRID2024 CAMX: generation 183.8 + upstream 52.3,2024
+azure:westus3,391,1,391,,US,AZNM,US-SW-SRP,eGRID2024 AZNM: generation 303.1 + upstream 70.9,2024
+azure:centralus,455,1,455,,US,MROW,US-MIDW-MISO,eGRID2024 MROW: generation 394.1 + upstream 41.3,2024
+azure:francecentral,42,1,42,,FR,,FR,"Ember Yearly Electricity Data, France: lifecycle 40.337",2024
+azure:swedencentral,36,1,36,,SE,,SE-SE3,"Ember Yearly Electricity Data, Sweden: lifecycle 34.894",2024
+azure:switzerlandnorth,36,1,36,,CH,,CH,"Ember Yearly Electricity Data, Switzerland: lifecycle 34.537",2024
+azure:uksouth,226,1,226,,GB,,GB,"Ember Yearly Electricity Data, United Kingdom: lifecycle 216.236",2024
+azure:japaneast,507,1,507,,JP,,JP-TK,"Ember Yearly Electricity Data, Japan: lifecycle 484.34",2024
+azure:koreacentral,429,1,429,,KR,,KR,"Ember Yearly Electricity Data, South Korea: lifecycle 410.069",2024
+azure:australiaeast,575,1,575,,AU,,AU-NSW,"Ember Yearly Electricity Data, Australia: lifecycle 549.454",2024
+gcp:us-central1,455,1,455,,US,MROW,US-MIDW-MISO,eGRID2024 MROW: generation 394.1 + upstream 41.3,2024
+gcp:us-west1,324,1,324,,US,NWPP,US-NW-BPAT,eGRID2024 NWPP: generation 264.2 + upstream 45.9,2024
+gcp:northamerica-northeast1,193,1,193,,CA,,CA-QC,"Ember Yearly Electricity Data, Canada: lifecycle 184.765",2024
+gcp:europe-west4,262,1,262,,NL,,NL,"Ember Yearly Electricity Data, Netherlands: lifecycle 250.768",2024
+gcp:europe-west2,226,1,226,,GB,,GB,"Ember Yearly Electricity Data, United Kingdom: lifecycle 216.236",2024
+gcp:asia-northeast1,507,1,507,,JP,,JP-TK,"Ember Yearly Electricity Data, Japan: lifecycle 484.34",2024
+gcp:asia-south1,735,1,735,,IN,,IN-WE,"Ember Yearly Electricity Data, India: lifecycle 702.535",2024

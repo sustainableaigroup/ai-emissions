@@ -1,0 +1,25 @@
+region,cloud,host_provider,location,country,admin1,egrid_subregion,grid_zone,location_source
+aws:us-east-1,AWS,amazon,Northern Virginia,US,VA,SRVC,US-MIDA-PJM,https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+aws:us-west-2,AWS,amazon,Oregon,US,OR,NWPP,US-NW-BPAT,https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+aws:eu-central-1,AWS,amazon,Frankfurt,DE,,,DE,https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+aws:ap-northeast-1,AWS,amazon,Tokyo,JP,,,JP-TK,https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+aws:ap-southeast-2,AWS,amazon,Sydney,AU,NSW,,AU-NSW,https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+azure:eastus,Azure,microsoft,Virginia,US,VA,SRVC,US-MIDA-PJM,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+azure:eastus2,Azure,microsoft,Virginia,US,VA,SRVC,US-MIDA-PJM,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+azure:westus,Azure,microsoft,California,US,CA,CAMX,US-CAL-CISO,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+azure:westus3,Azure,microsoft,Arizona,US,AZ,AZNM,US-SW-SRP,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+azure:centralus,Azure,microsoft,Iowa,US,IA,MROW,US-MIDW-MISO,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+azure:francecentral,Azure,microsoft,Paris,FR,,,FR,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+azure:swedencentral,Azure,microsoft,Gävle,SE,,,SE-SE3,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+azure:switzerlandnorth,Azure,microsoft,Zürich,CH,,,CH,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+azure:uksouth,Azure,microsoft,London,GB,,,GB,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+azure:japaneast,Azure,microsoft,Tokyo and Saitama,JP,,,JP-TK,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+azure:koreacentral,Azure,microsoft,Seoul,KR,,,KR,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+azure:australiaeast,Azure,microsoft,New South Wales,AU,NSW,,AU-NSW,https://learn.microsoft.com/en-us/azure/reliability/regions-list
+gcp:us-central1,GCP,google,"Council Bluffs, Iowa",US,IA,MROW,US-MIDW-MISO,https://cloud.google.com/compute/docs/regions-zones
+gcp:us-west1,GCP,google,"The Dalles, Oregon",US,OR,NWPP,US-NW-BPAT,https://cloud.google.com/compute/docs/regions-zones
+gcp:northamerica-northeast1,GCP,google,Montréal,CA,QC,,CA-QC,https://cloud.google.com/compute/docs/regions-zones
+gcp:europe-west4,GCP,google,"Eemshaven, Netherlands",NL,,,NL,https://cloud.google.com/compute/docs/regions-zones
+gcp:europe-west2,GCP,google,London,GB,,,GB,https://cloud.google.com/compute/docs/regions-zones
+gcp:asia-northeast1,GCP,google,Tokyo,JP,,,JP-TK,https://cloud.google.com/compute/docs/regions-zones
+gcp:asia-south1,GCP,google,Mumbai,IN,,,IN-WE,https://cloud.google.com/compute/docs/regions-zones
