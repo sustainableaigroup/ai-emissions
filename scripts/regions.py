@@ -20,8 +20,14 @@ UPSTREAM = {"gas": 16.7, "coal": 6.0, "oil": 12.0}
 # Ember country codes for the regions' ISO 3166 alpha-2 country codes.
 ISO3 = {"AU": "AUS", "CA": "CAN", "CH": "CHE", "DE": "DEU", "FR": "FRA", "GB": "GBR", "IN": "IND",
         "JP": "JPN", "KR": "KOR", "NL": "NLD", "SE": "SWE", "US": "USA"}
-COLUMNS = ["region", "grid_ci_gco2e_per_kwh", "grid_ci_rung", "regional_grid_ci_gco2e_per_kwh",
-           "btm_sites_in_zone", "country", "egrid_subregion", "grid_zone", "source", "data_year"]
+# The licensee format (cleer-license spec §4.5). Blank PUE, water and market-based fields fall
+# back to the provider table; market-based then equals location-based.
+COLUMNS = ["regional_CAIEC_version", "regional_CAIWC_version", "data_center_region", "grid_zone",
+           "onsite_gas_documented", "grid_ci_lb_gco2e_per_kwh", "grid_ci_mb_gco2e_per_kwh", "grid_ci_rung",
+           "pue", "pue_rung", "wue_site_l_per_kwh_it", "wue_rung", "ewif_l_per_kwh", "ewif_rung",
+           "aware_cf_onsite", "aware_cf_generation", "source"]
+# CAIEC version in which the regional values were last revised. Change it only when a value changes.
+REVISED_IN = "CAIEC-1226"
 
 
 def read(path):
@@ -58,7 +64,7 @@ def btm_operating_sites(provider, zone):
 def build():
     params = {r["parameter"]: r for r in read(DATA / "parameters.csv")}
     loss = float(params["grid_gross_loss"]["value"])
-    rung3, rung4 = float(params["grid_ci_rung3"]["value"]), float(params["grid_ci_rung4"]["value"])
+    rung3 = float(params["grid_ci_rung3"]["value"])
     egrid = {r["SUBRGN"]: r for r in read(REG / "sources" / "egrid2024-srl24.csv")}
     ember = {r["ISO3"]: r for r in read(REG / "sources" / "ember-2024.csv")}
 
@@ -78,20 +84,20 @@ def build():
             e = ember[ISO3[m["country"]]]
             base = float(e["Intensity_gCO2e_per_kWh"])
             source = f"Ember Yearly Electricity Data, {e['Area']}: lifecycle {base}"
-        regional = round(base / (1 - loss))
         sites = btm_operating_sites(m["host_provider"], m["grid_zone"])
-        rows.append({
-            "region": m["region"],
-            "grid_ci_gco2e_per_kwh": round(rung4) if sites else regional,
-            "grid_ci_rung": 4 if sites else 1,
-            "regional_grid_ci_gco2e_per_kwh": regional,
-            "btm_sites_in_zone": ";".join(sites),
-            "country": m["country"],
-            "egrid_subregion": m["egrid_subregion"],
+        if sites:
+            source += f"; behind-the-meter gas operating in zone: {', '.join(sites)}"
+        row = dict.fromkeys(COLUMNS, "")
+        row.update({
+            "regional_CAIEC_version": REVISED_IN,
+            "data_center_region": m["region"],
             "grid_zone": m["grid_zone"],
-            "source": source,
-            "data_year": "2024",
+            "onsite_gas_documented": "TRUE" if sites else "FALSE",
+            "grid_ci_lb_gco2e_per_kwh": round(base / (1 - loss)),
+            "grid_ci_rung": 1,
+            "source": f"{source} (2024 data)",
         })
+        rows.append(row)
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
     w.writeheader()
@@ -109,9 +115,9 @@ def main(argv):
         return
     OUT.write_text(text, encoding="utf-8")
     for r in rows:
-        print(f"{r['region']:32} rung {r['grid_ci_rung']}  {r['grid_ci_gco2e_per_kwh']:>4} g/kWh"
-              + (f"  (regional {r['regional_grid_ci_gco2e_per_kwh']}; behind-the-meter: {r['btm_sites_in_zone']})"
-                 if r["btm_sites_in_zone"] else ""))
+        gas = r["onsite_gas_documented"] == "TRUE"
+        print(f"{r['data_center_region']:32} {r['grid_ci_lb_gco2e_per_kwh']:>4} g/kWh"
+              + ("  on-site gas documented: provider gas factor applies" if gas else ""))
 
 
 if __name__ == "__main__":
