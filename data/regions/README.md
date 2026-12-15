@@ -2,7 +2,12 @@
 
 Grid carbon-intensity factors for the cloud regions that serve closed-model inference (Amazon Bedrock, Azure OpenAI
 and Foundry, Google Vertex AI). They replace the provider factor for usage whose serving region is confirmed (§6.1,
-rung 1). The table is generated: `scripts/regions.py` writes `../regional-grid.csv` from the files here.
+rung 1). The table is generated: `scripts/regions.py` writes `../regional-grid.csv` from the files here, in the
+columns of the licensee regional factor table (CLEER Implementation Specification §4.5). CLEER Manager ships it
+unchanged as `regional_factors.csv` in every licence release.
+
+The values change only when a source or a rule is revised, not every quarter. When they do, set `REVISED_IN` in
+`scripts/regions.py` to the CAIEC version that carries the change; it fills `regional_CAIEC_version`.
 
 ```
 python scripts/regions.py          # rebuild ../regional-grid.csv
@@ -32,11 +37,12 @@ factor, well above Québec's mostly hydro grid.
 
 **Grid losses.** Every factor is divided by (1 − `grid_gross_loss`), the national rate applied at every grid rung (§6.3).
 
-**Behind-the-meter test.** A region keeps the rung-4 gas factor when its cloud provider has a `confirmed` link to a site
-in the same Electricity Maps zone with qualifying generation that is `operating` (the region test in `../btm/README.md`).
-`regional_grid_ci_gco2e_per_kwh` records the regional value either way.
+**Behind-the-meter test.** `onsite_gas_documented` is TRUE when the region's cloud provider has a `confirmed` link to
+a site in the same Electricity Maps zone with qualifying generation that is `operating` (the region test in
+`../btm/README.md`). The provider's rung-4 gas factor then applies in place of the regional factor, which is still
+shown in `grid_ci_lb_gco2e_per_kwh`.
 
-**Market-based.** Not set here. Market-based results equal location-based results unless contractual instruments
+**Market-based, PUE and water.** Left blank, so licensees use the provider table values. Market-based results equal location-based results unless contractual instruments
 meeting the Scope 2 quality criteria are attributed to the customer's workload (§6.2). Certificates cannot reduce the
 rung-4 factor, because behind-the-meter generation is on-site fuel combustion, not grid electricity.
 
