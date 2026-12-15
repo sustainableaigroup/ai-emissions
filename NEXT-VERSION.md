@@ -30,10 +30,21 @@ Decided 7 December 2026, to be written into §5 (PUE), §6 (grid) and the licens
 - **Market-based reporting:** use a market-based factor only where the provider can show that the specific
   facility serving the customer is covered by qualifying contractual instruments (GHG Protocol Scope 2 quality
   criteria). Otherwise the market-based figure equals the location-based one. The exact evidence standard is
-  still to be written.
+  still to be written. Added 15 December 2026: certificates cannot reduce the rung-4 factor, because
+  behind-the-meter generation is the provider's on-site fuel combustion, not grid electricity. A provider-reported
+  market-based figure that nets on-site gas against renewable purchases is not used. Residual-mix factors were
+  considered and set aside for now; market-based stays equal to location-based.
 - **Routing:** conservative. Where calls may be served outside the stated region (cross-region or global
   endpoints), use the highest-emitting factor among the regions that may serve them, or the provider default if
   that is higher. Exact rule still to be written.
 
-Still open: whether the regional table format (spec and empty schema) ships with the 1226 licence package or waits
-for this version.
+**Regional grid table (decided 15 December 2026).** The table ships with the 1226 licence package as
+`data/regional-grid.csv`, built by `scripts/regions.py` from `data/regions/` (method in `data/regions/README.md`).
+For this version, write into §6.1 and §6.3:
+
+- Rung 1 sources: eGRID2024 subregion with the §6.3 upstream method for US regions; Ember 2024 country lifecycle
+  intensity elsewhere; the national grid loss rate on both.
+- The region test above, applied per cloud region with Electricity Maps zones. On the register at 15 December 2026
+  it keeps Azure eastus and eastus2 at rung 4 (Microsoft at Vineland, PJM).
+- Usage with only a geography or global scope keeps the provider factor (rung 4). No averaging across regions.
+- PUE stays at the rung-3 default for every region in this release; regional PUE and water follow.
