@@ -3,7 +3,7 @@
 
 (() => {
   const links = {
-    dashboardUrl: "cleerdash.sustainableaigroup.com",
+    dashboardUrl: "https://cleerdash.sustainableaigroup.com/",
     githubUrl: "https://github.com/sustainableaigroup/cleer-public",
     contactUrl: "https://sustainableaigroup.com/#contact"
   };
@@ -58,6 +58,8 @@
             <a
         class="saig-resource-link"
         href="${links.dashboardUrl}"
+        target="_blank"
+        rel="noopener noreferrer"
       >
         <span aria-hidden="true">↗</span> Dashboard
       </a>
