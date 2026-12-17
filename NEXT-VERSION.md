@@ -47,4 +47,9 @@ For this version, write into §6.1 and §6.3:
 - The region test above, applied per cloud region with Electricity Maps zones. On the register at 15 December 2026
   it keeps Azure eastus and eastus2 at rung 4 (Microsoft at Vineland, PJM).
 - Usage with only a geography or global scope keeps the provider factor (rung 4). No averaging across regions.
-- PUE stays at the rung-3 default for every region in this release; regional PUE and water follow.
+- PUE at rung 1 where the provider reports it for the region or serving campus (AWS by region; Google by campus, highest
+  facility). Azure's continent-wide figures count as fleet values and do not qualify. Decided 17 December 2026.
+- Québec (Montréal): NIR 2024 generation by source times Ember's Canadian lifecycle intensity per source, since Ember
+  has no provincial rows.
+- Water in the same table follows CAIWC: AWS regional WUE converted from withdrawal at 75% (CAIWC §7), and CAIWC's
+  regional generation water factors (§4.2) where the zone has one. CAIWC's next version should say so in §3.4 and §4.2.
