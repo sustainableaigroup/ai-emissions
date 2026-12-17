@@ -161,13 +161,30 @@ def build():
     return buf.getvalue(), rows
 
 
+SCOPES = {"region", "global"}
+
+
+def check_inference_scope():
+    """data/regions/inference-scope.csv: how each platform setup bounds where inference runs."""
+    rows = read(REG / "inference-scope.csv")
+    for i, r in enumerate(rows, start=2):
+        scopes = [s.strip() for s in r["inference_scope"].replace(" or ", ",").split(",") if s.strip()]
+        bad = [s for s in scopes if s not in SCOPES and not s.startswith("geo:")]
+        if bad:
+            raise SystemExit(f"inference-scope.csv line {i}: unknown inference_scope {bad}")
+        if r["inference_scope"] and not (r["source_url"].startswith("https://") and r["checked"]):
+            raise SystemExit(f"inference-scope.csv line {i}: a rule needs a source_url and a checked date")
+    return len(rows)
+
+
 def main(argv):
+    n_scope = check_inference_scope()
     text, rows = build()
     if argv[1:] == ["check"]:
         current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
         if current != text:
             raise SystemExit("data/regional-grid.csv is stale: run python scripts/regions.py")
-        print(f"OK: {len(rows)} regions, data/regional-grid.csv is current")
+        print(f"OK: {len(rows)} regions, data/regional-grid.csv is current; {n_scope} inference-scope rules")
         return
     OUT.write_text(text, encoding="utf-8")
     for r in rows:

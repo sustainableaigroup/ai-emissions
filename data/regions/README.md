@@ -16,6 +16,7 @@ python scripts/regions.py check    # fail if it is stale (CI)
 
 | File | What it holds |
 | --- | --- |
+| `inference-scope.csv` | For each platform setup (Bedrock model ID or profile, Azure deployment type, Vertex endpoint, Claude `inference_geo`, OpenAI residency), where inference can run, the `inference_scope` and `data_center_region` a licensee records (CLEER Implementation Specification §2.1), how to confirm the region per request, and the provider page with a short quote and the date it was checked |
 | `regions.csv` | One row per region: key, cloud, the provider that runs it, location, eGRID subregion (US), Electricity Maps zone, the provider PUE record it takes (`pue_ref`), and the provider page giving the location |
 | `sources/egrid2024-srl24.csv` | Columns of eGRID2024 sheet SRL24 used here, copied unchanged |
 | `sources/ember-2024.csv` | Ember Yearly Electricity Data, "Total generation" rows for 2024, copied unchanged |
@@ -92,6 +93,14 @@ Electricity Maps factors.
 - Green Software Foundation, real-time-cloud, `Cloud_Region_Metadata.csv` (commit ac8dc55): used to locate the
   provider figures only.
 - Region locations: AWS, Microsoft Azure and Google Cloud region pages, linked per row in `regions.csv`.
+
+## Inference scope
+
+`inference-scope.csv` is the sourced form of the table in §2.1 of the CLEER Implementation Specification. It decides
+which usage can take a regional factor: only setups where the platform confirms the region (`inference_scope` =
+`region`). The other rows keep the provider factor. Each rule keeps the provider's own wording in `source_quote`, so a
+periodic check can flag when a page changes. `scripts/regions.py check` fails on an unknown scope or a rule without a
+source and date.
 
 ## Adding a region
 
