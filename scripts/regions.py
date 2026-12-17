@@ -1,4 +1,4 @@
-"""Regional grid factors (data/regions/): build data/regional-grid.csv and check it.
+"""Regional factors (data/regions/): build data/regional-grid.csv and check it.
 
     python scripts/regions.py          # rebuild data/regional-grid.csv and print it
     python scripts/regions.py check    # the same without writing; fails if the file is stale (CI)
@@ -26,8 +26,13 @@ COLUMNS = ["regional_CAIEC_version", "regional_CAIWC_version", "data_center_regi
            "onsite_gas_documented", "grid_ci_lb_gco2e_per_kwh", "grid_ci_mb_gco2e_per_kwh", "grid_ci_rung",
            "pue", "pue_rung", "wue_site_l_per_kwh_it", "wue_rung", "ewif_l_per_kwh", "ewif_rung",
            "aware_cf_onsite", "aware_cf_generation", "source"]
-# CAIEC version in which the regional values were last revised. Change it only when a value changes.
+# Versions in which the regional values were last revised. Change them only when a value changes.
 REVISED_IN = "CAIEC-1226"
+WATER_REVISED_IN = "CAIWC-1226"
+# NIR Annex 7 generation rows, matched to Ember's source for its lifecycle intensity (Québec).
+NIR_TO_EMBER = {"Combustion: Coal": "Coal", "Combustion: Natural Gas": "Gas",
+                "Combustion: Other Fuels": "Other fossil", "Nuclear": "Nuclear", "Hydro": "Hydro",
+                "Other Renewables": "Wind"}
 
 
 def read(path):
@@ -61,12 +66,43 @@ def btm_operating_sites(provider, zone):
                    and sites.get(l["site_id"], {}).get("grid_zone") == zone})
 
 
+def quebec_lifecycle():
+    """Québec has no Ember row: its 2024 generation by source (NIR) times Ember's 2024 Canadian
+    lifecycle intensity for each source. Other fuels take Ember's 'Other fossil', the higher option."""
+    gwh = {r["row"]: float(r["gwh_2024"]) for r in read(REG / "sources" / "nir-quebec-2024.csv")}
+    ember = {r["Electricity source"]: float(r["Intensity_gCO2e_per_kWh"])
+             for r in read(REG / "sources" / "ember-2024-canada-by-fuel.csv")}
+    parts = sum(gwh[k] for k in NIR_TO_EMBER) + gwh.get("Other Generation", 0.0)
+    if abs(parts - gwh["Overall Total"]) > 0.01:
+        raise SystemExit(f"NIR Québec rows add up to {parts}, not the overall total {gwh['Overall Total']}")
+    return sum(gwh[k] * ember[v] for k, v in NIR_TO_EMBER.items()) / gwh["Overall Total"]
+
+
+def pue_wue():
+    """Provider-reported 2025 PUE (and AWS WUE, withdrawal) keyed as in regions.csv pue_ref.
+
+    Google reports TTM PUE per facility; a campus takes its highest facility value."""
+    out = {}
+    for r in read(REG / "sources" / "aws-pue-wue.csv"):
+        out[f"aws:{r['aws_region_name']}"] = (float(r["pue_2025"]), float(r["wue_2025_withdrawal_l_per_kwh_it"]),
+                                             "AWS cloud efficiency page, 2025")
+    for r in read(REG / "sources" / "google-pue.csv"):
+        key, pue = f"google:{r['campus']}", float(r["ttm_pue_q4_2025"])
+        if key not in out or pue > out[key][0]:
+            out[key] = (pue, None, "Google data center efficiency page, Q4 2025 TTM")
+    return out
+
+
 def build():
     params = {r["parameter"]: r for r in read(DATA / "parameters.csv")}
     loss = float(params["grid_gross_loss"]["value"])
     rung3 = float(params["grid_ci_rung3"]["value"])
     egrid = {r["SUBRGN"]: r for r in read(REG / "sources" / "egrid2024-srl24.csv")}
     ember = {r["ISO3"]: r for r in read(REG / "sources" / "ember-2024.csv")}
+    zones = {r["zone_id"]: r for r in read(REG / "sources" / "caiwc-zones.csv")}
+    share = float({r["parameter"]: r for r in read(REG / "sources" / "caiwc-parameters.csv")}
+                  ["consumption_share_onsite"]["value"])
+    site = pue_wue()
 
     # The national row must reproduce the published rung-3 default, or the method has drifted.
     gen, up = egrid_lifecycle(egrid["US"])
@@ -80,6 +116,9 @@ def build():
             gen, up = egrid_lifecycle(egrid[m["egrid_subregion"]])
             base = gen + up
             source = f"eGRID2024 {m['egrid_subregion']}: generation {gen:.1f} + upstream {up:.1f}"
+        elif m["grid_zone"] == "CA-QC":
+            base = quebec_lifecycle()
+            source = f"Québec: NIR 2024 generation by source x Ember Canadian lifecycle intensities = {base:.1f}"
         else:
             e = ember[ISO3[m["country"]]]
             base = float(e["Intensity_gCO2e_per_kWh"])
@@ -95,8 +134,25 @@ def build():
             "onsite_gas_documented": "TRUE" if sites else "FALSE",
             "grid_ci_lb_gco2e_per_kwh": round(base / (1 - loss)),
             "grid_ci_rung": 1,
-            "source": f"{source} (2024 data)",
+            "source": f"Grid: {source} (2024 data)",
         })
+        notes = []
+        if m["pue_ref"]:
+            pue, wue, where = site[m["pue_ref"]]
+            row.update({"pue": f"{pue:.2f}", "pue_rung": 1})
+            note = f"PUE {pue:.2f}"
+            if wue is not None:
+                row.update({"wue_site_l_per_kwh_it": f"{wue * share:.3f}", "wue_rung": 1})
+                note += f", WUE {wue:.2f} withdrawn x {share} = {wue * share:.3f} consumed"
+            notes.append(f"{note}: {where}")
+        z = zones.get(m["grid_zone"])
+        if z:
+            row.update({"ewif_l_per_kwh": z["consumption_based"], "ewif_rung": 1})
+            notes.append(f"EWIF {z['consumption_based']}: CAIWC regional factor, {z['zone']} (Electricity Maps 2025)")
+        if row["wue_site_l_per_kwh_it"] or row["ewif_l_per_kwh"]:
+            row["regional_CAIWC_version"] = WATER_REVISED_IN
+        if notes:
+            row["source"] += "; " + "; ".join(notes)
         rows.append(row)
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
@@ -116,8 +172,9 @@ def main(argv):
     OUT.write_text(text, encoding="utf-8")
     for r in rows:
         gas = r["onsite_gas_documented"] == "TRUE"
-        print(f"{r['data_center_region']:32} {r['grid_ci_lb_gco2e_per_kwh']:>4} g/kWh"
-              + ("  on-site gas documented: provider gas factor applies" if gas else ""))
+        print(f"{r['data_center_region']:32} {r['grid_ci_lb_gco2e_per_kwh']:>4} g/kWh  PUE {r['pue'] or '-':>4}"
+              f"  WUE {r['wue_site_l_per_kwh_it'] or '-':>5}  EWIF {r['ewif_l_per_kwh'] or '-':>4}"
+              + ("  on-site gas: provider gas factor for carbon" if gas else ""))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+Electricity source,Generation_TWh,Emissions_MtCO2e,Intensity_gCO2e_per_kWh
+Solar,7.93,0.377,47.541
+Wind,47.748,0.454,9.508
+Hydro,346.902,8.242,23.759
+Bioenergy,10.02,2.166,216.168
+Nuclear,84.995,0.399,4.694
+Coal,16.443,14.767,898.072
+Gas,121.313,87.563,721.794
+Other fossil,7.233,4.759,657.957

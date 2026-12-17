@@ -1,0 +1,2 @@
+parameter,value,unit,note
+consumption_share_onsite,0.75,fraction,"CAIWC §7: converts provider-reported on-site withdrawal to consumption"

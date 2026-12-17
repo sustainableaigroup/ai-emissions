@@ -1,0 +1,9 @@
+zone,zone_id,generation_based,consumption_based,hydro_share,consumption_excl_hydro,sections,notes
+United States (contiguous),US,1.24,1.27,0.059,0.96,regional-factors,
+PJM Interconnection,US-MIDA-PJM,1.08,1.09,0.018,1.02,regional-factors,"Virginia, Ohio and neighbouring states"
+ERCOT,US-TEX-ERCO,0.75,0.75,0.001,0.74,regional-factors,Texas
+Midcontinent ISO,US-MIDW-MISO,1.34,1.36,0.022,1.31,regional-factors,
+California ISO,US-CAL-CISO,1.24,1.41,0.124,0.30,regional-factors,Imported hydro takes California's factor; about 0.40 with the Northwest factor
+Arizona Public Service,US-SW-AZPS,1.28,1.57,0.007,1.53,regional-factors,
+PacifiCorp West,US-NW-PACW,1.29,2.95,0.446,2.36,regional-factors,Imported hydro takes PACW's factor; about 0.75 with Bonneville's factor
+Bonneville Power Administration,US-NW-BPAT,4.22,3.83,0.619,0.85,regional-factors,
