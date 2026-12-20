@@ -27,13 +27,13 @@ Decided 7 December 2026, to be written into §5 (PUE), §6 (grid) and the licens
   where that fallback is defensible. Design PUE targets are excluded.
 - **Development energy:** stays on the provider default. Model development does not happen in the customer's
   region.
-- **Market-based reporting:** use a market-based factor only where the provider can show that the specific
-  facility serving the customer is covered by qualifying contractual instruments (GHG Protocol Scope 2 quality
-  criteria). Otherwise the market-based figure equals the location-based one. The exact evidence standard is
-  still to be written. Added 15 December 2026: certificates cannot reduce the rung-4 factor, because
-  behind-the-meter generation is the provider's on-site fuel combustion, not grid electricity. A provider-reported
-  market-based figure that nets on-site gas against renewable purchases is not used. Residual-mix factors were
-  considered and set aside for now; market-based stays equal to location-based.
+- **Market-based reporting (changed 20 December 2026):** CLEER gives location-based figures only and does not
+  calculate market-based emissions. Setting market-based equal to location-based understates it, because a
+  residual-mix factor is usually higher (raised by Watershed). A customer with contractual instruments meeting the
+  Scope 2 quality criteria for the facility serving them applies them in their own market-based calculation.
+  Certificates cannot reduce the rung-4 factor, because behind-the-meter generation is the provider's on-site fuel
+  combustion, not grid electricity. The licensee spec and regional table changed in CLEER 1226. CAIEC §6.2 and
+  §10.1 still say the market-based figure equals the location-based one and should be brought in line.
 - **Routing:** conservative. Where calls may be served outside the stated region (cross-region or global
   endpoints), use the highest-emitting factor among the regions that may serve them, or the provider default if
   that is higher. Exact rule still to be written.

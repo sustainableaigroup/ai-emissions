@@ -72,9 +72,16 @@ which is the conservative case for water (CAIWC §4.5). Scarcity factors stay at
 
 `regional_CAIWC_version` is set on rows with a water value.
 
-**Market-based.** Left blank, so licensees use the provider table value. Market-based results equal location-based results unless contractual instruments
-meeting the Scope 2 quality criteria are attributed to the customer's workload (§6.2). Certificates cannot reduce the
-rung-4 factor, because behind-the-meter generation is on-site fuel combustion, not grid electricity.
+**Location-based only.** The table gives location-based grid factors and no market-based column. CLEER does not
+calculate market-based emissions: a residual-mix factor is usually higher than the location-based one, so reporting
+the location-based figure as market-based would understate it. A customer who holds contractual instruments meeting
+the Scope 2 quality criteria for the facility serving them can apply them in their own market-based calculation.
+Certificates cannot reduce the rung-4 factor, because behind-the-meter generation is on-site fuel combustion, not
+grid electricity.
+
+**On-site gas evidence.** A row flagged `onsite_gas_documented` names the qualifying site in its `source`, with the
+register's evidence links for the generation and for the provider's link to the site (`data/btm/`). The test is at
+grid-zone level: the provider does not say which of its regions the site serves.
 
 **Data year.** 2024 for grid factors; 2025 for PUE and WUE, the latest provider disclosures; 2025 for CAIWC's
 Electricity Maps factors.

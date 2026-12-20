@@ -8,7 +8,7 @@ colossus-2,Google,hyperscaler,tenant,google,reported,Crypto Briefing,https://cry
 colossus-2,Reflection,ai_lab,tenant,,reported,Wccftech,https://wccftech.com/spacex-rented-out-colossus-1-over-its-mish-mash-of-gpus-but-now-its-renting-out-colossus-2-capacity-as-well-raising-doubts-over-grok-ais-future/,2026-12-07,
 vineland-nj,DataOne,developer,operator,,confirmed,Yahoo Finance,https://finance.yahoo.com/energy/articles/vineland-residents-sued-over-62-032451518.html,2026-12-07,Builds and powers the campus.
 vineland-nj,Nebius,neocloud,tenant,,confirmed,Yahoo Finance,https://finance.yahoo.com/energy/articles/vineland-residents-sued-over-62-032451518.html,2026-12-07,
-vineland-nj,Microsoft,hyperscaler,end_user,microsoft,confirmed,Yahoo Finance,https://finance.yahoo.com/energy/articles/vineland-residents-sued-over-62-032451518.html,2026-12-07,Nebius contract Sep 2025.
+vineland-nj,Microsoft,hyperscaler,end_user,microsoft,confirmed,Nebius; Yahoo Finance,https://nebius.com/newsroom/nebius-announces-multi-billion-dollar-agreement-with-microsoft-for-ai-infrastructure; https://finance.yahoo.com/energy/articles/vineland-residents-sued-over-62-032451518.html,2026-12-20,"Nebius contract Sep 2025: dedicated capacity for Microsoft from Vineland."
 stargate-abilene,Crusoe,developer,operator,,confirmed,Cleanview,https://cleanview.co/reports/behind-the-meter-data-centers/full-report/stargate-abilene,2026-12-07,
 stargate-abilene,Oracle,hyperscaler,tenant,,confirmed,Epoch,https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene,2026-12-07,Chip owner.
 stargate-abilene,OpenAI,ai_lab,end_user,openai,confirmed,Epoch,https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene,2026-12-07,
