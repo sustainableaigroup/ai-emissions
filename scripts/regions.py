@@ -20,10 +20,10 @@ UPSTREAM = {"gas": 16.7, "coal": 6.0, "oil": 12.0}
 # Ember country codes for the regions' ISO 3166 alpha-2 country codes.
 ISO3 = {"AU": "AUS", "CA": "CAN", "CH": "CHE", "DE": "DEU", "FR": "FRA", "GB": "GBR", "IN": "IND",
         "JP": "JPN", "KR": "KOR", "NL": "NLD", "SE": "SWE", "US": "USA"}
-# The licensee format (cleer-license spec §4.5). Blank PUE, water and market-based fields fall
-# back to the provider table; market-based then equals location-based.
+# The licensee format (cleer-license spec §4.4). Blank PUE and water fields fall back to the
+# provider table. Grid factors are location-based only: CLEER does not calculate market-based figures.
 COLUMNS = ["regional_CAIEC_version", "regional_CAIWC_version", "data_center_region", "grid_zone",
-           "onsite_gas_documented", "grid_ci_lb_gco2e_per_kwh", "grid_ci_mb_gco2e_per_kwh", "grid_ci_rung",
+           "onsite_gas_documented", "grid_ci_lb_gco2e_per_kwh", "grid_ci_rung",
            "pue", "pue_rung", "wue_site_l_per_kwh_it", "wue_rung", "ewif_l_per_kwh", "ewif_rung",
            "aware_cf_onsite", "aware_cf_generation", "source"]
 # Versions in which the regional values were last revised. Change them only when a value changes.
@@ -64,6 +64,23 @@ def btm_operating_sites(provider, zone):
                    if l["cleer_provider"] == provider and l["confidence"] == "confirmed"
                    and l["role"] in ("operator", "tenant", "end_user") and l["site_id"] in qualifying
                    and sites.get(l["site_id"], {}).get("grid_zone") == zone})
+
+
+def btm_source(site_id, provider):
+    """The register evidence for one qualifying site, so a flagged row names its site and sources."""
+    b = DATA / "btm"
+    site = next(r for r in read(b / "sites.csv") if r["site_id"] == site_id)
+    gas = [g for g in read(b / "generation.csv") if g["site_id"] == site_id and g["fuel"] == "natural_gas"
+           and g["status"] == "operating" and g["role"] in ("primary", "bridging", "firming")
+           and g["grid_connection"] != "dedicated_grid_connected"]
+    link = next(l for l in read(b / "links.csv") if l["site_id"] == site_id and l["cleer_provider"] == provider
+                and l["confidence"] == "confirmed" and l["role"] in ("operator", "tenant", "end_user"))
+    plants = " and ".join(g["name"] + (f" ({g['capacity_mw']} MW)" if g["capacity_mw"] else "") for g in gas)
+    urls = sorted({u.strip() for g in gas for u in g["evidence_url"].split(";")})
+    link_urls = [u.strip() for u in link["evidence_url"].split(";")]
+    return (f"On-site gas: {site['name']}, {site['locality']}, {site['admin1']} ({site['grid_zone']}), {plants} "
+            f"operating ({' '.join(urls)}); {link['party']} is the {link['role'].replace('_', ' ')} "
+            f"({' '.join(link_urls)})")
 
 
 def quebec_lifecycle():
@@ -124,8 +141,6 @@ def build():
             base = float(e["Intensity_gCO2e_per_kWh"])
             source = f"Ember Yearly Electricity Data, {e['Area']}: lifecycle {base}"
         sites = btm_operating_sites(m["host_provider"], m["grid_zone"])
-        if sites:
-            source += f"; behind-the-meter gas operating in zone: {', '.join(sites)}"
         row = dict.fromkeys(COLUMNS, "")
         row.update({
             "regional_CAIEC_version": REVISED_IN,
@@ -136,7 +151,7 @@ def build():
             "grid_ci_rung": 1,
             "source": f"Grid: {source} (2024 data)",
         })
-        notes = []
+        notes = [btm_source(i, m["host_provider"]) for i in sites]
         if m["pue_ref"]:
             pue, wue, where = site[m["pue_ref"]]
             row.update({"pue": f"{pue:.2f}", "pue_rung": 1})

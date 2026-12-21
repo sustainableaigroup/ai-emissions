@@ -12,7 +12,7 @@ Each version of this calculation is designed for a specific release of CLEER per
 
 | Calculation version | Published | CLEER factor release | Status |
 |---|---|---|---|
-| CAIEC-1226 | 4 December 2026 | 1226 | Latest |
+| CAIEC-1226 | 21 December 2026 | 1226 | Latest |
 | CAIEC-0926 | 29 September 2026 | 0926 | Superseded |
 : Calculation versions and the CLEER factor releases they apply to. {#tbl-version-compatibility tbl-colwidths="[25,25,25,25]"}
 
@@ -35,9 +35,13 @@ Changes from CAIEC-0926. On the reference inventory (F.4), this release raises t
 | C1226-11 | §10.2 | Editorial | Internal check | Worked example shows unrounded totals rather than sums of rounded rows | None |
 | C1226-12 | Annex F.4 | Clarification | Internal | Reference inventory defined | None |
 | C1226-13 | §5.4, §11.3 | Editorial | Google 2026 Environmental Report | Measured fleet PUE of 1.09 cited to the 2026 report | None |
+| C1226-14 | §6.2, §10.1, §12, Annex E | Method | Design-partner review | Location-based emissions only; market-based left to the customer's own instruments, with residual mix otherwise; no reduction of the rung-4 factor by certificates | None on location-based results; the market-based figure is no longer given |
+| C1226-15 | §6.4 | Method | Localization for confirmed serving regions | Region test: a regional factor applies unless on-site gas operates in the same grid zone with a confirmed link to that region's provider | None on F.4; usage with a confirmed region only |
+| C1226-16 | §5.4, §6.1, §6.5 | Method | Localization for confirmed serving regions | Regional factors at rung 1: eGRID2024 subregions in the US, Ember 2024 elsewhere, Québec from its generation mix; measured PUE by region or campus | None on F.4; usage with a confirmed region only |
+| C1226-17 | §6.4 | Clarification | Evidence register review | Evidence register for rung-4 exposure; contracted capacity, application-stage off-grid plants and minority firming gas count | None |
 : Changes in CAIEC-1226. {#tbl-changes-1226 tbl-colwidths="[10,10,12,18,30,20]"}
 
-C1226-01 and C1226-02 are knowledge improvements and apply to earlier periods; licensees restate those periods where the combined effect crosses their own significance threshold. C1226-03 changes results only at grid rungs 1 to 3.
+C1226-01 and C1226-02 are knowledge improvements and apply to earlier periods; licensees restate those periods where the combined effect crosses their own significance threshold. C1226-03 changes results only at grid rungs 1 to 3. C1226-15 and C1226-16 change results only for usage with a confirmed serving region, which no CAIEC-0926 result had.
 
 A line-by-line comparison of the two versions is available at <https://github.com/sustainableaigroup/ai-emissions/compare/CAIEC-0926...CAIEC-1226>.
 

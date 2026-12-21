@@ -3,7 +3,7 @@
 Grid carbon intensity, PUE and water factors for the cloud regions that serve closed-model inference (Amazon Bedrock,
 Azure OpenAI and Foundry, Google Vertex AI). They replace the provider factor for usage whose serving region is confirmed (§6.1,
 rung 1). The table is generated: `scripts/regions.py` writes `../regional-grid.csv` from the files here, in the
-columns of the licensee regional factor table (CLEER Implementation Specification §4.5). CLEER Manager ships it
+columns of the licensee regional factor table (CLEER Implementation Specification §4.4). CLEER Manager ships it
 unchanged as `regional_factors.csv` in every licence release.
 
 The values change only when a source or a rule is revised, not every quarter. When they do, set `REVISED_IN` in
@@ -72,9 +72,16 @@ which is the conservative case for water (CAIWC §4.5). Scarcity factors stay at
 
 `regional_CAIWC_version` is set on rows with a water value.
 
-**Market-based.** Left blank, so licensees use the provider table value. Market-based results equal location-based results unless contractual instruments
-meeting the Scope 2 quality criteria are attributed to the customer's workload (§6.2). Certificates cannot reduce the
-rung-4 factor, because behind-the-meter generation is on-site fuel combustion, not grid electricity.
+**Location-based only.** The table gives location-based grid factors and no market-based column. CLEER does not
+calculate market-based emissions: a residual-mix factor is usually higher than the location-based one, so reporting
+the location-based figure as market-based would understate it. A customer who holds contractual instruments meeting
+the Scope 2 quality criteria for the facility serving them can apply them in their own market-based calculation.
+Certificates cannot reduce the rung-4 factor, because behind-the-meter generation is on-site fuel combustion, not
+grid electricity.
+
+**On-site gas evidence.** A row flagged `onsite_gas_documented` names the qualifying site in its `source`, with the
+register's evidence links for the generation and for the provider's link to the site (`data/btm/`). The test is at
+grid-zone level: the provider does not say which of its regions the site serves.
 
 **Data year.** 2024 for grid factors; 2025 for PUE and WUE, the latest provider disclosures; 2025 for CAIWC's
 Electricity Maps factors.
@@ -96,7 +103,7 @@ Electricity Maps factors.
 
 ## Inference scope
 
-`inference-scope.csv` is the sourced form of the table in §2.1 of the CLEER Implementation Specification. It decides
+`inference-scope.csv` is the sourced form of the table in §2.3 of the CLEER Implementation Specification. It decides
 which usage can take a regional factor: only setups where the platform confirms the region (`inference_scope` =
 `region`). The other rows keep the provider factor. Each rule keeps the provider's own wording in `source_quote`, so a
 periodic check can flag when a page changes. `scripts/regions.py check` fails on an unknown scope or a rule without a

@@ -36,7 +36,7 @@ reporting as the trigger. Every provider in `../providers.csv` at rung 4 should 
 **Contracted capacity:** a provider that uses a site through another company counts through that chain. For
 example, Microsoft is the `end_user` at Vineland, where Nebius is the tenant and DataOne the operator.
 
-**Region test (proposed for the next version):** a region-specific factor applies unless qualifying generation
+**Region test (CAIEC-1226, §6.4):** a region-specific factor applies unless qualifying generation
 is `operating` at a site in the same grid zone with a confirmed link to that cloud region's provider. It needs
 the cloud regions table from the localization work.
 
