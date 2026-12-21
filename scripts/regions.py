@@ -20,7 +20,7 @@ UPSTREAM = {"gas": 16.7, "coal": 6.0, "oil": 12.0}
 # Ember country codes for the regions' ISO 3166 alpha-2 country codes.
 ISO3 = {"AU": "AUS", "CA": "CAN", "CH": "CHE", "DE": "DEU", "FR": "FRA", "GB": "GBR", "IN": "IND",
         "JP": "JPN", "KR": "KOR", "NL": "NLD", "SE": "SWE", "US": "USA"}
-# The licensee format (cleer-license spec §4.5). Blank PUE and water fields fall back to the
+# The licensee format (cleer-license spec §4.4). Blank PUE and water fields fall back to the
 # provider table. Grid factors are location-based only: CLEER does not calculate market-based figures.
 COLUMNS = ["regional_CAIEC_version", "regional_CAIWC_version", "data_center_region", "grid_zone",
            "onsite_gas_documented", "grid_ci_lb_gco2e_per_kwh", "grid_ci_rung",

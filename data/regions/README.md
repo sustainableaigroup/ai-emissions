@@ -3,7 +3,7 @@
 Grid carbon intensity, PUE and water factors for the cloud regions that serve closed-model inference (Amazon Bedrock,
 Azure OpenAI and Foundry, Google Vertex AI). They replace the provider factor for usage whose serving region is confirmed (§6.1,
 rung 1). The table is generated: `scripts/regions.py` writes `../regional-grid.csv` from the files here, in the
-columns of the licensee regional factor table (CLEER Implementation Specification §4.5). CLEER Manager ships it
+columns of the licensee regional factor table (CLEER Implementation Specification §4.4). CLEER Manager ships it
 unchanged as `regional_factors.csv` in every licence release.
 
 The values change only when a source or a rule is revised, not every quarter. When they do, set `REVISED_IN` in
@@ -103,7 +103,7 @@ Electricity Maps factors.
 
 ## Inference scope
 
-`inference-scope.csv` is the sourced form of the table in §2.1 of the CLEER Implementation Specification. It decides
+`inference-scope.csv` is the sourced form of the table in §2.3 of the CLEER Implementation Specification. It decides
 which usage can take a regional factor: only setups where the platform confirms the region (`inference_scope` =
 `region`). The other rows keep the provider factor. Each rule keeps the provider's own wording in `source_quote`, so a
 periodic check can flag when a page changes. `scripts/regions.py check` fails on an unknown scope or a rule without a

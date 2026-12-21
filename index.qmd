@@ -8,7 +8,7 @@ report:
   subtitle: "Converting CLEER accelerator energy into greenhouse gas emissions for enterprise use of closed AI models"
   authors: "By Boris Gamazaychikov, Nidhal Jegham, and Sasha Luccioni"
   version: "CAIEC-1226"
-  date: "4 DECEMBER 2026"
+  date: "21 DECEMBER 2026"
   pdf-file: "CAIEC-1226.pdf"
   permalink: "https://reports.sustainableaigroup.com/ai-emissions/1226/"
   cite-month: "dec"
@@ -484,6 +484,8 @@ If a provider can specify the region/site serving the AI workload, that specific
 
 Hyperscaler fleet-average PUE values do not include third-party data centers. Therefore, no current provider disclosure is treated as satisfying rung 2, because providers may use contracted third-party capacity outside their reported owned-facility fleets. Due to this situation, rung 3 is the likely scenario unless rung 1 is satisfied.
 
+Rung 1 applies where the serving region is confirmed (§6.5) and the provider reports a measured PUE for that region or for the campus serving it: AWS by region and Google by facility, taking the highest facility where a campus has several [@aws2026cloud; @google2026pue]. Design targets do not count. Microsoft reports only continent-wide figures, which are fleet values, so Azure regions keep the default.
+
 ::: {.change #C1226-09 type="data" from="0926" anchor="power-usage-effectiveness"}
 The default PUE of 1.45 is now sourced to LBNL's 2025 update, which puts the US average at 1.45 for 2024, and a 1.145 scenario for AI-optimized facilities is added. The central value and the F.4 reference inventory do not change.
 :::
@@ -531,7 +533,7 @@ Request-level serving location and electricity supply are generally unavailable 
 
 | Rung | Basis |
 | :---- | :---- |
-| 1\. Preferred | Region-specific grid factor where serving region is disclosed, grossed up by the national grid loss rate unless the factor already includes losses |
+| 1\. Preferred | Region-specific grid factor where the serving region is confirmed (§6.5), grossed up by the national grid loss rate unless the factor already includes losses |
 | 2\. Fallback | Provider-disclosed fleet-average emissions factor, grossed up by the national grid loss rate unless the factor already includes losses |
 | 3\. Default | **0.43 kgCO₂e/kWh** lifecycle: eGRID2024 US national CO₂e total output rate plus upstream fuel supply, including grid losses [@cornerstone2026egrid; @alvarez2018methane] |
 | 4\. Behind-the-meter override | **0.64 kgCO₂e/kWh** lifecycle natural-gas generation, blended across the US behind-the-meter technology mix, where documented exposure exists and actual generation data are unavailable [@holbrook2026behindthemeter; @odonoughue2014harmonization; @alvarez2018methane] |
@@ -539,7 +541,13 @@ Request-level serving location and electricity supply are generally unavailable 
 
 ## 6.2 Location-Based and Market-Based Reporting {#location-based-and-market-based-reporting}
 
-Both location-based and market-based emissions are reported. Location-based emissions are the primary inventory result because workload-level market-based electricity attributes cannot normally be verified for closed-model inference. Where the customer cannot evidence contractual electricity attributes that meet the Scope 2 quality criteria, the market-based figure equals the location-based figure and the reason is disclosed [@ghgprotocol2015scope2]. General provider renewable-energy claims do not reduce the market-based factor unless the relevant contractual instruments can be attributed to the customer's workload.
+The calculation gives location-based emissions only. Workload-level electricity attributes cannot normally be verified for closed-model inference, and setting a market-based figure equal to the location-based one would understate it, because a residual-mix factor is usually higher than the location-based grid factor.
+
+::: {.change #C1226-14 type="method" from="0926" anchor="location-based-and-market-based-reporting"}
+Market-based emissions are no longer calculated. CAIEC-0926 reported a market-based figure equal to the location-based one where the customer held no qualifying instruments. Location-based results and the F.4 reference inventory do not change.
+:::
+
+A customer that reports market-based Scope 3 emissions calculates them from facility energy (§5). Contractual instruments apply where the customer holds them, or the provider attributes them to the customer's workload, and they cover the facility serving it and meet the Scope 2 quality criteria [@ghgprotocol2015scope2]. Otherwise a residual-mix factor for the region applies. A provider's fleet-wide market-based factor does not qualify, because it nets renewable purchases across the whole fleet. Certificates do not reduce the rung-4 factor (§6.4): behind-the-meter generation is the provider's own fuel combustion on site, not grid electricity.
 
 ## 6.3 Default Grid Factor {#default-grid-factor}
 
@@ -564,6 +572,14 @@ The generation component is the eGRID2024 US national CO₂e output rate, recons
 A grid-average factor is not representative where the electricity serving a facility is generated on site or through an equivalent dedicated arrangement, a situation that is [increasingly common](https://www.datacenterairpollution.com/)[^3] for most AI providers. Rung 4 applies where credible public evidence documents provider exposure to behind-the-meter gas generation and the provider does not disclose actual generation data [@cleanview_tracker]. The trigger may be supported by air permits, interconnection filings, utility filings, equipment procurement records, local reporting or other credible public evidence.
 
 The share of provider load served behind the meter is not inferred. Where exposure is documented and no load share is available, rung 4 is applied unblended at provider level as the conservative fallback. Because conservatism is applied at this step, the rung-4 factor is set as a central estimate, not an upper bound.
+
+The documented exposure behind each provider at rung 4 is recorded in an evidence register, with a source and the date it was checked for every site and link ([`data/btm/`](https://github.com/sustainableaigroup/ai-emissions/tree/main/data/btm)). Exposure counts when it comes through contracted capacity, such as a neocloud or colocation campus the provider uses through another company. An off-grid plant at the permit-application stage counts once the campus it would power is under construction. On-site gas that covers a minority share of a campus's demand, beside renewables or a grid connection, counts as qualifying generation.
+
+Where the serving region is confirmed (§6.5), a region-specific factor replaces the provider's rung-4 factor unless qualifying generation is operating at a site in the same grid zone, with a confirmed link to the provider that runs the region. The test is at grid-zone level because providers do not say which of their regions a site serves.
+
+::: {.change #C1226-15 type="method" from="0926" anchor="behind-the-meter-generation"}
+Region test: with a confirmed serving region, the provider's rung-4 factor gives way to the regional factor unless on-site gas is operating in the same grid zone with a confirmed link to that region's provider. Provider-level exposure keeps the CAIEC-0926 threshold. Results change only for usage with a confirmed region; the F.4 reference inventory does not change.
+:::
 
 ::: {.change #C1226-02 type="data" from="0926" anchor="behind-the-meter-generation"}
 Methane from combustion, including engine slip, is converted at the AR6 non-fossil GWP (27.0) instead of the fossil value (29.8), which counted the carbon in slipped methane twice. The rung-4 factor falls from 0.640 to 0.636 kgCO₂e/kWh and the reciprocating engine factor from 0.73 to 0.72. The F.4 reference inventory falls by 0.6%.
@@ -603,6 +619,25 @@ New sensitivity case weighting the technology factors by planned behind-the-mete
 Weighted instead by all planned behind-the-meter capacity for data centers (reciprocating engines 27%, simple-cycle turbines 25%, combined cycle 42% and fuel cells 6%), the factor is 0.60 kgCO₂e/kWh [@earthjustice2026gasrush]. The central value keeps the binding-order mix, because planned capacity includes projects that may not be built, and the same study corroborates the technology factors and documents exposure for the providers in scope.
 
 The technology factors and every sensitivity in this section are calculated from the inputs above, held with the other factors in the report's data tables, so each can be reproduced and every change traced.
+
+## 6.5 Regional Factors {#regional-factors}
+
+Region-specific factors apply to serving energy where the platform confirms the region in which inference ran. Cross-region, data-zone and global deployments send each request to any region with capacity, so usage recorded only by geography or as global keeps the provider factor, with no average across the regions that might have served it. Development energy keeps the provider factor, because model development does not run in the region that served the customer.
+
+The regional grid factors use the same lifecycle basis as the default (§6.3):
+
+- US regions apply the §6.3 method to the eGRID2024 subregion serving the region instead of the national row: the CO₂e total output rate plus upstream fuel supply [@cornerstone2026egrid].
+- Other regions take Ember's 2024 lifecycle emissions intensity for the country's total generation [@ember2026yearly]. Ember's factors include plant construction, which the US method does not; the difference is small next to the spread between regions.
+- Québec, which Ember does not cover separately, combines its 2024 generation by source from Canada's National Inventory Report with Ember's Canadian lifecycle intensity for each source [@eccc2026nir; @ember2026yearly].
+- Every regional factor is grossed up by the national grid loss rate (§6.3).
+
+The regional test in §6.4 decides whether the regional factor applies or the provider's rung-4 factor stays. The same regional record also holds measured PUE where the provider reports it for the region or the campus serving it (§5.4), and the water factors described in the Closed AI Water Calculation [@saig2026caiwc].
+
+::: {.change #C1226-16 type="method" from="0926" anchor="data-hierarchy"}
+Regional factors for cloud regions with a confirmed serving region: grid intensity at rung 1, measured PUE at rung 1 where reported, and the region test of §6.4. They ship as a table with each CLEER licence release. Usage without a confirmed region, and development energy, keep the provider factors. The F.4 reference inventory does not change.
+:::
+
+The table, its sources and the scripts that build it are in the report repository ([`data/regions/`](https://github.com/sustainableaigroup/ai-emissions/tree/main/data/regions)), together with the platform setups that confirm a region. Its values change only when a source or a rule changes, and each row records the version in which it was last revised.
 
 # 7. Embodied Carbon of IT Hardware {#embodied-carbon-of-it-hardware}
 
@@ -794,7 +829,7 @@ Except for reporting-period activity data, factors are fixed and versioned throu
 6. **Embodied IT:** $Emb=(E_{\mathrm{acc}}+E_{\mathrm{dev}})\times I_{\mathrm{emb}}$, with $I_{\mathrm{emb}}=0.090$ for GPU-served and $0.145\,\mathrm{kgCO_2e/kWh}$ for TPU-served models.
 7. **Reported emissions:** $Op+Con+Emb$.
 
-Market-based emissions are calculated and reported alongside the location-based result.
+Emissions are location-based. A customer that reports market-based emissions applies its own contractual instruments to facility energy (§6.2).
 
 ## 10.2 Worked Example {#worked-example}
 
@@ -901,7 +936,7 @@ The compounded upper bound assumes that several independent factor selections ar
 
 # 12. Interpretation and Limitations {#interpretation-and-limitations}
 
-The calculation estimates GHG emissions attributable to a customer's use of third-party generative AI services over a defined reporting period. It combines customer-evidenced activity data, modelled per-token accelerator energy, measured and proxy infrastructure factors, grid or generation carbon-intensity factors, amortized hardware and facility embodied emissions, and an allocated share of provider model-development activity. It produces both location-based and market-based results.
+The calculation estimates GHG emissions attributable to a customer's use of third-party generative AI services over a defined reporting period. It combines customer-evidenced activity data, modelled per-token accelerator energy, measured and proxy infrastructure factors, grid or generation carbon-intensity factors, amortized hardware and facility embodied emissions, and an allocated share of provider model-development activity. It produces location-based results; a customer that reports market-based emissions calculates them from facility energy (§6.2).
 
 The result is **not a direct measurement of request-level emissions**, since a customer of a closed model cannot directly observe the energy consumed by an individual request. Material quantities that remain unavailable include actual per-token accelerator energy in the provider's production fleet, the facility serving a request and its PUE, the carbon intensity of that facility's electricity, and provider development energy relative to serving energy. Where these quantities are unavailable, the calculation uses measured analogues, modelled estimates, proxies or explicit assumptions according to the hierarchies defined above.
 
@@ -1094,7 +1129,7 @@ The detailed comparisons below retain the dimensions and boundary differences be
 | Functional unit | Input, cached and output tokens | Per service |
 | Embodied IT | Included; 3-year central amortization | Included |
 | Model development | Included; allocated by output share and reported separately as the inventory–inference difference | Not addressed for AI |
-| Grid basis | Location-based primary; market-based reported alongside | Location-based and market-based |
+| Grid basis | Location-based; market-based calculated by the customer (§6.2) | Location-based and market-based |
 | Uncertainty | Statistical and systematic tracks; single central result | Qualitative |
 : Alignment with GHG Protocol Scope 3 and ICT Sector Guidance. {#tbl-framework-ghg-protocol tbl-colwidths="[20,40,40]"}
 
@@ -1106,7 +1141,7 @@ The detailed comparisons below retain the dimensions and boundary differences be
 | Functional unit | Input, cached and output tokens | Per AI system type, including tokens for text generation |
 | Embodied IT | Included; 3-year central amortization | Included |
 | Model development | Included; allocated by output share and reported separately as the inventory–inference difference | Reported separately from inference |
-| Grid basis | Location-based primary; market-based reported alongside | Market-based prioritized |
+| Grid basis | Location-based; market-based calculated by the customer (§6.2) | Market-based prioritized |
 | Uncertainty | Statistical and systematic tracks; single central result | Transparency on sources, assumptions and omissions |
 : Alignment with ITU-T L.1801. {#tbl-framework-itu tbl-colwidths="[20,40,40]"}
 
@@ -1118,7 +1153,7 @@ The detailed comparisons below retain the dimensions and boundary differences be
 | Functional unit | Input, cached and output tokens | Tokens for language models |
 | Embodied IT | Included; 3-year central amortization | Included |
 | Model development | Included; allocated by output share and reported separately as the inventory–inference difference | Provider score, outside the consumer score |
-| Grid basis | Location-based primary; market-based reported alongside | Location-based |
+| Grid basis | Location-based; market-based calculated by the customer (§6.2) | Location-based |
 | Uncertainty | Statistical and systematic tracks; single central result | — |
 : Alignment with GSF SCI for AI. {#tbl-framework-gsf tbl-colwidths="[20,40,40]"}
 
@@ -1130,7 +1165,7 @@ The detailed comparisons below retain the dimensions and boundary differences be
 | Functional unit | Input, cached and output tokens | kgCO₂e per million tokens |
 | Embodied IT | Included; 3-year central amortization | Included |
 | Model development | Included; allocated by output share and reported separately as the inventory–inference difference | Included |
-| Grid basis | Location-based primary; market-based reported alongside | — |
+| Grid basis | Location-based; market-based calculated by the customer (§6.2) | — |
 | Uncertainty | Statistical and systematic tracks; single central result | Tiered by data quality |
 : Alignment with Watershed AI emissions framework. {#tbl-framework-watershed tbl-colwidths="[20,40,40]"}
 
