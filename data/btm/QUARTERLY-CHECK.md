@@ -91,25 +91,30 @@ Note these in `NEXT-VERSION.md` with their sources and add the rows on the relea
 Found in the first GEM and Oil & Gas Watch pass (7 December) and in leads sent in since, and not yet in the
 register. Capacities marked EIP come from the Environmental Integrity Project's
 [December 2026 update](https://environmentalintegrity.org/wp-content/uploads/2026/12/EIP_Data_Center_Power_Plants_Update-12.16.26.pdf)
-and need a primary record before a row is added. Its full list of 130 plants has not been worked through.
+and need a primary record before a row is added.
+
+EIP's plant list (130 proposed US plants as of 16 November 2026) was compared with the register on 23 December.
+It names no data center tenants. 28 of the plants are in the register, 17 are leads below, and 85 have not been
+checked for a tenant. Check those with a final permit first. The list comes from Oil & Gas Watch, so use it to find
+records and do not copy it here.
 
 | Lead | What is known | What is missing |
 | --- | --- | --- |
 | Bluegrass Power Generation Facility, Fayette County, OH (Kindle Energy) | 1,184 MW, off-grid, final Ohio EPA permit March 2026 | Oil & Gas Watch says it may serve an Amazon data center; no primary source found |
 | Socrates the Younger, Licking County, OH (Will-Power OH) | 350 MW, draft permit September 2026, for an adjacent data center | Which campus and tenant; likely Meta, not confirmed |
 | Shackelford Power Plant, Shackelford County, TX (Atlas Energy) | 439 MW, permit issued 16 November 2026, for co-located data centers | Tenant |
-| CloudBurst, near San Marcos, TX | Gas plant permitted 16 November 2026 for a data center | Tenant, size |
+| CloudBurst, near San Marcos, TX | 1,605 MW (EIP); TCEQ 185103 final 16 November 2026 | Tenant |
 | Non-US GEM leads | Ireland (Echelon DUB10-DUB40, Art, Herbata, Winthrop), Romania (ClusterPower Craiova), Greece (Kardia, Ptolemaida, Agios Dimitrios), Gibraltar (Pelagos), Mexico (Fermaca Digital City), Singapore (Jurong Island), Brazil (Nova Era), Australia (Southern Highlands), Germany (Frank Cube, IQ Energy Center), Canada (Kalina, Synapse, Mihta Askiy, Genesee, Beacon Spruce Lake) | Role of the gas and any CLEER provider link. Irish plants that export to the grid do not count |
-| Project Matador, Carson County, TX (Fermi America) | 11,280 MW (EIP). An unnamed investment-grade hyperscaler prepaid $200 million toward 600 MW; the TensorWave lease was terminated ([Baxtel, November 2026](https://baxtel.com/posts/fermi-secures-600mw-hyperscaler-deal-terminates-tensorwave-lease)) | Tenant name; permit number and date |
+| Project Matador, Carson County, TX (Fermi America) | 11,280 MW (EIP), first 6,000 MW under construction; TCEQ 181009 final 25 February 2026, 183462 draft 10 July 2026. An unnamed investment-grade hyperscaler prepaid $200 million toward 600 MW; the TensorWave lease was terminated ([Baxtel, November 2026](https://baxtel.com/posts/fermi-secures-600mw-hyperscaler-deal-terminates-tensorwave-lease)) | Tenant name; grid connection |
 | Project Star, La Salle County, TX (NextEra, Related Digital, Lewis Energy) | 6,472 MW combined cycle for an adjacent 5 GW campus, surplus to ERCOT; first power 2029 ([Fox 4](https://www.fox4news.com/news/south-texas-get-22b-power-project-tied-data-center)) | Tenant; whether the plant is behind the meter or grid-connected |
 | Stratos Project, Box Elder County, UT (O'Leary Digital, West GenCo) | 7,500 MW (EIP). EIP also calls it Wonder Valley; it is not the Alberta site in the register | Tenant, permit status, grid connection |
 | Texas Power Generation Hub, Anderson County, TX (NextEra, Comstock) | 5,200 MW (EIP) | Tenant, permit status, grid connection |
 | FO Permian Partners complex, Midland County, TX | 5,000 MW (EIP) | Tenant, permit status, grid connection |
-| Hill Valley Energy Center, Hill County, TX (Pacifico Energy) | 4,000 MW (EIP). Same county as Nexus Hubbard, different developer | Tenant, permit status, grid connection |
+| Hill Valley Energy Center, Hill County, TX (Pacifico Energy) | 4,000 MW of fuel cells (EIP); TCEQ 184900 applied 5 August 2026. Same county as Nexus Hubbard, different developer | Tenant, permit status, grid connection |
 | Project Thunderbird, Garfield County, OK (Plainsmen Holdings) | 3,300 MW (EIP) | Tenant, permit status, grid connection |
 | STAK Energy Campus, North Slope Borough, AK | 3,000 MW (EIP) | Tenant, permit status, grid connection |
-| Plaquemines Campus Power Plant No. 1, Plaquemines Parish, LA (Venture Global) | 2,880 MW (EIP) | Tenant, permit status, grid connection; that it serves a data center and not the LNG plant |
-| Adams Fork Harless campus, Mingo County, WV (TransGas) | 2,850 MW (EIP) | Tenant, permit status, grid connection |
-| Adams Fork campus, Mingo County, WV (TransGas) | 2,850 MW (EIP) | Tenant, permit status, grid connection |
+| Plaquemines Campus Power Plant No. 1, Plaquemines Parish, LA (Venture Global) | 2,880 MW (EIP); Louisiana application 2240-00467-V0, 30 October 2026 | Tenant, permit status, grid connection; that it serves a data center and not the LNG plant |
+| Adams Fork Harless campus, Mingo County, WV (TransGas) | 2,850 MW (EIP); WV DEP R13-3714 final 2 October 2025 | Tenant, grid connection |
+| Adams Fork campus, Mingo County, WV (TransGas) | 2,850 MW (EIP); WV DEP R13-3715 final 2 October 2025 | Tenant, grid connection |
 | TECfusions Keystone Connect, Westmoreland County, PA | 2,700 MW (EIP) | Tenant, permit status, grid connection |
-| AmpZ Champion campus, Lufkin, Angelina County, TX | Gas plant proposed for a campus on a former paper mill site ([Red River Radio, July 2026](https://www.redriverradio.org/news/2026-07-06/texas-leads-nation-in-proposed-natural-gas-fired-power-plants-for-new-data-centers)); also raised by Politico, 5 December 2026 | Tenant, size, permit number and status |
+| AmpZ Champion campus, Lufkin, Angelina County, TX | Gas plant proposed for a campus on a former paper mill site ([Red River Radio, July 2026](https://www.redriverradio.org/news/2026-07-06/texas-leads-nation-in-proposed-natural-gas-fired-power-plants-for-new-data-centers)); also raised by Politico, 5 December 2026 | Tenant; whether EIP's Verdant Power Plant in the same county (600 MW, TCEQ 178506) is this project |
