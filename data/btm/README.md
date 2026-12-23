@@ -85,6 +85,7 @@ order, and `checked` is the date the row was last confirmed against its source.
 
 The working copy is a Claude Sheet. Edit there, then export to these files through a pull request. Review the
 register once a quarter, before each CAIEC release, following [QUARTERLY-CHECK.md](QUARTERLY-CHECK.md).
+New sites can be added between reviews, under the rules in its "Between Checks" section.
 
 Permit fields are public regulator records. Confirm a permit in the regulator's own portal before the report
 cites it.

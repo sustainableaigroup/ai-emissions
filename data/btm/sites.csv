@@ -33,3 +33,6 @@ google-roman,Google Roman (Project Roman),US,TX,Deaf Smith County (near Hereford
 meta-bowling-green,Meta Bowling Green,US,OH,Middleton Township (Wood County),US-MIDA-PJM,hyperscale_campus,41.4622,-83.6264,meta-bowling-green,construction,2026-12-07,Data center is on the FirstEnergy grid; the gas plant serves only the data center (Cleanview).
 meta-lebanon,Meta Lebanon (LEAP District),US,IN,Lebanon (Boone County),US-MIDW-MISO,hyperscale_campus,40.0557,-86.5373,,construction,2026-12-07,Grid connection not expected before late 2027.
 spacex-starbase,SpaceX Starbase AI campus,US,TX,Starbase (Cameron County),US-TEX-ERCO,ai_campus,25.9532,-97.3723,,planned,2026-12-07,
+ports-pike,PORTS-Pike Technology Campus,US,OH,Piketon (Pike County),US-MIDA-PJM,ai_campus,,,,planned,2026-12-23,First 800 MW (2028) is due largely over existing AEP infrastructure (OpenAI).
+vantage-sat-omicron,Vantage San Antonio TX1 (Omicron Drive),US,TX,San Antonio (Bexar County),US-TEX-ERCO,colocation,29.4164,-98.7881,,operating,2026-12-23,Tenant not public.
+vantage-sat-rogers,Vantage San Antonio TX2 (Rogers Road),US,TX,San Antonio (Bexar County),US-TEX-ERCO,colocation,29.4781,-98.6981,,operating,2026-12-23,Tenant not public.
