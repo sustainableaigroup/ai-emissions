@@ -2,10 +2,13 @@
 
     python scripts/btm.py            # check the three tables and print the provider summary
     python scripts/btm.py --region   # also list operating qualifying sites by grid zone and provider
+    python scripts/btm.py snapshot   # record today's state of every plant in history.csv
+    python scripts/btm.py history    # totals per snapshot and what changed between them
 
 The rules are set out in data/btm/README.md. Standard library only.
 """
 import csv
+import datetime
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -56,7 +59,85 @@ def operating(g):
     return qualifies(g) and g["status"] == "operating"
 
 
+PHASE = {"operating": "operating", "construction": "building", "committed": "permitted", "permitted": "permitted",
+         "applied": "proposed", "announced": "proposed"}
+OUTCOMES = ["operating", "building", "permitted", "proposed", "stalled", "cancelled", "retired", "feeds_grid",
+            "backup", "unclear"]
+HISTORY = ["snapshot", "gen_id", "site_id", "outcome", "capacity_mw", "technology", "providers"]
+
+
+def outcome(g):
+    """One label per plant: its phase if it counts, otherwise why it does not."""
+    if g["status"] in ("stalled", "cancelled", "retired"):
+        return g["status"]
+    if g["grid_connection"] == "dedicated_grid_connected":
+        return "feeds_grid"
+    if g["role"] == "backup":
+        return "backup"
+    return PHASE[g["status"]] if qualifies(g) else "unclear"
+
+
+def state(gens, links):
+    """The register as history rows, without the date."""
+    users = defaultdict(set)
+    for l in links:
+        if l["cleer_provider"] and l["confidence"] == "confirmed" and l["role"] in USER_ROLES:
+            users[l["site_id"]].add(l["cleer_provider"])
+    return [{"gen_id": g["gen_id"], "site_id": g["site_id"], "outcome": outcome(g), "capacity_mw": g["capacity_mw"],
+             "technology": g["technology"], "providers": "; ".join(sorted(users[g["site_id"]]))} for g in gens]
+
+
+def history_rows():
+    return load("history") if (DIR / "history.csv").exists() else []
+
+
+def by_date(rows):
+    out = defaultdict(dict)
+    for r in rows:
+        out[r["snapshot"]][r["gen_id"]] = r
+    return dict(sorted(out.items()))
+
+
+def snapshot():
+    """Add today's state. Running it again on the same day replaces that day's rows."""
+    today = datetime.date.today().isoformat()
+    rows = [r for r in history_rows() if r["snapshot"] != today]
+    rows += [{"snapshot": today, **r} for r in state(load("generation"), load("links"))]
+    with open(DIR / "history.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, HISTORY, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"Snapshot {today}: {sum(r['snapshot'] == today for r in rows)} plants")
+
+
+def history():
+    snaps = by_date(history_rows())
+    print("| Snapshot | " + " | ".join(OUTCOMES) + " |\n|---" + "|---" * len(OUTCOMES) + "|")
+    for date, plants in snaps.items():
+        mw = defaultdict(float)
+        for r in plants.values():
+            mw[r["outcome"]] += float(r["capacity_mw"] or 0)
+        print(f"| {date} | " + " | ".join(f"{mw[o]:,.0f}" for o in OUTCOMES) + " |")
+    dates = list(snaps)
+    for a, b in zip(dates, dates[1:]):
+        print(f"\n{a} to {b}")
+        for i in sorted(set(snaps[a]) | set(snaps[b])):
+            old, new = snaps[a].get(i), snaps[b].get(i)
+            if not old:
+                print(f"- {i}: added ({new['outcome']}, {new['capacity_mw'] or 'size unknown'})")
+            elif not new:
+                print(f"- {i}: removed")
+            else:
+                for col in ("outcome", "capacity_mw", "providers"):
+                    if old[col] != new[col]:
+                        print(f"- {i}: {col} {old[col] or 'blank'} -> {new[col] or 'blank'}")
+
+
 def main():
+    if "snapshot" in sys.argv:
+        return snapshot()
+    if "history" in sys.argv:
+        return history()
     sites, gens, links = load("sites"), load("generation"), load("links")
     fails = []
 
@@ -85,6 +166,12 @@ def main():
         for r in rows:
             if r["site_id"] not in site_ids:
                 fails.append(f"{t}: unknown site_id {r['site_id']}")
+
+    snaps = by_date(history_rows())
+    last = list(snaps.values())[-1] if snaps else {}
+    if {i: {k: v for k, v in r.items() if k != "snapshot"} for i, r in last.items()} != {
+            r["gen_id"]: r for r in state(gens, links)}:
+        fails.append("history: the latest snapshot does not match the register; run python scripts/btm.py snapshot")
 
     status = {s["site_id"]: s["site_status"] for s in sites}
     zone = {s["site_id"]: s["grid_zone"] for s in sites}

@@ -17,7 +17,7 @@ cedar-creek-bastrop,Cedar Creek campus,US,TX,Bastrop County,US-TEX-ERCO,ai_campu
 google-goodnight,Google Goodnight,US,TX,Armstrong County,US-CENT-SWPP,hyperscale_campus,35.0205,-101.3226,,construction,2026-12-07,
 google-wyoming,Google Cheyenne campus (Project Tembo),US,WY,Cheyenne (Laramie County),US-NW-WACM,hyperscale_campus,41.0223,-104.8198,,planned,2026-12-24,Formerly Crusoe's Project Jade. Grid zone from Cheyenne Light's balancing area (FERC ER19-2529).
 google-nebraska,Google Nebraska gas project,US,NE,Northeast Gage County (proposed),US-CENT-SWPP,hyperscale_campus,40.45,-96.6,,,2026-12-24,Map position approximate.
-project-jupiter,Project Jupiter (Stargate New Mexico),US,NM,Doña Ana County,US-SW-EPE,ai_campus,32.3882,-106.8177,,,2026-12-07,
+project-jupiter,Project Jupiter (Stargate New Mexico),US,NM,Santa Teresa (Doña Ana County),US-SW-EPE,ai_campus,31.8183,-106.6792,,construction,2026-12-24,
 aligned-shippingport,Aligned Project Phoenix,US,PA,Shippingport (Beaver County),US-MIDA-PJM,colocation,40.634,-80.42,,construction,2026-12-24,Map position approximate.
 meta-hyperion,Meta Hyperion,US,LA,Richland Parish,US-MIDW-MISO,hyperscale_campus,32.5325,-91.6277,,construction,2026-12-07,
 pure-dc-dub01,Pure DC DUB01,IE,Dublin,Ballycoolin,IE,colocation,53.41,-6.36,,operating,2026-12-24,Operator serves hyperscalers; tenant not public. Map position approximate.
@@ -40,3 +40,7 @@ edgeconnex-new-albany,EdgeConneX New Albany,US,OH,New Albany (Licking County),US
 edgeconnex-ashville,EdgeConneX Ashville,US,OH,Ashville (Pickaway County),US-MIDA-PJM,colocation,39.7303,-82.9731,,construction,2026-12-24,Tenant not public.
 vantage-millersport,Vantage OH2 Millersport,US,OH,Millersport (Fairfield County),US-MIDA-PJM,colocation,39.9053,-82.5513,,construction,2026-12-24,Tenant not public.
 meta-eagle-mountain,Meta Eagle Mountain,US,UT,Eagle Mountain (Utah County),US-NW-PACE,hyperscale_campus,40.309,-112.012,,operating,2026-12-24,Runs on grid power today (Rocky Mountain Power); the gas plant is for the expansion. Map position approximate.
+balico-chatham,Balico Chatham campus,US,VA,Chalk Level (Pittsylvania County),US-MIDA-PJM,colocation,36.87,-79.42,,cancelled,2026-12-24,Map position approximate.
+skylar-henderson,Skylar Henderson campus,US,NV,Henderson (Clark County),US-NW-NEVP,hyperscale_campus,35.93,-114.93,,cancelled,2026-12-24,"1,000 MW data center on federal land. Map position approximate."
+ess-kingsboro,ESS Kingsboro campus,US,NC,Kingsboro (Edgecombe County),,colocation,35.93,-77.64,,cancelled,2026-12-24,900 MW data center. Map position approximate.
+apr-pampa,Pampa Energy Center (APR Energy),US,TX,Pampa (Gray County),US-CENT-SWPP,colocation,35.4772,-101.0429,,stalled,2026-12-24,

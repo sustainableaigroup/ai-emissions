@@ -11,10 +11,13 @@ changes a factor. The rung-4 factor and technology mix stay in `../btm-technolog
 | `sites.csv` | Campus: location, grid zone, campus status |
 | `generation.csv` | Generation block at a site. Phases with a different status get separate rows |
 | `links.csv` | Company at a site, with its role and its own source |
+| `history.csv` | Plant per snapshot date: its state on that day, for trends |
 
 ```
 python scripts/btm.py            # check the tables and print the provider summary
 python scripts/btm.py --region   # also list operating sites by grid zone and provider
+python scripts/btm.py snapshot   # record today's state of every plant in history.csv
+python scripts/btm.py history    # totals per snapshot and what changed between them
 ```
 
 Data checks run `scripts/btm.py` on every pull request.
@@ -80,6 +83,26 @@ the cloud regions table from the localization work.
 
 In all three tables, `evidence_source` and `evidence_url` hold one or more sources separated by `; `, in the same
 order, and `checked` is the date the row was last confirmed against its source.
+
+## History
+
+`history.csv` keeps a dated copy of every plant's state, starting 24 December 2026. Run `snapshot` in every pull
+request that changes a plant or a company link; the data check fails if the latest snapshot and the register differ.
+A month with no snapshot had no changes.
+
+`outcome` is the plant's phase if it counts (`operating`, `building`, `permitted`, `proposed`), otherwise the reason
+it does not (`stalled`, `cancelled`, `retired`, `feeds_grid`, `backup`, `unclear`). `providers` lists the CLEER
+providers with a confirmed link.
+
+Trends should show projects changing, not our research catching up:
+
+- **Corrections:** if a row was wrong, fix it in the earlier snapshots too.
+- **New rows:** a plant that is new to the register is an addition, not growth. `history` lists additions separately
+  from changes of phase. Compare plants present in both snapshots when describing a trend.
+- **Replaced plans:** a cancelled plan that was replaced at the same site stays as its own row (Project Jupiter's
+  turbines). It is not lost demand.
+
+Keep cancelled and stalled rows. Never delete them.
 
 ## Maintenance
 
