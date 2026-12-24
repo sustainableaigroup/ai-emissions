@@ -56,14 +56,18 @@ alone makes a link `reported`, not `confirmed`.
    (b) who operates, rents or uses the campus. A link counts only when a primary source or two independent
    sources confirm it. Add the site, its generation rows and its links, even when no CLEER provider is involved
    yet; a tenant often comes out later.
-6. **Recheck open rows.** Rows at `announced`, `applied` or `committed`, sites with a blank `site_status`, links
+6. **Look for cancelled and stalled projects.** Search the trackers and the news for plants that were withdrawn,
+   denied, paused or replaced, and set the row to `cancelled` or `stalled` with a source and the date in `notes`.
+   Add cancelled projects that were never in the register if they planned on-site gas. A delayed hearing or a legal
+   challenge is not a stall while the application is active.
+7. **Recheck open rows.** Rows at `announced`, `applied` or `committed`, sites with a blank `site_status`, links
    at `reported`, and every note that says "confirm". Update `site_status` from Epoch or Cleanview satellite
    notes.
-7. **Outside the US.** Rerun the GEM filter for other countries; Oil & Gas Watch is US only. Check
+8. **Outside the US.** Rerun the GEM filter for other countries; Oil & Gas Watch is US only. Check
    datacenterbombs.org and national planning records for Europe and the AUC for Alberta.
-8. **Update the Sheet**, set `checked` to the day of the check on every row looked at, and export the three
+9. **Update the Sheet**, set `checked` to the day of the check on every row looked at, and export the three
    tables to this folder.
-9. **Run `python scripts/btm.py`** and compare the provider table with the last one. Open a pull request with the
+10. **Take a snapshot** with `python scripts/btm.py snapshot`, then **run `python scripts/btm.py`** and compare the provider table with the last one. Open a pull request with the
    table in its description. A provider that falls to "Gap" or a new provider that gains a committed site is a
    CAIEC change: note it in `NEXT-VERSION.md` before the release.
 
@@ -76,7 +80,7 @@ release. The `checked` date and the git history show when each row was added or 
 2. Confirm it as in step 5. A confirmed site goes in the Sheet and then in these files, on a branch. Export only
    after checking that the Sheet holds every change already made in this folder.
 3. Anything not confirmed goes in the open leads, with what is missing.
-4. Run `python scripts/btm.py` and `python scripts/regions.py check`.
+4. Run `python scripts/btm.py snapshot`, then `python scripts/btm.py` and `python scripts/regions.py check`.
 
 **Hold for the next release** any row that changes a published result:
 
