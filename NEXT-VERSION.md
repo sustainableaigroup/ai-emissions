@@ -31,6 +31,23 @@ holds, but the register rows need these changes, held because they alter the tex
 
 After April the flag rests on the fuel cells alone. Confirm that they are running before the release.
 
+## Second Source for the Planned-Capacity Sensitivity
+
+§6.4 weights the technology factors by planned behind-the-meter capacity as a sensitivity (0.60 kgCO₂e/kWh), on
+Earthjustice's mix. Global Energy Monitor's August 2026 briefing gives a similar picture and can be cited beside it:
+Martos, J. (2026, August 25), [US gas power proposals tied to data centers nearly double in six
+months](https://globalenergymonitor.org/research/us-gas-power-proposals-tied-data-centers-nearly-double-six-months).
+
+- Reciprocating engines are 45 GW, nearly a quarter of the capacity tied to data centers (Earthjustice: 27%). Engines
+  and gas turbines together are nearly half (Earthjustice: 52%).
+- With the rest taken as combined cycle or fuel cells (0.49), the mix gives about 0.60. The briefing does not break
+  down the rest, so this is our estimate.
+- More than half of data center projects have no named turbine or engine manufacturer, which supports keeping binding
+  orders as the basis for the central factor (0.64).
+
+No factor changes. Before citing, read the PDF for the national data center total: the web page gives 189 GW without
+saying whether it covers all gas or only plants tied to data centers.
+
 ## Cloud Regions to Add
 
 Regions in the grid zone of a register site, where a confirmed serving region is possible and `regions.csv` has no row.
