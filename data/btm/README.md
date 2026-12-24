@@ -50,7 +50,7 @@ the cloud regions table from the localization work.
 | `country`, `admin1`, `locality` | ISO country code, state or province, place |
 | `grid_zone` | Electricity Maps zone id, the same ids the water method uses |
 | `site_type` | `ai_campus`, `hyperscale_campus`, `neocloud_campus`, `colocation` |
-| `lat`, `lon` | For a map. Taken from GEM or the permit record, so they mark the power plant, which is on or next to the campus; blank until checked |
+| `lat`, `lon` | For a map. Taken from GEM or the permit record, so they mark the power plant, which is on or next to the campus. Where neither has it, a rough position from the address, with "Map position approximate" in `notes`; blank until checked |
 | `epoch_id` | Slug in Epoch AI's data center directory, where listed |
 | `site_status` | The campus, not its plant: `planned`, `construction`, `operating`, `stalled`, `cancelled`; blank where not yet checked |
 
