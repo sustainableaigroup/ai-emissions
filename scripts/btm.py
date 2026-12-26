@@ -38,8 +38,8 @@ def load(name):
 
 
 def qualifies(g):
-    """Gas generation that serves the site's load and is not a grid plant."""
-    return (g["fuel"] == "natural_gas" and g["role"] in ("primary", "bridging", "firming")
+    """On-site gas that can serve the site's load, whatever the operator calls it, and is not a grid plant."""
+    return (g["fuel"] == "natural_gas" and g["role"] != "unclear"
             and g["grid_connection"] != "dedicated_grid_connected")
 
 
@@ -62,7 +62,7 @@ def operating(g):
 PHASE = {"operating": "operating", "construction": "building", "committed": "permitted", "permitted": "permitted",
          "applied": "proposed", "announced": "proposed"}
 OUTCOMES = ["operating", "building", "permitted", "proposed", "stalled", "cancelled", "retired", "feeds_grid",
-            "backup", "unclear"]
+            "unclear"]
 HISTORY = ["snapshot", "gen_id", "site_id", "outcome", "capacity_mw", "technology", "providers"]
 
 
@@ -72,8 +72,6 @@ def outcome(g):
         return g["status"]
     if g["grid_connection"] == "dedicated_grid_connected":
         return "feeds_grid"
-    if g["role"] == "backup":
-        return "backup"
     return PHASE[g["status"]] if qualifies(g) else "unclear"
 
 

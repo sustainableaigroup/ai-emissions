@@ -36,7 +36,7 @@ alone makes a link `reported`, not `confirmed`.
 
 1. **Pull GEM.** If a GOGPT release has come out since the last check, download it. Keep units where the
    captive industry type includes data center, or the plant name or owner names a data center campus. Drop
-   units flagged as backup power and units on diesel or oil: GEM's data center tag includes emergency fleets.
+   units on diesel or oil: GEM's data center tag includes emergency fleets. Keep gas units flagged as backup.
    Compare `GEM location ID` with `gem_location_id` in `generation.csv`. An ID not in the register is a lead; a
    changed status or capacity on a listed ID is an update.
 2. **Pull Oil & Gas Watch.** The site has no download, so read its JSON API from a browser tab open on

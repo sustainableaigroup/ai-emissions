@@ -31,6 +31,17 @@ holds, but the register rows need these changes, held because they alter the tex
 
 After April the flag rests on the fuel cells alone. Confirm that they are running before the release.
 
+## Gas Plants Described as Backup
+
+The register counts on-site gas turbines and engines even where the operator calls them backup, and leaves out diesel
+emergency generators (`data/btm/README.md`). §6.4 does not mention backup, so the next version should say this.
+
+- **Today:** two plants are affected, OpenAI's Stargate Abilene (operating) and Microsoft's Grange Castle in Dublin
+  (under construction). No factor or region changes.
+- **To decide before Grange Castle starts:** under §6.5 an operating plant switches its host's region to the gas
+  factor, so Azure North Europe would move off the Irish grid factor even if the plant rarely runs. Decide whether the
+  region test should need evidence of regular running for these plants.
+
 ## Second Source for the Planned-Capacity Sensitivity
 
 §6.4 weights the technology factors by planned behind-the-meter capacity as a sensitivity (0.60 kgCO₂e/kWh), on

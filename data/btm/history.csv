@@ -3,7 +3,7 @@ snapshot,gen_id,site_id,outcome,capacity_mw,technology,providers
 2026-12-24,g-colossus-2,colossus-2,operating,1200,simple_cycle_gt,anthropic; cursor; xai
 2026-12-24,g-vineland-gens,vineland-nj,operating,,recip_engine,microsoft
 2026-12-24,g-vineland-bloom,vineland-nj,operating,328,fuel_cell,microsoft
-2026-12-24,g-abilene-1,stargate-abilene,backup,360.5,simple_cycle_gt,openai
+2026-12-24,g-abilene-1,stargate-abilene,operating,360.5,simple_cycle_gt,openai
 2026-12-24,g-abilene-3,msft-abilene-crusoe,proposed,1330,simple_cycle_gt,microsoft
 2026-12-24,g-socrates-south,meta-new-albany,operating,200,mixed_gt_recip,meta
 2026-12-24,g-socrates-north,meta-new-albany,building,200,mixed_gt_recip,meta
@@ -24,7 +24,7 @@ snapshot,gen_id,site_id,outcome,capacity_mw,technology,providers
 2026-12-24,g-phoenix,aligned-shippingport,building,1200,fuel_cell,
 2026-12-24,g-hyperion,meta-hyperion,feeds_grid,,combined_cycle,meta
 2026-12-24,g-pure-dub01,pure-dc-dub01,operating,110,recip_engine,
-2026-12-24,g-grange-castle,msft-grange-castle,backup,170,recip_engine,microsoft
+2026-12-24,g-grange-castle,msft-grange-castle,building,170,recip_engine,microsoft
 2026-12-24,g-sdc-m40,sdc-m40,proposed,350,simple_cycle_gt,
 2026-12-24,g-greenlight,meta-sturgeon,permitted,932,combined_cycle,meta
 2026-12-24,g-beacon-heartland,beacon-heartland,permitted,920,recip_engine,
