@@ -9,9 +9,9 @@ colossus-2,Reflection,ai_lab,tenant,,reported,Wccftech,https://wccftech.com/spac
 vineland-nj,DataOne,developer,operator,,confirmed,Yahoo Finance,https://finance.yahoo.com/energy/articles/vineland-residents-sued-over-62-032451518.html,2026-12-07,Builds and powers the campus.
 vineland-nj,Nebius,neocloud,tenant,,confirmed,Yahoo Finance,https://finance.yahoo.com/energy/articles/vineland-residents-sued-over-62-032451518.html,2026-12-07,
 vineland-nj,Microsoft,hyperscaler,end_user,microsoft,confirmed,Nebius; Yahoo Finance,https://nebius.com/newsroom/nebius-announces-multi-billion-dollar-agreement-with-microsoft-for-ai-infrastructure; https://finance.yahoo.com/energy/articles/vineland-residents-sued-over-62-032451518.html,2026-12-20,Nebius contract Sep 2025: dedicated capacity for Microsoft from Vineland.
-stargate-abilene,Crusoe,developer,operator,,confirmed,Cleanview,https://cleanview.co/reports/behind-the-meter-data-centers/full-report/stargate-abilene,2026-12-07,
-stargate-abilene,Oracle,hyperscaler,tenant,,confirmed,Epoch,https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene,2026-12-07,Chip owner.
-stargate-abilene,OpenAI,ai_lab,end_user,openai,confirmed,Epoch,https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene,2026-12-07,
+stargate-abilene,Crusoe,developer,operator,,confirmed,Crusoe,https://www.crusoe.ai/resources/newsroom/crusoe-expands-ai-data-center-campus-in-abilene-to-1-2-gigawatts,2026-12-26,
+stargate-abilene,Oracle,hyperscaler,tenant,,confirmed,Epoch,https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene,2026-12-26,Chip owner.
+stargate-abilene,OpenAI,ai_lab,end_user,openai,confirmed,Epoch,https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene,2026-12-26,
 meta-new-albany,Meta,hyperscaler,operator,meta,confirmed,Ohio Power Siting Board,https://content.govdelivery.com/accounts/OHPUC/bulletins/3f348f9,2026-12-07,"Power consumer is Sidecat LLC, a Meta affiliate."
 meta-new-albany,Williams,power_provider,power_provider,,confirmed,Ohio Power Siting Board,https://content.govdelivery.com/accounts/OHPUC/bulletins/3e43bed,2026-12-07,Via Will-Power OH.
 vantage-va2,Vantage Data Centers,colocation,operator,,confirmed,Cleanview,https://cleanview.co/reports/behind-the-meter-data-centers/full-report/vantage-va2,2026-12-07,Tenant unknown.

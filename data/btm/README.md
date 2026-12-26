@@ -84,6 +84,17 @@ the cloud regions table from the localization work.
 In all three tables, `evidence_source` and `evidence_url` hold one or more sources separated by `; `, in the same
 order, and `checked` is the date the row was last confirmed against its source.
 
+**Backup or everyday power.** `role` describes what the plant does today. When sources disagree:
+
+- Use `backup` when the operator or tenant says so and the grid connection is large enough for the campus.
+- A permit that allows year-round running is not proof that a plant runs. Many backup plants have one.
+- Use `bridging` only while the grid connection is incomplete, and recheck the row when it is energized.
+- Change it to `firming` or `primary` on evidence of regular running: reported generation, fuel use or emissions, or
+  repeated thermal images.
+
+Stargate Abilene is the reference case. Its turbines were planned as bridge and then backup power, and the main grid
+substation was fully energized by 10 March 2026.
+
 ## History
 
 `history.csv` keeps a dated copy of every plant's state, starting 24 December 2026. Run `snapshot` in every pull
