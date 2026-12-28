@@ -1,0 +1,10 @@
+gen_id,date,units,capacity_mw,basis,evidence_source,evidence_url,checked,notes
+g-colossus-2-temp,2025-08-31,18,405,record,MDEQ agreed order,https://opcgis.deq.state.ms.us/ensearchonline/get_doc.aspx?dt=order&id=1862315,2026-12-28,
+g-colossus-2-temp,2025-12-31,26,559,record,MDEQ agreed order,https://opcgis.deq.state.ms.us/ensearchonline/get_doc.aspx?dt=order&id=1862315,2026-12-28,
+g-colossus-2-temp,2026-03-31,34,786,record,MDEQ agreed order,https://opcgis.deq.state.ms.us/ensearchonline/get_doc.aspx?dt=order&id=1862315,2026-12-28,
+g-colossus-2-temp,2026-04-30,43,1041,record,MDEQ agreed order,https://opcgis.deq.state.ms.us/ensearchonline/get_doc.aspx?dt=order&id=1862315,2026-12-28,
+g-colossus-2-temp,2026-07-15,69,1776,record,MDEQ agreed order,https://opcgis.deq.state.ms.us/ensearchonline/get_doc.aspx?dt=order&id=1862315,2026-12-28,Peak. Measured AI says one of the 69 was never delivered.
+g-colossus-2-temp,2026-09-11,57,,reported,"Measured AI, from the MDEQ inventory",https://measuredai.substack.com/p/spacexsi-compute-ramp,2026-12-28,11 retired in August 2026.
+g-colossus-2-temp,2026-11-30,45,,reported,DeSoto County News,https://desotocountynews.com/desoto-county-news/colossus-2-tva-connection-southaven/,2026-12-28,"In use, per the mayor of Southaven. The TVA connection was announced the day before."
+g-colossus-2-temp,2026-12-31,12,310,expected,DeSoto County News,https://desotocountynews.com/desoto-county-news/colossus-2-tva-connection-southaven/,2026-12-28,"Mayor's figure for the end of December, not yet confirmed. MW is our estimate at the fleet's average unit size."
+g-colossus-2-temp,2027-07-14,0,0,expected,MDEQ agreed order,https://opcgis.deq.state.ms.us/ensearchonline/get_doc.aspx?dt=order&id=1862315,2026-12-28,Deadline for the last unit.

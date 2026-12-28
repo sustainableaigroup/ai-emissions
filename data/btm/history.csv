@@ -1,6 +1,7 @@
 snapshot,gen_id,site_id,outcome,capacity_mw,technology,providers
 2026-12-24,g-colossus-1,colossus-1,operating,247.2,simple_cycle_gt,anthropic; xai
-2026-12-24,g-colossus-2,colossus-2,operating,1200,simple_cycle_gt,anthropic; cursor; xai
+2026-12-24,g-colossus-2-temp,colossus-2,operating,310,simple_cycle_gt,anthropic; cursor; xai
+2026-12-24,g-colossus-2,colossus-2,building,1200,simple_cycle_gt,anthropic; cursor; xai
 2026-12-24,g-vineland-gens,vineland-nj,operating,,recip_engine,microsoft
 2026-12-24,g-vineland-bloom,vineland-nj,operating,328,fuel_cell,microsoft
 2026-12-24,g-abilene-1,stargate-abilene,operating,360.5,simple_cycle_gt,openai
