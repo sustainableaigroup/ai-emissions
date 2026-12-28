@@ -1,6 +1,6 @@
 """Behind-the-meter gas evidence register (data/btm/): checks and provider summary.
 
-    python scripts/btm.py            # check the three tables and print the provider summary
+    python scripts/btm.py            # check the tables and print the provider summary
     python scripts/btm.py --region   # also list operating qualifying sites by grid zone and provider
     python scripts/btm.py snapshot   # record today's state of every plant in history.csv
     python scripts/btm.py history    # totals per snapshot and what changed between them
@@ -27,6 +27,7 @@ VOCAB = {
     ("links", "party_type"): {"ai_lab", "hyperscaler", "neocloud", "colocation", "developer", "power_provider"},
     ("links", "role"): {"operator", "tenant", "end_user", "developer", "power_provider", "financier"},
     ("links", "confidence"): {"confirmed", "reported", "speculative"},
+    ("fleet", "basis"): {"record", "reported", "expected"},
 }
 COMMITTED = {"committed", "permitted", "construction", "operating"}
 USER_ROLES = {"operator", "tenant", "end_user"}
@@ -136,10 +137,10 @@ def main():
         return snapshot()
     if "history" in sys.argv:
         return history()
-    sites, gens, links = load("sites"), load("generation"), load("links")
+    sites, gens, links, fleet = load("sites"), load("generation"), load("links"), load("fleet")
     fails = []
 
-    for table, rows in (("sites", sites), ("generation", gens), ("links", links)):
+    for table, rows in (("sites", sites), ("generation", gens), ("links", links), ("fleet", fleet)):
         for (t, col), allowed in VOCAB.items():
             if t != table:
                 continue
@@ -148,11 +149,11 @@ def main():
                     fails.append(f"{table}: {col} '{r[col]}' not in the vocabulary")
         for r in rows:
             if not r.get("checked"):
-                fails.append(f"{table}: a row has no checked date ({r.get('site_id')})")
+                fails.append(f"{table}: a row has no checked date ({r.get('site_id') or r.get('gen_id')})")
             if table == "generation" and r["permit_status"] and not r["permit_date"]:
                 fails.append(f"generation: permit_status without permit_date ({r['gen_id']})")
             if table != "sites" and len(r["evidence_url"].split("; ")) != len(r["evidence_source"].split("; ")):
-                fails.append(f"{table}: evidence_source and evidence_url counts differ ({r['site_id']})")
+                fails.append(f"{table}: evidence_source and evidence_url counts differ ({r.get('site_id') or r['gen_id']})")
 
     site_ids = [s["site_id"] for s in sites]
     if len(site_ids) != len(set(site_ids)):
@@ -164,6 +165,10 @@ def main():
         for r in rows:
             if r["site_id"] not in site_ids:
                 fails.append(f"{t}: unknown site_id {r['site_id']}")
+
+    for r in fleet:
+        if r["gen_id"] not in gen_ids:
+            fails.append(f"fleet: unknown gen_id {r['gen_id']}")
 
     snaps = by_date(history_rows())
     last = list(snaps.values())[-1] if snaps else {}

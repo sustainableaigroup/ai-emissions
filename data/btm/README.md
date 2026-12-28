@@ -12,6 +12,7 @@ changes a factor. The rung-4 factor and technology mix stay in `../btm-technolog
 | `generation.csv` | Generation block at a site. Phases with a different status get separate rows |
 | `links.csv` | Company at a site, with its role and its own source |
 | `history.csv` | Plant per snapshot date: its state on that day, for trends |
+| `fleet.csv` | Dated turbine count for a plant that grew or shrank quickly, so its peak stays on record |
 
 ```
 python scripts/btm.py            # check the tables and print the provider summary
@@ -64,7 +65,7 @@ the cloud regions table from the localization work.
 | `technology` | `simple_cycle_gt`, `recip_engine`, `combined_cycle`, `fuel_cell`, mixes, `unknown` |
 | `role` | `primary`, `bridging` (until a grid connection), `firming` (a minority share of demand at a campus mostly supplied by renewables or the grid), `backup` (the operator's description; still counts), `unclear` |
 | `grid_connection` | `off_grid`, `behind_meter_grid_tied`, `dedicated_grid_connected` (built for the site but feeding the grid), `unknown` |
-| `capacity_mw` | Nameplate, where published |
+| `capacity_mw` | Nameplate, where published. An estimate is explained in `notes` |
 | `status` | `announced`, `applied` (permit filed, not granted), `committed` (FID or equipment ordered), `permitted`, `construction`, `operating`, `stalled`, `cancelled`, `retired` |
 | `evidence_type` | What the source is: permit, regulator, company statement, news, satellite |
 | `permit_id` | The plant's main state air permit or registration number, as the regulator writes it |
@@ -81,7 +82,14 @@ the cloud regions table from the localization work.
 | `cleer_provider` | Filled only for companies that are CLEER providers |
 | `confidence` | `confirmed` (primary source or two independent ones), `reported` (one secondary source), `speculative` |
 
-In all three tables, `evidence_source` and `evidence_url` hold one or more sources separated by `; `, in the same
+**fleet.csv**
+
+| Column | Meaning |
+| --- | --- |
+| `units`, `capacity_mw` | Turbines or engines on site on `date` and their nameplate; blank where not known |
+| `basis` | `record` (worked out from a regulator's unit list), `reported` (a count someone published), `expected` (a plan or deadline) |
+
+In all four tables, `evidence_source` and `evidence_url` hold one or more sources separated by `; `, in the same
 order, and `checked` is the date the row was last confirmed against its source.
 
 **Plants described as backup.** Gas turbines and engines count whether or not the operator calls them backup.
@@ -94,6 +102,9 @@ claim and does not change what counts. Diesel emergency generators are not recor
 `history.csv` keeps a dated copy of every plant's state, starting 24 December 2026. Run `snapshot` in every pull
 request that changes a plant or a company link; the data check fails if the latest snapshot and the register differ.
 A month with no snapshot had no changes.
+
+`fleet.csv` keeps the count for temporary plants that peaked before the first snapshot or change quickly between
+snapshots, such as xAI's Southaven turbines.
 
 `outcome` is the plant's phase if it counts (`operating`, `building`, `permitted`, `proposed`), otherwise the reason
 it does not (`stalled`, `cancelled`, `retired`, `feeds_grid`, `unclear`). `providers` lists the CLEER
