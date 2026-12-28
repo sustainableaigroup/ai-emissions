@@ -41,6 +41,43 @@ emergency generators (`data/btm/README.md`). §6.4 does not mention backup, so t
 - **To decide before Grange Castle starts:** under §6.5 an operating plant switches its host's region to the gas
   factor, so Azure North Europe would move off the Irish grid factor even if the plant rarely runs. Decide whether the
   region test should need evidence of regular running for these plants.
+- **What evidence is available:** federal data does not show whether these plants run (next section). For US plants,
+  that leaves state emissions inventories, Title V compliance reports and satellite imagery.
+
+## No Public Output Data for On-Site Plants
+
+§6.4 applies the gas factor unblended because the share of load served on site is not disclosed. Two additions support
+that.
+
+**Federal data does not fill the gap.** Checked 28 December 2026 for the US sites the register lists as operating:
+
+- EIA Forms 860 and 923 cover plants of 1 MW or more at sites connected to the grid
+  ([Form 923 instructions](https://docs.catalyst.coop/pudl/en/v2026.8.0/_downloads/0405d5fe5d87cb23c3dc22ba85e2710d/eia923_instructions_2029-07-31.pdf)).
+  Fully off-grid plants such as Meta's Socrates South are outside that rule. EIA also says many backup generators
+  above 1 MW are reported inconsistently or omitted
+  ([Federal Register, 21 July 2026](https://www.govinfo.gov/content/pkg/FR-2026-07-21/pdf/2026-14660.pdf)).
+- The xAI, Crusoe (Abilene), Williams (Socrates), VoltaGrid (Vantage San Antonio) and DataOne (Vineland) units are
+  missing from EIA's September 2026 generator inventory, by
+  [Metro Colo Advisory's match](https://metrocoloadvisory.com/data-center-power-plants/). A
+  [separate scan](https://github.com/recozers/openobservatory/pull/22) of the July file also found no Abilene or xAI
+  Memphis turbines. A plant files Form 860 before Form 923, so we expect no generation data for these units. Neither
+  check covers Vantage VA2.
+- EPA reads the Acid Rain Program as not applying to plants with no grid connection
+  ([memo, 16 July 2026](https://www.epa.gov/system/files/documents/2026-07/epa-issues-clarification-on-islanded-power-generators-and-acid-rain-program-provisions.pdf)),
+  so its hourly emissions data is unlikely to cover the off-grid sites.
+
+We have not opened EIA's own files. Before release, search the latest 860M and Form 923 files for these operators and
+counties, and add Vantage VA2.
+
+**A paper to cite.** Ding, Y. (2026), *Beyond the Fence Line: The Land Use Impact of AI Datacenters*,
+[arXiv:2612.31883](https://arxiv.org/abs/2612.31883) (v1, 19 December 2026; preprint, not peer reviewed).
+
+- Cite it in §6.4 for Stargate Abilene: it says the share of demand met by the 360.5 MW on-site plant is not public,
+  and tests 0%, 25% and 46% (§5.3, Appendix C.1).
+- Do not use its 0.48 tCO₂/MWh for simple-cycle gas. It covers combustion only, at 9.0 MMBtu/MWh. Our 0.70 is
+  lifecycle, and its combustion part is about 0.53.
+- Do not cite it for site facts. It describes Abilene's permit as an application, although the permit was approved on
+  22 January 2025, and it models Colossus 1 and 2 on the TVA grid alone, with no on-site gas.
 
 ## Second Source for the Planned-Capacity Sensitivity
 
