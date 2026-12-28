@@ -42,7 +42,7 @@ emergency generators (`data/btm/README.md`). §6.4 does not mention backup, so t
   factor, so Azure North Europe would move off the Irish grid factor even if the plant rarely runs. Decide whether the
   region test should need evidence of regular running for these plants.
 - **What evidence is available:** federal data does not show whether these plants run (next section). For US plants,
-  that leaves state emissions inventories, Title V compliance reports and satellite imagery.
+  that leaves state permit reports, emissions inventories and satellite imagery.
 
 ## No Public Output Data for On-Site Plants
 
@@ -65,6 +65,21 @@ that.
 - EPA reads the Acid Rain Program as not applying to plants with no grid connection
   ([memo, 16 July 2026](https://www.epa.gov/system/files/documents/2026-07/epa-issues-clarification-on-islanded-power-generators-and-acid-rain-program-provisions.pdf)),
   so its hourly emissions data is unlikely to cover the off-grid sites.
+
+**State permits can fill part of it.** The
+[Southaven air permit](https://opc.deq.state.ms.us/get_doc.aspx?dt=finalp&id=1834338) (xAI's Colossus 2) requires a
+report to Mississippi's regulator every 31 January and 31 July, with operating hours for the turbines and 12-month CO₂
+totals for each emission point (conditions 6.1(b), 6.4 and 6.5). It has to say which equipment is not yet operating, and
+such reports are public unless the regulator grants confidentiality (condition 1.16).
+
+- Request the reports due 31 July 2026 and 31 January 2027. CO₂ and the permit's heat rates would give an estimate of
+  generation, the first for a plant in the register.
+- Under §6.1, a provider's verified generation data replaces the gas assumption. Decide whether an estimate built from a
+  state filing qualifies.
+- The reports cover the permanent turbines only. The temporary ones have no permit.
+- The permit's heat inputs average 10,600 Btu/kWh, 0.56 kgCO₂/kWh from combustion if they are on a higher heating value
+  basis (the permit does not say). Our simple-cycle factor assumes 0.53, so 0.70 is not high for this plant.
+- Check the other operating plants' permits for the same reporting conditions.
 
 We have not opened EIA's own files. Before release, search the latest 860M and Form 923 files for these operators and
 counties, and add Vantage VA2.
