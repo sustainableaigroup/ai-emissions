@@ -2,7 +2,7 @@ site_id,name,country,admin1,locality,grid_zone,site_type,lat,lon,epoch_id,site_s
 colossus-1,Colossus 1,US,TN,Memphis,US-TEN-TVA,ai_campus,35.0592,-90.1557,colossus-1,operating,2026-12-07,
 colossus-2,Colossus 2,US,TN,"Memphis (power plant in Southaven, MS)",US-TEN-TVA,ai_campus,34.982,-90.0407,colossus-2,operating,2026-12-07,
 vineland-nj,Microsoft–Nebius Vineland,US,NJ,Vineland,US-MIDA-PJM,neocloud_campus,39.425,-75.012,,operating,2026-12-24,Epoch lists it as Microsoft-Nebius New Jersey. Map position approximate.
-stargate-abilene,Stargate Abilene,US,TX,Abilene,US-TEX-ERCO,ai_campus,32.5079,-99.7772,openai-stargate-abilene,operating,2026-12-07,
+stargate-abilene,Stargate Abilene,US,TX,Abilene,US-TEX-ERCO,ai_campus,32.5079,-99.7772,openai-stargate-abilene,operating,2026-12-26,"Buildings 1 to 8. Grid connection 1.2 GW (AEP Texas, ERCOT)."
 meta-new-albany,Meta New Albany (Prometheus),US,OH,New Albany,US-MIDA-PJM,hyperscale_campus,40.0545,-82.7468,,operating,2026-12-07,
 vantage-va2,Vantage VA2,US,VA,Sterling (Loudoun County),US-MIDA-PJM,colocation,38.9985,-77.4285,,operating,2026-12-07,"In Data Center Alley, the metro of AWS us-east-1 and Azure East US. Tenant not public."
 stargate-frontier,Stargate Frontier (Shackelford),US,TX,Shackelford County,US-TEX-ERCO,ai_campus,32.5486,-99.5564,openai-stargate-shackelford,construction,2026-12-07,

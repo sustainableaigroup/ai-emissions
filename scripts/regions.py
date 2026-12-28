@@ -58,7 +58,7 @@ def btm_operating_sites(provider, zone):
     b = DATA / "btm"
     sites = {r["site_id"]: r for r in read(b / "sites.csv")}
     qualifying = {g["site_id"] for g in read(b / "generation.csv")
-                  if g["fuel"] == "natural_gas" and g["role"] in ("primary", "bridging", "firming")
+                  if g["fuel"] == "natural_gas" and g["role"] != "unclear"
                   and g["grid_connection"] != "dedicated_grid_connected" and g["status"] == "operating"}
     return sorted({l["site_id"] for l in read(b / "links.csv")
                    if l["cleer_provider"] == provider and l["confidence"] == "confirmed"
@@ -71,7 +71,7 @@ def btm_source(site_id, provider):
     b = DATA / "btm"
     site = next(r for r in read(b / "sites.csv") if r["site_id"] == site_id)
     gas = [g for g in read(b / "generation.csv") if g["site_id"] == site_id and g["fuel"] == "natural_gas"
-           and g["status"] == "operating" and g["role"] in ("primary", "bridging", "firming")
+           and g["status"] == "operating" and g["role"] != "unclear"
            and g["grid_connection"] != "dedicated_grid_connected"]
     link = next(l for l in read(b / "links.csv") if l["site_id"] == site_id and l["cleer_provider"] == provider
                 and l["confidence"] == "confirmed" and l["role"] in ("operator", "tenant", "end_user"))

@@ -24,9 +24,9 @@ Data checks run `scripts/btm.py` on every pull request.
 
 ## Rules
 
-**Qualifying generation:** natural gas whose role is `primary`, `bridging` or `firming` and whose `grid_connection`
-is not `dedicated_grid_connected`. Backup plants and plants that feed the grid never count. Grid purchase agreements
-with off-site plants are not recorded.
+**Qualifying generation:** on-site natural gas whose `grid_connection` is not `dedicated_grid_connected` and whose
+`role` is not `unclear`. This includes gas plants the operator describes as backup. Diesel emergency generators and
+plants that feed the grid never count. Grid purchase agreements with off-site plants are not recorded.
 
 **Provider test (CAIEC-1226, rung 4):** a provider is exposed when a `confirmed` link with role `operator`,
 `tenant` or `end_user` ties it to a site with qualifying generation that is `committed`, `permitted`, under
@@ -62,7 +62,7 @@ the cloud regions table from the localization work.
 | Column | Meaning |
 | --- | --- |
 | `technology` | `simple_cycle_gt`, `recip_engine`, `combined_cycle`, `fuel_cell`, mixes, `unknown` |
-| `role` | `primary`, `bridging` (until a grid connection), `firming` (a minority share of demand at a campus mostly supplied by renewables or the grid), `backup`, `unclear` |
+| `role` | `primary`, `bridging` (until a grid connection), `firming` (a minority share of demand at a campus mostly supplied by renewables or the grid), `backup` (the operator's description; still counts), `unclear` |
 | `grid_connection` | `off_grid`, `behind_meter_grid_tied`, `dedicated_grid_connected` (built for the site but feeding the grid), `unknown` |
 | `capacity_mw` | Nameplate, where published |
 | `status` | `announced`, `applied` (permit filed, not granted), `committed` (FID or equipment ordered), `permitted`, `construction`, `operating`, `stalled`, `cancelled`, `retired` |
@@ -84,6 +84,11 @@ the cloud regions table from the localization work.
 In all three tables, `evidence_source` and `evidence_url` hold one or more sources separated by `; `, in the same
 order, and `checked` is the date the row was last confirmed against its source.
 
+**Plants described as backup.** Gas turbines and engines count whether or not the operator calls them backup.
+Operators have permitting and reputational reasons to use the word, and there is rarely a public record of how much a
+plant runs. Set `role` to `backup` where the operator or tenant says so, and say who in `notes`. It is a record of the
+claim and does not change what counts. Diesel emergency generators are not recorded.
+
 ## History
 
 `history.csv` keeps a dated copy of every plant's state, starting 24 December 2026. Run `snapshot` in every pull
@@ -91,12 +96,12 @@ request that changes a plant or a company link; the data check fails if the late
 A month with no snapshot had no changes.
 
 `outcome` is the plant's phase if it counts (`operating`, `building`, `permitted`, `proposed`), otherwise the reason
-it does not (`stalled`, `cancelled`, `retired`, `feeds_grid`, `backup`, `unclear`). `providers` lists the CLEER
+it does not (`stalled`, `cancelled`, `retired`, `feeds_grid`, `unclear`). `providers` lists the CLEER
 providers with a confirmed link.
 
 Trends should show projects changing, not our research catching up:
 
-- **Corrections:** if a row was wrong, fix it in the earlier snapshots too.
+- **Corrections:** if a row was wrong or a rule changes, fix it in the earlier snapshots too.
 - **New rows:** a plant that is new to the register is an addition, not growth. `history` lists additions separately
   from changes of phase. Compare plants present in both snapshots when describing a trend.
 - **Replaced plans:** a cancelled plan that was replaced at the same site stays as its own row (Project Jupiter's
