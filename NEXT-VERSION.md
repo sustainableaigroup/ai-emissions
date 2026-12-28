@@ -74,8 +74,8 @@ such reports are public unless the regulator grants confidentiality (condition 1
 
 - Request the reports due 31 July 2026 and 31 January 2027. CO₂ and the permit's heat rates would give an estimate of
   generation, the first for a plant in the register.
-- Under §6.1, a provider's verified generation data replaces the gas assumption. Decide whether an estimate built from a
-  state filing qualifies.
+- Use them to check whether a plant runs and whether the simple-cycle factor is fair. They do not change a provider's
+  factor (next section).
 - The reports cover the permanent turbines only. The temporary ones have no permit.
 - The permit's heat inputs average 10,600 Btu/kWh, 0.56 kgCO₂/kWh from combustion if they are on a higher heating value
   basis (the permit does not say). Our simple-cycle factor assumes 0.53, so 0.70 is not high for this plant.
@@ -93,6 +93,20 @@ counties, and add Vantage VA2.
   lifecycle, and its combustion part is about 0.53.
 - Do not cite it for site facts. It describes Abilene's permit as an application, although the permit was approved on
   22 January 2025, and it models Colossus 1 and 2 on the TVA grid alone, with no on-site gas.
+
+## Whose Generation Data Replaces the Gas Factor
+
+§6.1 applies rung 4 where "actual generation data are unavailable", without saying from whom. §6.4 says where the
+provider does not disclose them. Once state permit reports on a plant are public, §6.1 could be read as ending rung 4
+for its provider. Align the rung 4 row of the §6.1 table with §6.4, using the coverage test §5.4 applies to PUE:
+
+> where documented exposure exists and the provider does not disclose generation data that demonstrably covers the
+> capacity serving its customers
+
+- **Why a filing is not enough:** it covers one plant, not the provider's fleet, and gives output without the campus's
+  total demand. The gas share would have to be inferred, which §6.4 rules out.
+- **Users:** nothing changes. They choose a provider, and a region where it is confirmed; SAIG supplies the factor.
+- No factor changes.
 
 ## Second Source for the Planned-Capacity Sensitivity
 
