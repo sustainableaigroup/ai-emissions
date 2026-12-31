@@ -11,6 +11,18 @@ CAIEC-1226 (§6.5) keeps the provider factor for usage recorded only by geograph
 across regions. Still to decide: whether such usage should take the highest-emitting factor among the regions that
 may serve it where that is higher than the provider factor (for example a geography that includes gcp:asia-south1).
 
+**Clarification to add to §6.5.** The text says there is no average but not why the gas factor is the fallback, which
+readers ask about most for EU-only endpoints. No numerical effect. Suggested sentence: "Usage confirmed only to a
+geography keeps the provider factor, because the data center is unknown and some operating on-site gas plants, including
+in Europe, do not disclose who uses them."
+
+- **Evidence in Europe:** three gas-powered campuses are running in Dublin and none has a public AI tenant: Pure DC DUB01,
+  Echelon DUB10 and EdgeConneX (`data/btm/`).
+- **The range is wide:** the EU regions in the table run from 36 to 356 gCO₂e/kWh, and no provider publishes how much runs
+  in each. Poland, which has an Azure region, was at 662 g in 2023 (Ember), above the 636 g gas factor.
+- **Region test unchanged:** a confirmed region still needs a confirmed link. Otherwise one plant with an unnamed tenant,
+  such as Vantage VA2 in Virginia, would move every cloud region on its grid to the gas factor.
+
 ## Water (CAIWC)
 
 The regional table's water values follow CAIWC: AWS regional WUE converted from withdrawal at 75% (CAIWC §7), and
