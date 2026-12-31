@@ -63,3 +63,4 @@ snapshot,gen_id,site_id,outcome,capacity_mw,technology,providers
 2026-12-24,g-echelon-dub10,echelon-dub10,operating,162,combined_cycle,
 2026-12-24,g-echelon-dub10-oc,echelon-dub10,operating,42,simple_cycle_gt,
 2026-12-24,g-edgeconnex-dub,edgeconnex-dublin,operating,90,recip_engine,
+2026-12-24,g-king-ranch,spacex-king-ranch,proposed,3490,simple_cycle_gt,xai

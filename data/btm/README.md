@@ -79,7 +79,7 @@ the cloud regions table from the localization work.
 | --- | --- |
 | `party_type` | `ai_lab`, `hyperscaler`, `neocloud`, `colocation`, `developer`, `power_provider` |
 | `role` | `operator`, `tenant`, `end_user`, `developer`, `power_provider`, `financier`. Only the first three count |
-| `cleer_provider` | Filled only for companies that are CLEER providers |
+| `cleer_provider` | Filled only for companies that are CLEER providers. `xai` is the key for SpaceXSI, SpaceX's AI unit, which was called xAI and then SpaceXAI |
 | `confidence` | `confirmed` (primary source or two independent ones), `reported` (one secondary source), `speculative` |
 
 **fleet.csv**
