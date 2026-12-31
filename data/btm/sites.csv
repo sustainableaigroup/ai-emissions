@@ -21,7 +21,7 @@ google-nebraska,Google Nebraska gas project,US,NE,Northeast Gage County (propose
 project-jupiter,Project Jupiter (Stargate New Mexico),US,NM,Santa Teresa (Doña Ana County),US-SW-EPE,ai_campus,31.8183,-106.6792,openai-stargate-new-mexico,construction,2026-12-31,
 aligned-shippingport,Aligned Project Phoenix,US,PA,Shippingport (Beaver County),US-MIDA-PJM,colocation,40.634,-80.42,,construction,2026-12-31,Map position approximate.
 meta-hyperion,Meta Hyperion,US,LA,Richland Parish,US-MIDW-MISO,hyperscale_campus,32.5325,-91.6277,meta-hyperion,construction,2026-12-31,
-pure-dc-dub01,Pure DC DUB01,IE,Dublin,Ballycoolin,IE,colocation,53.41,-6.36,,operating,2026-12-24,Operator serves hyperscalers; tenant not public. Map position approximate.
+pure-dc-dub01,Pure DC DUB01,IE,Dublin,Ballycoolin,IE,colocation,53.41,-6.36,,operating,2026-12-31,Operator serves hyperscalers; tenant not public. No grid connection for the data halls. Map position approximate.
 msft-grange-castle,Microsoft Grange Castle,IE,Dublin,Grange Castle Business Park,IE,hyperscale_campus,53.3225,-6.4403,,,2026-12-31,Azure North Europe metro.
 sdc-m40,SDC M40 Campus (Wapseys Wood),GB,Buckinghamshire,Gerrards Cross,GB,colocation,51.587,-0.597,,,2026-12-07,
 meta-sturgeon,Meta Sturgeon County,CA,AB,Sturgeon County,CA-AB,hyperscale_campus,53.8292,-113.1793,,,2026-12-07,
@@ -45,3 +45,5 @@ balico-chatham,Balico Chatham campus,US,VA,Chalk Level (Pittsylvania County),US-
 skylar-henderson,Skylar Henderson campus,US,NV,Henderson (Clark County),US-NW-NEVP,hyperscale_campus,35.93,-114.93,,cancelled,2026-12-24,"1,000 MW data center on federal land. Map position approximate."
 ess-kingsboro,ESS Kingsboro campus,US,NC,Kingsboro (Edgecombe County),,colocation,35.93,-77.64,,cancelled,2026-12-24,900 MW data center. Map position approximate.
 apr-pampa,Pampa Energy Center (APR Energy),US,TX,Pampa (Gray County),US-CENT-SWPP,colocation,35.4772,-101.0429,,stalled,2026-12-24,
+echelon-dub10,Echelon DUB10,IE,Dublin,Clondalkin,IE,colocation,53.3309,-6.3836,,operating,2026-12-31,TikTok (ByteDance) is reported to lease the first building and dropped a second in 2026; who took that space is not public. Map position approximate.
+edgeconnex-dublin,EdgeConneX Dublin,IE,Dublin,Grange Castle (Lucan),IE,colocation,,,,operating,2026-12-31,Tenant not public.

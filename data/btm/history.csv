@@ -27,8 +27,9 @@ snapshot,gen_id,site_id,outcome,capacity_mw,technology,providers
 2026-12-24,g-jupiter-turbines,project-jupiter,cancelled,2210,simple_cycle_gt,openai
 2026-12-24,g-phoenix,aligned-shippingport,proposed,1200,fuel_cell,
 2026-12-24,g-hyperion,meta-hyperion,feeds_grid,,combined_cycle,meta
-2026-12-24,g-pure-dub01,pure-dc-dub01,operating,30,recip_engine,
+2026-12-24,g-pure-dub01,pure-dc-dub01,operating,10,recip_engine,
 2026-12-24,g-pure-dub01-2,pure-dc-dub01,building,60,recip_engine,
+2026-12-24,g-pure-dub01-3,pure-dc-dub01,permitted,30,recip_engine,
 2026-12-24,g-grange-castle,msft-grange-castle,building,170,recip_engine,microsoft
 2026-12-24,g-sdc-m40,sdc-m40,proposed,350,simple_cycle_gt,
 2026-12-24,g-greenlight,meta-sturgeon,permitted,932,combined_cycle,meta
@@ -59,3 +60,6 @@ snapshot,gen_id,site_id,outcome,capacity_mw,technology,providers
 2026-12-24,g-skylar,skylar-henderson,cancelled,,unknown,
 2026-12-24,g-ess-kingsboro,ess-kingsboro,cancelled,1800,unknown,
 2026-12-24,g-apr-pampa,apr-pampa,stalled,400,simple_cycle_gt,
+2026-12-24,g-echelon-dub10,echelon-dub10,operating,162,combined_cycle,
+2026-12-24,g-echelon-dub10-oc,echelon-dub10,operating,42,simple_cycle_gt,
+2026-12-24,g-edgeconnex-dub,edgeconnex-dublin,operating,90,recip_engine,
