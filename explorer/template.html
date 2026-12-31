@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI data center behind-the-meter gas explorer | Sustainable AI Group</title>
+<meta name="description" content="See which AI data centers in the US, Canada, Ireland and the UK have gas plants on site, running or planned, which companies use them, and whether your AI query could be powered this way.">
+<link rel="canonical" href="https://gas-explorer.sustainableaigroup.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sustainable AI Group">
+<meta property="og:title" content="AI data center behind-the-meter gas explorer">
+<meta property="og:description" content="See which AI data centers in the US, Canada, Ireland and the UK have gas plants on site, running or planned, which companies use them, and whether your AI query could be powered this way.">
+<meta property="og:url" content="https://gas-explorer.sustainableaigroup.com/">
+<meta property="og:image" content="https://gas-explorer.sustainableaigroup.com/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of the US and Canada with a marker for each AI data center that has an on-site gas plant">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light;--red:#B3301F;--cream:#F5F1E9;--card:#FFFFFF;--white:#FFFFFF;--ocean:#033845;--teal:#2B6572;--orange:#B8663B;--amber:#F2A74C;--tint:#F5E7D2;--ink:#242424;--muted:#4F747D;--faint:#819CA2;--line:#E6ECED;--line2:#EED4B9;--land:#F1E4D9;--track:#F5F1E9;--sand:#EED4B9;
+--inter:Inter,-apple-system,"Segoe UI",sans-serif;--sans:"DM Sans",-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;--serif:"Source Serif 4",Georgia,serif;
+--operating:#B8663B;--building:#F2A74C;--permitted:#EAC59D;--proposed:#B5C6CA;--rc:#B8663B;--sc:#F2A74C;--cc:#2B6572;--fc:#55BAC0;--mix:#819CA2}
+*{box-sizing:border-box;min-width:0}
+html{background:#EE7A4B}body{margin:0;padding:30px 20px 44px;min-height:100vh;color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+a{color:var(--teal);text-underline-offset:2px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#EE7A4B url("bg.jpg") center/cover no-repeat}
+.frame{max-width:1180px;margin:0 auto;padding:34px 36px 28px;display:grid;gap:16px;background:var(--cream);border-radius:28px;box-shadow:0 24px 70px rgba(3,56,69,.22),inset 0 2px 0 rgba(255,255,255,.5)}
+.lab{font:500 11px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px}
+.t{font:inherit;font-weight:inherit;color:inherit;display:inline;text-decoration:underline dotted var(--faint);text-underline-offset:3px;cursor:help}.t:hover{text-decoration-color:var(--orange)}
+.t.i{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--faint);border-radius:50%;font:600 11px/1 var(--inter);color:var(--muted);text-decoration:none;vertical-align:2px;position:relative}.t.i::after{content:"";position:absolute;inset:-10px}
+#hint{position:fixed;z-index:20;max-width:min(280px,calc(100vw - 24px));background:var(--ocean);color:#FFFFFF;font:400 13px/1.45 var(--sans);padding:9px 12px;border-radius:9px;box-shadow:0 8px 24px rgba(3,56,69,.25);pointer-events:none}#hint[hidden]{display:none}
+.ref{position:relative;height:7px;border-radius:4px;background:var(--track);display:block}.ref i{position:absolute;top:0;bottom:0;border-radius:4px}.ref b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ocean)}
+@media(max-width:760px){body{padding:10px 8px 20px}.frame{padding:20px 14px;border-radius:20px;gap:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="frame">
+
+<style>
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 40px}
+h1{margin:0;font:600 clamp(26px,3.5vw,37px)/1.14 var(--inter);letter-spacing:-.02em;color:var(--ocean);}h1 span{white-space:nowrap}
+header .by{max-width:none}header p{margin:10px 0 0;font:400 17px/1.5 var(--serif);max-width:47em}
+header p b{font-weight:600;color:var(--ocean)}header .by{margin-top:6px;font:400 13.5px/1.5 var(--sans);color:var(--muted)}
+header svg{height:42px;width:auto;display:block}
+.brand{flex:none}
+@media(max-width:760px){header{flex-direction:column;gap:12px}header svg{height:32px}.brand{order:-1}}
+</style>
+<header><div><h1>AI data center <span>behind-the-meter</span> <span>gas explorer</span></h1>
+<p>Developers plan more gas power <button type="button" class="t" data-t="On the data center’s side of the utility meter. The plant powers the site directly, so most of its electricity never crosses the public grid.">behind the meter</button> for AI data centers than <button type="button" class="t" data-t="Cleanview counts more than 115 GW planned at US data centers, with about 5 GW running (October 2026). Combined heat and power, the main on-site generation in other US industries, totals about 82 GW. The largest user, chemicals, has about 24 GW (US Department of Energy, 2021).">any other US industry has on site</button>. It adds emissions and local air pollution, and puts the availability of AI services and the reputations of the companies behind them at risk.</p>
+<p class="by">Built on research by <a href="#sources">EIP, Global Energy Monitor, Cleanview, Epoch AI and others</a>. Updated <time id="upd"></time>.</p></div>
+<a class="brand" href="https://www.sustainableaigroup.com" aria-label="Sustainable AI Group">/*LOGO*/</a></header>
+
+<section class="panel top3" id="leg" aria-label="Totals and legend"><div class="sh"><p id="sh" aria-live="polite"></p><div class="seg" role="group" aria-label="Color the map and totals by"><button id="v-phase" aria-pressed="true">Phase</button><button id="v-tech" aria-pressed="false">Technology</button></div></div><div id="kb" aria-hidden="true"></div><div id="k1"></div><div class="nc"><span>Not in the totals</span><div id="k2"></div><button type="button" class="plus" id="ncb" aria-expanded="false" aria-controls="ncd"><i></i>What these mean</button></div><dl id="ncd" hidden></dl></section>
+<style>
+.top3{padding:16px 20px 12px;display:grid;gap:12px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap}.sh p{margin:0;font:400 17px/1.4 var(--serif)}.sh p b{font-weight:600;color:var(--ocean)}.sh .seg button{padding:7px 12px}
+#kb{display:flex;gap:2px;height:14px;border-radius:8px;overflow:hidden;background:var(--cream)}#kb i{display:block;min-width:3px;background:var(--c);transition:opacity .2s}#kb i.dim{opacity:.3}
+#k1{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#k1 .k{display:grid;gap:3px;align-content:start;padding:6px 14px 8px;border:0;border-left:1px solid var(--line);background:none;transition:background .2s}#k1 .k:first-child{border-left-color:transparent;padding-left:4px}
+#k1 .k:hover:enabled{background:var(--cream)}#k1 .k[aria-pressed=true]{background:var(--tint)}
+#k1 strong{font:600 clamp(21px,2.6vw,29px)/1.15 var(--inter);letter-spacing:-.02em;color:var(--ocean);font-variant-numeric:tabular-nums}
+#k1 .n{display:flex;align-items:center;gap:7px;font:500 13.5px/1.3 var(--sans);color:var(--ocean)}#k1 .c{font:400 12.5px/1.35 var(--sans);color:var(--muted)}
+.nc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}#k2{display:flex;flex-wrap:wrap;gap:2px 4px;flex:1}
+#k2 .k{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:9px;border:1px solid transparent;font:500 13px/1.3 var(--sans);color:var(--ocean)}#k2 .k:hover:enabled{background:var(--cream)}#k2 .k[aria-pressed=true]{background:var(--tint);border-color:var(--amber)}#k2 em{font:400 12.5px var(--mono);font-style:normal;color:var(--muted)}
+.k:disabled{cursor:default}
+.plus{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1.3 var(--inter);color:var(--teal);padding:4px 0}.plus i,.acc summary>i,.all2 summary>i{flex:none;position:relative;width:22px;height:22px;border:1.5px solid var(--teal);border-radius:50%}
+.plus i::before,.plus i::after,.acc summary>i::before,.acc summary>i::after,.all2 summary>i::before,.all2 summary>i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--teal);transform:translate(-50%,-50%)}
+.plus i::after,.acc summary>i::after,.all2 summary>i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}.plus[aria-expanded=true] i::after,details[open]>summary>i::after{transform:translate(-50%,-50%)!important}
+#ncd{margin:0 0 4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;font-size:13px;line-height:1.45}#ncd[hidden]{display:none}#ncd dt{font-weight:600;color:var(--ocean);display:flex;gap:7px;align-items:center}#ncd dd{margin:2px 0 0;color:var(--muted)}
+@media(max-width:760px){.top3{padding:14px 12px 10px}#k1{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}#ncd{grid-template-columns:minmax(0,1fr)}#k1 .k:nth-child(odd){border-left-color:transparent;padding-left:4px}.nc>span,#k2{width:100%;flex:none}#k2{gap:0;margin-left:-9px}}
+</style>
+
+<style>
+.main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:stretch}
+.side{padding:14px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--cream)}
+.seg button{font:500 12.5px/1 var(--inter);color:var(--muted);padding:8px 12px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--teal);color:#FFFFFF}
+.go{color:var(--teal);font:inherit;text-decoration:underline;text-underline-offset:2px;display:inline}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 4px 4px}.tabs button{text-align:center;padding:10px 8px;font-size:13px}
+.pane{display:flex;flex-direction:column;gap:10px;flex:1}.pane[hidden]{display:none}
+#q{padding:2px 6px 0;gap:12px}#q h2{margin:0;font:600 17px/1.3 var(--inter);color:var(--ocean)}
+#q label{display:grid;gap:4px;font:500 12.5px/1.3 var(--sans);color:var(--muted)}#q label[hidden]{display:none}
+#q select{appearance:none;width:100%;font:500 14px/1.3 var(--sans);color:var(--ocean);background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%234F747D' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 11px center;border:1px solid var(--line2);border-radius:9px;padding:9px 28px 9px 11px;text-overflow:ellipsis;cursor:pointer}
+.ans{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:13px;font-size:13.5px;line-height:1.45}.ans p{margin:0}
+.vd{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;font:600 17px/1.25 var(--inter);color:var(--ocean)}.vd i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--red)}.vd.no i{background:var(--teal)}.ans .tip{background:var(--cream);border-radius:9px;padding:8px 11px;font-size:12.5px;color:var(--ocean)}
+.ask{justify-self:start;font:500 13px/1.3 var(--sans);color:var(--teal);text-decoration:underline;text-underline-offset:2px;padding:3px 0}
+@media(max-width:760px){#q select{font-size:16px}}
+#cos{display:grid;gap:2px;flex:1;align-content:space-between}
+.co{display:grid;gap:7px;width:100%;padding:10px 10px 11px;border-radius:11px;border:1px solid transparent;transition:background .2s}
+.co:hover{background:var(--cream)}
+.co[aria-pressed=true]{background:var(--tint);border-color:var(--amber)}
+.co span:first-child{display:flex;justify-content:space-between;align-items:baseline;font:600 14px/1.2 var(--inter);color:var(--ocean)}
+.co small{font:400 11.5px var(--sans);color:var(--muted)}.co span:first-child>span{display:inline}.co em{font:400 12.5px var(--mono);color:var(--muted);font-style:normal}
+.bar{display:flex;gap:1.5px;height:9px;border-radius:5px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.operating{background:var(--operating)}.building{background:var(--building)}.permitted{background:var(--permitted)}.proposed{background:var(--proposed)}.rc{background:var(--rc)}.sc{background:var(--sc)}.cc{background:var(--cc)}.fc{background:var(--fc)}.mix{background:var(--mix)}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}#cos{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+</style>
+<div class="main">
+<section class="panel side" aria-label="Companies and query check"><div class="seg tabs" role="group" aria-label="View"><button id="t-co" aria-pressed="true">Companies</button><button id="t-q" aria-pressed="false">Your query</button></div><div class="pane" id="pc"><div class="top"><span class="lab">Gas on site by</span>
+<div class="seg" role="group" aria-label="Measure"><button id="m-mw" aria-pressed="true">Capacity</button><button id="m-n" aria-pressed="false">Sites</button></div></div><div id="cos"></div></div>
+<div class="pane" id="q" hidden><h2>Could your AI query be powered by on-site gas?</h2><label>Whose model?<select id="q-co"></select></label><label>Where do you use it?<select id="q-pl"></select></label><label id="l-st"><span id="n-st">Endpoint</span><select id="q-st"></select></label><label id="l-rg">Region<select id="q-rg"></select></label><div class="ans" id="ans" aria-live="polite"></div></div></section>
+
+<style>
+.map{display:flex;flex-direction:column;overflow:hidden;background:var(--card)}
+#box{position:relative;flex:1;min-height:540px;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}
+#map.drag{cursor:grabbing}
+#map path,#ins rect{vector-effect:non-scaling-stroke}#ins text{font:500 7.6px var(--sans);fill:var(--muted)}
+.mk{cursor:pointer;transition:opacity .25s}.mk:focus{outline:none}.mk.dim{opacity:.13}
+.mk .halo{fill:none;stroke:none}.mk:focus-visible .halo,.mk.on .halo{stroke:var(--ocean);stroke-width:2}
+.mk:hover .g{stroke:var(--ocean)}
+.zoom{position:absolute;right:12px;top:12px;display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--white)}
+.zoom button{width:36px;height:36px;font:500 18px/1 var(--inter);color:var(--ocean);display:grid;place-items:center}
+.zoom button+button{border-top:1px solid var(--line)}.zoom button:hover{background:var(--cream)}
+#tip{position:absolute;pointer-events:none;background:var(--ocean);color:#FFFFFF;font:500 12.5px/1.3 var(--sans);padding:5px 9px;border-radius:7px;transform:translate(-50%,-100%);white-space:nowrap;opacity:0;transition:opacity .12s;z-index:3}
+.ico{flex:none;display:block}
+@media(max-width:860px){#box{min-height:0;flex:none;aspect-ratio:860/600}}
+@media(max-width:560px){#box{aspect-ratio:auto;height:330px}}
+#sz{position:absolute;left:14px;bottom:10px;font-size:12.5px;color:var(--muted);pointer-events:none;max-width:185px;line-height:1.35}
+.rep{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:3 2.5}
+</style>
+<section class="panel map" aria-label="Map of sites"><div id="box"><svg id="map" role="group" aria-label="Map of the US and Canada, with an inset for Ireland and the UK, showing on-site gas plants for AI data centers"></svg>
+<div class="zoom"><button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">−</button><button id="z-0" aria-label="Reset map"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<span id="sz"></span><div id="tip"></div>
+<style>
+#pop{position:absolute;z-index:5;width:348px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:auto;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(3,56,69,.18);padding:16px 16px 14px;display:grid;gap:12px;animation:in .2s ease}
+#pop[hidden]{display:none}@keyframes in{from{opacity:0;transform:translateY(5px)}}
+#pop h2{margin:0;font:600 17px/1.25 var(--inter);color:var(--ocean);padding-right:30px}
+#pop .x{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--muted)}#pop .x:hover{background:var(--cream)}
+#pop p{margin:0}.where{color:var(--muted);font-size:13px;margin-top:2px!important}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border-radius:99px;padding:4px 10px 4px 7px;font:500 12.5px/1.3 var(--sans);color:var(--ocean)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+#pop section{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:11px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}.kv span:last-child{color:var(--muted);text-align:right;flex:none;max-width:60%}
+.gen{display:grid;gap:2px;font-size:13.5px}.gen+.gen{margin-top:7px}.gen b{font-weight:600;color:var(--ocean)}
+.gen .kv b+span{font:400 13px var(--mono);color:var(--ocean)}
+.sm{font-size:12.5px;line-height:1.45;color:var(--muted)}
+.ci{display:grid;gap:5px;margin:7px 0 2px}.party{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:13.5px}.party b{font-weight:600;color:var(--ocean)}
+#pop details{font-size:12.5px;line-height:1.45;color:var(--muted)}#pop summary{cursor:pointer;color:var(--teal);font-weight:500;padding:3px 0;width:fit-content}#pop details p+p{margin-top:4px}#pop .sm b{color:var(--ocean);font-weight:600}
+.ci .tx{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}.ci .tx span:first-child{color:var(--ocean);font-weight:500}
+.fleet{display:grid;gap:4px;margin:9px 0 3px;padding:10px 11px 9px;background:var(--cream);border-radius:10px}.fleet svg{display:block;width:100%;height:auto;overflow:visible}.fleet text{font:500 11px var(--mono);fill:var(--ocean)}.fleet .ax{fill:var(--muted);font-weight:400}
+.srcs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+@media(max-width:860px){#pop{left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;max-width:none}}
+@media(max-width:560px){#pop{position:fixed;max-height:72vh}}
+</style>
+<div id="pop" role="dialog" aria-labelledby="pt" hidden></div></div></section></div>
+
+<style>
+.sum{padding:18px 20px 18px;display:grid;gap:14px}
+.sum .lede{margin:0;font:400 18px/1.5 var(--serif);max-width:80ch}.lede b{font-weight:600;color:var(--ocean)}
+.figs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-bottom:1px solid var(--line)}
+.figs em{font:400 13px var(--mono);font-style:normal;color:var(--muted);margin-left:auto}.outs{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px;color:var(--muted);align-items:center}.outs>span{display:inline-flex;gap:7px;align-items:center}.outs b{font:500 13px var(--mono);color:var(--ocean)}.sum>.bar{height:14px;border-radius:7px}.pill{display:inline-block;font:500 13px/1.4 var(--sans);background:var(--sand);color:var(--ocean);border-radius:99px;padding:3px 11px;vertical-align:2px;margin-left:4px}
+.figs div{padding:12px 16px}.figs div+div{border-left:1px solid var(--line)}.figs div:first-child{padding-left:0}
+.figs strong{display:block;font:600 clamp(22px,3vw,30px)/1.15 var(--inter);letter-spacing:-.02em;color:var(--ocean);font-variant-numeric:tabular-nums}
+.figs span{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px 24px}
+.lists ul{list-style:none;margin:6px 0 0;padding:0}.lists li+li{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:9px;align-items:center;width:100%;padding:8px 6px;font-size:14px;border-radius:7px}.row:hover{background:var(--cream)}
+.row em{font:400 12.5px var(--mono);font-style:normal;color:var(--muted)}
+.all{font:500 13px var(--sans);color:var(--teal);text-decoration:underline;text-underline-offset:2px;margin-left:4px}
+.note{margin:0;color:var(--muted);font-size:13px;max-width:90ch}
+footer{display:flex;justify-content:center;text-align:center;flex-wrap:wrap;gap:6px 20px;font:400 12px/1.6 var(--mono);color:var(--muted)}
+@media(max-width:640px){.figs{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.figs div{padding:10px 8px}.figs div:nth-child(odd){border-left:0;padding-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}.sum{padding:16px 14px}}
+</style>
+<section class="panel all2" id="sum" aria-live="polite"></section>
+<style>
+.cleer{padding:26px 28px 24px;display:grid;gap:18px;scroll-margin-top:16px}
+.cleer h2{margin:0;font:600 24px/1.2 var(--inter);letter-spacing:-.015em;color:var(--ocean)}
+.cleer h3{margin:0 0 5px;font:600 15px/1.3 var(--inter);color:var(--ocean)}
+.cleer p{margin:0;max-width:78ch}.cleer .intro{font:400 17px/1.55 var(--serif)}
+.cleer p b{color:var(--ocean);font-weight:600}.top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px 44px;align-items:start}
+.cmp{display:grid;gap:9px;margin:0}.cmp div{display:grid;grid-template-columns:150px minmax(0,1fr) 38px;gap:12px;align-items:center;font-size:13.5px}.cmp div>span:last-child{font:500 13px var(--mono);color:var(--ocean);text-align:right}.cmp .ref{height:12px;border-radius:6px}.cmp .av{font-weight:600;color:var(--ocean)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cases>div{background:var(--cream);border-radius:12px;padding:15px 16px;display:grid;gap:8px;align-content:start;justify-items:start}.cases h3{margin:0}.cases p{font-size:13.5px}.cases a{font-size:13px}
+.fx{display:inline-block;border-radius:99px;padding:2px 10px;font:500 12.5px/1.45 var(--sans);white-space:nowrap;border:1px solid transparent}.fx.gas{background:var(--sand);color:var(--ocean)}.fx.grid{background:var(--line);color:var(--ocean)}.fx.wait{border:1px dashed var(--faint);color:var(--muted)}
+.grp{display:grid;grid-template-columns:148px minmax(0,1fr);gap:4px 12px;align-items:baseline;font-size:13.5px}.grp .fx{justify-self:start}#pop .grp{grid-template-columns:minmax(0,1fr);gap:3px;margin-bottom:4px}
+#reg{list-style:none;margin:12px 0 0;padding:0}#reg li{display:grid;grid-template-columns:330px minmax(0,1fr);gap:6px 28px;padding:9px 0;border-top:1px solid var(--line)}#reg li>div{display:grid;gap:6px;align-content:start}#reg b{font-weight:600;color:var(--ocean)}#reg li>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#reg li>div:first-child .sm{white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px}.two ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:13.5px}.two li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:7px}.two li::before{content:"✓";color:var(--teal);font-weight:600}.two .no li::before{content:none}
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}.src>div{border-top:1px solid var(--line);padding:13px 0;display:grid;gap:3px;align-content:start}.src a{font:600 15px/1.3 var(--inter)}.src p{font-size:13.5px}.src .sm a{font:inherit}
+.more{display:flex;flex-wrap:wrap;gap:8px 22px;font:500 14px var(--sans)}
+.acc,.all2{padding:0 20px}.acc details+details{border-top:1px solid var(--line)}
+.acc summary,.all2 summary{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;cursor:pointer;list-style:none}.acc summary::-webkit-details-marker,.all2 summary::-webkit-details-marker{display:none}
+.acc summary b,.all2 summary b{font:600 16px/1.3 var(--inter);color:var(--ocean);display:block}.acc summary small{font:400 13.5px/1.45 var(--sans);color:var(--muted)}.acc summary:hover b,.all2 summary:hover b{color:var(--teal)}
+.acc .in{padding:2px 0 20px 34px;display:grid;gap:16px}.acc .in p{margin:0;max-width:78ch}.acc h3{margin:0 0 5px;font:600 15px/1.3 var(--inter);color:var(--ocean)}.all2 .in{padding:0 0 16px 34px}.all2.open{padding:16px 20px}.all2.open .lede{margin:0 0 10px}.all2 .lede{font:400 17px/1.45 var(--serif)}.all2 .lede b{font-weight:600;color:var(--ocean)}.all2 .note{margin-top:10px}.more{justify-content:center}
+@media(max-width:760px){.acc,.all2{padding:0 14px}.acc .in,.all2 .in{padding-left:0}.cases,.two,.top2,.src,#reg li{grid-template-columns:minmax(0,1fr)}.cmp div{grid-template-columns:128px minmax(0,1fr) 36px;gap:10px}.grp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.trend[hidden]{display:none}.trend h2{margin:0;font:600 20px/1.2 var(--inter);color:var(--ocean)}.tw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 40px}
+#tc{display:flex;gap:10px;align-items:stretch;overflow-x:auto}#tc>div{flex:1 1 44px;max-width:84px;display:grid;grid-template-rows:auto 170px 1px auto auto;text-align:center;font-size:12.5px;color:var(--muted)}#tc b{font:500 12.5px var(--mono);color:var(--ocean);padding-bottom:4px}
+#tc .up{display:flex;flex-direction:column;justify-content:flex-end;gap:1.5px}#tc .up i{display:block}#tc .up i:first-child{border-radius:4px 4px 0 0}#tc .ax{background:var(--faint)}#tc .dn i{display:block;background:repeating-linear-gradient(45deg,#819CA2 0 2px,#E6ECED 2px 5px);border-radius:0 0 4px 4px}
+#tl{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px}#tl li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line)}@media(max-width:760px){.tw{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="panel sum trend" id="trend" hidden><h2>Changes over time</h2><div class="tw"><div><span class="lab" id="tt"></span><div id="tc" style="margin-top:12px"></div></div><div><span class="lab" id="tn"></span><ul id="tl"></ul></div></div></section>
+
+<section class="panel acc" aria-label="More detail">
+<details id="cleer"><summary><i></i><span><b>What this means for AI emissions</b><small>On-site gas emits about 1.5 times as much per kWh as the average US grid.</small></span></summary><div class="in">
+<div class="top2"><p><a href="https://cleerdash.sustainableaigroup.com/">CLEER</a> estimates the energy an AI request uses. <a href="https://reports.sustainableaigroup.com/ai-emissions/">CAIEC</a> decides when to assume that energy came from gas, and this register is the evidence. The factor depends on what is known:</p><div><span class="lab" style="text-transform:none;letter-spacing:.02em">kgCO₂e per kWh</span><div class="cmp" id="cmp" style="margin-top:9px"></div></div></div>
+<div class="cases" style="margin-top:10px">
+<div><h3>Only the company</h3><span class="fx gas">On-site gas factor</span><p>Applies once a company has a confirmed site <b>permitted, ordered or later</b>. <button type="button" class="t" data-t="Including usage recorded only by country or as global. Companies don’t publish how much of their load runs on site, and CAIEC doesn’t guess a share.">All its usage</button> is covered. <b>All 7 companies qualify today.</b></p><a href="https://reports.sustainableaigroup.com/ai-emissions/#behind-the-meter-generation">CAIEC §6.4</a></div>
+<div><h3>The cloud region</h3><span class="fx grid">Regional grid factor</span><p>Switches to gas if the company running the region has a confirmed <b>gas plant operating</b> on the same grid. <button type="button" class="t" data-t="Energy used to develop models keeps the company-wide rule, because the region where a model was trained is not known.">Model development</button> is separate.</p><a href="https://reports.sustainableaigroup.com/ai-emissions/#regional-factors">CAIEC §6.5</a></div>
+<div><h3>The company’s own power data</h3><span class="fx" style="background:#FFFFFF;border-color:var(--line2);color:var(--ocean)">Company’s own figure</span><p>Verifiable generation data replaces both assumptions. <b>No company qualifies yet.</b></p><a href="https://reports.sustainableaigroup.com/ai-emissions/#data-hierarchy">CAIEC §6.1</a></div>
+</div></div></details>
+<details id="regions"><summary><i></i><span><b>Cloud regions on the same grids</b><small id="regs1"></small></span></summary><div class="in"><p>AI workloads may run in any of these regions. We attribute usage to one only when the cloud platform <button type="button" class="t" data-t="A Google Cloud endpoint in a region doesn’t confirm where the model ran, so Google regions need separate confirmation.">confirms</button> it, and we <button type="button" class="t" data-t="Companies don’t say which regions a site serves, so we match them by grid area.">match regions to sites by grid</button>.</p><ul id="reg"></ul></div></details>
+<details id="counts"><summary><i></i><span><b>What we count</b><small>On-site gas that can power the data center, including plants the operator calls backup.</small></span></summary><div class="in"><div class="two"><div><h3>Plants we count</h3><ul><li>Main power for the data center</li><li>A bridge until the grid connection arrives</li><li>Backing for wind and solar</li><li>Gas plants the operator calls backup</li></ul></div>
+<div><h3>Plants we leave out</h3><ul class="no" id="outl"></ul></div>
+<div><h3>Company totals</h3><ul><li>Sites a company operates, rents or uses</li><li><span>Confirmed by a <button type="button" class="t" data-t="A permit, filing or company statement. Two independent sources also count.">primary source</button></span></li><li><span>Shared sites count in full for each company</span></li><li><span><button type="button" class="t" data-t="The published size of the plant, which is more than it generates on average.">Capacity</button>, not output</span></li></ul></div></div></div></details>
+<details id="sources"><summary><i></i><span><b>Our sources</b><small>EIP, Global Energy Monitor, Cleanview, Epoch AI, SemiAnalysis and Earthjustice. Please support and cite their work.</small></span></summary><div class="in"><div class="src">
+<div><a href="https://environmentalintegrity.org/wp-content/uploads/2026/12/EIP_Data_Center_Power_Plants_Update-12.16.26.pdf">Environmental Integrity Project</a><p>US gas projects for data centers and their air permits, through its database <a href="https://oilandgaswatch.org/search" style="font:inherit">Oil &amp; Gas Watch</a>.</p><span class="sm">CC BY-NC 4.0</span></div>
+<div><a href="https://globalenergymonitor.org/projects/global-oil-gas-plant-tracker/">Global Energy Monitor</a><p>The Global Oil and Gas Plant Tracker, with every gas plant and its status.</p><span class="sm">CC BY 4.0</span></div>
+<div><a href="https://cleanview.co/reports/behind-the-meter-data-centers">Cleanview</a><p>Campus-by-campus studies of behind-the-meter power.</p></div>
+<div><a href="https://epoch.ai/data/ai-data-centers">Epoch AI</a><p>Who owns and uses each frontier AI campus, checked with satellite images.</p></div>
+<div><a href="https://newsletter.semianalysis.com/p/what-is-so-hard-about-behind-the">SemiAnalysis</a><p>Equipment orders by technology, the basis for CAIEC’s 0.64 average.</p></div>
+<div><a href="https://www.earthjustice.org/byop">Earthjustice and Better Data Center Project</a><p>The AI Gas Rush, on planned capacity and the companies behind it.</p></div>
+</div><p class="sm">We also use state air permits, siting board filings, company statements and reporting by <a href="https://www.datacenterdynamics.com">Data Center Dynamics</a>, <a href="https://www.eenews.net">E&amp;E News</a> and <a href="https://baxtel.com">Baxtel</a>. Each marker lists its own sources.</p></div></details>
+</section>
+<div class="more"><a href="https://reports.sustainableaigroup.com/ai-emissions/">CAIEC report</a><a href="https://cleerdash.sustainableaigroup.com/">CLEER Dashboard</a><a href="https://github.com/sustainableaigroup/ai-emissions/tree/main/data/btm">Gas register data</a><a href="https://github.com/sustainableaigroup/ai-emissions/tree/main/data/regions">Region lookup</a></div>
+<footer><span>© 2026 <a href="https://www.sustainableaigroup.com">Sustainable AI Group</a>. Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Linked sources keep their own terms.</span><span>Method CAIEC-1226</span></footer>
+<div id="hint" role="tooltip" hidden></div>
+</div>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// Cursor is part of SpaceXSI, so it has no bar of its own
+const COS=[['openai','OpenAI'],['amazon','Amazon'],['microsoft','Microsoft'],['xai','SpaceXSI'],['google','Google'],['anthropic','Anthropic'],['meta','Meta']];
+const WAS={xai:' <small>formerly xAI</small>'};
+const PH=['operating','building','permitted','proposed'],PL={operating:'Operating',building:'Under construction',permitted:'Permitted or ordered',proposed:'Proposed',lead:'Unconfirmed',gone:'Stalled or cancelled',grid:'Front of the meter',off:'Not counted'};
+const PD={proposed:'Announced or permit filed',lead:'Gas planned for a data center, no AI company confirmed yet',gone:'Paused with no restart date, or dropped',grid:'Built for one data center, but connected to the public grid'},OUT=['gone','grid'],og=g=>!g.out?null:['stalled','cancelled','retired'].includes(g.out)?'gone':'grid';
+const ZN={'US-MIDA-PJM':'PJM, mid-Atlantic to Ohio','US-MIDW-MISO':'MISO, Midwest to Louisiana','US-TEN-TVA':'Tennessee Valley Authority','US-TEX-ERCO':'ERCOT, Texas','US-CENT-SWPP':'Southwest Power Pool','US-SW-EPE':'El Paso Electric','CA-AB':'Alberta',GB:'Great Britain','US-NW-WACM':'Western Area Power, Colorado-Missouri','US-NW-PACE':'PacifiCorp East',IE:'Ireland',AE:'United Arab Emirates'};
+const TK=['rc','sc','cc','fc','mix'],TL={rc:'Gas engines',sc:'Simple-cycle',cc:'Combined cycle',fc:'Fuel cells',mix:'Mixed'},n2=x=>x.toFixed(2);
+const TD=Object.fromEntries(TK.map(k=>[k,k==='mix'?n2(D.ci.cc)+' to '+n2(D.ci.rc):n2(D.ci[k])]));
+const CO={amazon:'Amazon',microsoft:'Microsoft',google:'Google'};
+const day=s=>new Date(s+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const TECH={simple_cycle_gt:'Gas turbines',recip_engine:'Gas engines',combined_cycle:'Combined-cycle turbines',fuel_cell:'Gas fuel cells',mixed_gt_recip:'Gas turbines and engines',mixed_fc_gt:'Fuel cells and turbines',mixed_gt_cc:'Simple- and combined-cycle turbines',unknown:'Technology not disclosed'};
+const ROLE={operator:'Operator',tenant:'Tenant',end_user:'User',developer:'Developer',power_provider:'Power supplier',financier:'Financier'};
+const GRID={off_grid:'No grid connection',behind_meter_grid_tied:'On site, with a grid connection too',dedicated_grid_connected:'Built for this data center but connected to the public grid, on the utility’s side of the meter',unknown:'Grid connection unclear'};
+const ST={announced:'Announced',applied:'Permit filed',committed:'Committed',permitted:'Permitted',construction:'Under construction',operating:'Operating',stalled:'Stalled',cancelled:'Cancelled',retired:'Retired'};
+const PST={applied:'filed',draft_issued:'draft',final_issued:'final',withdrawn:'withdrawn',void:'void'};
+const WHY={stalled:'stalled',cancelled:'cancelled',retired:'retired',grid:'front of the meter',unclear:'role unclear',fuel:'fuel not disclosed'};
+const RG={ON:'Ontario',AB:'Alberta'};
+const USER=['operator','tenant','end_user'],all=[...D.sites,...D.leads],by=Object.fromEntries(all.map(s=>[s.id,s]));
+for(const s of all){s.mw=(s.gens||[]).reduce((t,g)=>t+(g.phase&&g.mw||0),0);s.gap=(s.gens||[]).some(g=>g.phase&&!g.mw&&!g.inc);const c=(s.gens||[]).filter(g=>g.phase),w={};for(const g of c)w[g.k]=(w[g.k]||0)+(g.mw||.1);s.k=Object.keys(w).sort((a,b)=>w[b]-w[a])[0]}
+const fmt=m=>m>=1000?(m/1000).toFixed(1).replace(/\.0$/,'')+' GW':Math.round(m)+' MW';
+const cap=s=>s.mw?fmt(s.mw)+(s.gap?'+':''):'size unknown';
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const names=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const linkOf=(s,c)=>(s.links||[]).filter(l=>l.co===c&&USER.includes(l.role));
+function tally(list){const z=()=>Object.fromEntries([...PH,...TK].map(k=>[k,0])),t={mw:z(),n:z(),gap:{},total:0};
+ for(const s of list){t.n[s.phase]++;t.n[s.k]++;for(const g of s.gens)if(g.phase)for(const k of [g.phase,g.k]){if(g.mw)t.mw[k]+=g.mw;else if(!g.inc||k===g.phase)t.gap[k]=1}}
+ t.total=PH.reduce((a,p)=>a+t.mw[p],0);t.sites=list.length;return t}
+const X={};
+for(const [c,label] of COS){const mine=D.sites.filter(s=>linkOf(s,c).length),sure=mine.filter(s=>linkOf(s,c).some(l=>l.conf==='confirmed'));
+ const counted=sure.filter(s=>s.phase!=='off');X[c]={label,counted,off:sure.filter(s=>s.phase==='off'),rep:mine.filter(s=>!sure.includes(s)),...tally(counted)}}
+let mode='mw',view='phase',hi=null,co=null,open=null,qy=null,V={k:1,x:0,y:0};
+
+// One color per phase or technology, the same in the legend, bars and markers
+const keys=()=>view==='phase'?PH:TK,name=k=>PL[k]||TL[k],keyOf=s=>s.phase==='off'?OUT.find(o=>s.gens.some(g=>og(g)===o)):s.phase==='lead'||view==='phase'?s.phase:s.k;
+function glyph(p,r,light){
+ if(p==='lead')return `<circle class="g" r="${r}" fill="#FFFFFF" stroke="#4F747D" stroke-width="1.5" stroke-dasharray="2.4 2"/>`;
+ if(p==='gone')return `<path class="g" d="M${-r} ${-r}L${r} ${r}M${r} ${-r}L${-r} ${r}" stroke="#4F747D" stroke-width="2" stroke-linecap="round"/>`;
+ if(p==='grid')return `<circle class="g" r="7.2" fill="#E6ECED" stroke="#819CA2"/><path d="M-2.8 4.6L-.7 -4.8H.7L2.8 4.6M-3.6 -2.1H3.6M-2.7 .9H2.7" fill="none" stroke="#4F747D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(light)return `<circle r="${r}" fill="#FFFFFF"/><circle class="g" r="${r}" fill="var(--${p})" fill-opacity=".32" stroke="var(--${p})" stroke-width="1.6"/>`;
+ return `<circle class="g" r="${r}" fill="var(--${p})" stroke="${p==='permitted'?'#BA763F':p==='proposed'?'#819CA2':'#FFFFFF'}" stroke-width="1.3"/>`}
+const ico=p=>`<svg class="ico" width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true">${glyph(p,p==='gone'?4:p==='lead'?5:6.5)}</svg>`;
+const NCD={operating:'Units are running.',building:'The plant is being built.',permitted:'Approved or with equipment ordered, not being built yet.',proposed:'Announced, or a permit application is filed.',lead:'Gas planned for a data center where no AI company is confirmed yet. '+D.leads.length+' projects.',gone:'Paused with no restart date, or dropped.',grid:'Built to supply one data center, but through the public grid. Other grid power plants aren’t shown.'};
+const outMw=(a,o)=>{const g=a.flatMap(s=>s.gens.filter(g=>og(g)===o)),m=g.reduce((t,g)=>t+(g.mw||0),0);return g.length?(m?fmt(m)+(g.some(g=>!g.mw)?'+':''):'size unknown'):''};
+$('outl').innerHTML=[['grid','Front-of-the-meter plants'],['gone','Stalled or cancelled projects'],['','Diesel emergency generators']].map(([k,l])=>`<li>${k?ico(k):'<span></span>'}<span>${l}</span></li>`).join('');
+const at=x=>100*x/.8,US=.43,AVG=.64;
+const T=(s,tip)=>`<button type="button" class="t" data-t="${esc(tip)}">${s}</button>`,I=tip=>`<button type="button" class="t i" aria-label="More information" data-t="${esc(tip)}">i</button>`;
+const refbar=(k,a,b)=>`<span class="ref" aria-hidden="true">${a?`<i style="left:0;width:${at(a)}%;background:var(--${k});opacity:.45"></i><i style="left:${at(a)}%;width:${at(b)-at(a)}%;background:var(--${k})"></i>`:`<i style="left:0;width:${at(b)}%;background:var(--${k})"></i>`}<b style="left:${at(US)}%"></b></span>`;
+const ALL=D.sites.filter(s=>s.phase!=='off');
+function legend(){const tech=view==='tech',T0=co?X[co]:tally(ALL),mine=co?[...X[co].counted,...X[co].off]:D.sites,off=qy?' disabled':'';
+ const why=co&&(k=>`${k===X[co].sites?(k===1?'Its site is':'All '+k+' sites are'):k+' of '+X[co].sites+' sites '+(k===1?'is':'are')} far enough along: permitted, ordered or later, or off-grid with the data center already under construction.`)(X[co].counted.filter(s=>s.committed).length);
+ $('sh').innerHTML=(co?`<b>${X[co].label}: ${plural(X[co].sites,'site')}</b>, ${X[co].n.operating||'none'} operating <span class="pill">${T('CAIEC assumes gas power',why)}</span> <button class="all" id="all">Show all companies</button>`:`<b>${ALL.length} sites</b> with on-site gas, <b>${T0.n.operating} operating</b> today `)+(co?'':I('Each site is counted once here, even when two companies use it. A plus sign means at least one plant has no published size.'));
+ $('kb').innerHTML=keys().filter(p=>T0.mw[p]).map(p=>`<i class="${hi&&hi!==p?'dim':''}" style="--c:var(--${p});flex:${T0.mw[p]} 0 0"></i>`).join('');
+ $('k1').innerHTML=keys().map(p=>`<button class="k" data-k="${p}" aria-pressed="${hi===p}"${off}><strong>${T0.mw[p]?fmt(T0.mw[p])+(T0.gap[p]?'+':''):T0.gap[p]?'Unknown':'None'}</strong><span class="n">${ico(p)}${name(p)}</span>${tech?`<span class="c">${TD[p]} kgCO₂e/kWh</span>`:''}</button>`).join('');
+ $('k2').innerHTML=(co?OUT.filter(o=>outMw(mine,o)):['lead',...OUT]).map(p=>`<button class="k" data-k="${p}" aria-pressed="${hi===p}"${off}>${ico(p)}${PL[p]}<em>${p==='lead'?D.leads.length:outMw(mine,p)}</em></button>`).join('')||'<span style="padding:5px 0">None</span>';
+ $('v-phase').setAttribute('aria-pressed',!tech);$('v-tech').setAttribute('aria-pressed',tech)}
+$('ncd').innerHTML=[...PH,'lead',...OUT].map(p=>`<div><dt>${ico(p)}${PL[p]}</dt><dd>${NCD[p]}</dd></div>`).join('');
+$('ncb').onclick=()=>{const o=$('ncd').hidden;$('ncd').hidden=!o;$('ncb').setAttribute('aria-expanded',o)};
+$('sh').addEventListener('click',e=>{if(e.target.id==='all'){co=null;close();draw()}});
+for(const id of ['k1','k2'])$(id).onclick=e=>{const b=e.target.closest('.k');if(!b)return;const k=b.dataset.k;hi=hi===k?null:k;close();legend();place();$(id).querySelector(`[data-k=${k}]`).focus({preventScroll:true})};
+for(const v of ['phase','tech'])$('v-'+v).onclick=()=>{view=v;hi=null;close();legend();draw()};
+$('upd').textContent=day(D.updated);$('upd').dateTime=D.updated;
+
+// Cloud regions on the same grid, from the CAIEC lookup
+const runs=s=>s.gens.some(g=>g.phase&&g.status==='operating'),sure=(s,h)=>linkOf(s,h).some(l=>l.conf==='confirmed');
+const cause=r=>D.sites.filter(s=>s.zone===r.zone&&runs(s)&&sure(s,r.host));
+const FX={gas:'On-site gas factor',grid:'Regional grid factor',wait:'Not confirmed yet'};
+const short=m=>m.replace('Google Cloud ','Google ');
+const groups=(R,M)=>[['gas',R.filter(r=>r.gas).map(r=>`${r.name} (${r.loc})`)],['grid',R.filter(r=>!r.gas).map(r=>`${r.name} (${r.loc})`)],['wait',M]].filter(g=>g[1].length).map(([k,a])=>`<div class="grp"><span class="fx ${k}">${FX[k]}</span><span>${a.map(m=>`<span>${esc(short(m)).replace(' (',' <span class="sm">(')}</span></span>`).join(', ')}</span></div>`).join('');
+const ATT='AI companies rarely say which data center handled a request. Usage goes to a region only when the cloud platform confirms it ran there. All other usage falls under the company-wide rule, which assumes gas power for every company shown here.';
+{const Z={};for(const s of D.sites)if(s.phase!=='off')Z[s.zone]=(Z[s.zone]||0)+1;
+ $('reg').innerHTML=Object.keys(Z).map(z=>[z,D.regions.filter(r=>r.zone===z),D.more[z]||[]]).filter(x=>x[1].length||x[2].length).sort((a,b)=>Z[b[0]]-Z[a[0]]).map(([z,R,M])=>`<li><div><b>${ZN[z]||esc(z)}</b><span class="sm">${plural(Z[z],'gas site')}</span></div><div>${groups(R,M)}</div></li>`).join('')}
+function regs(s){if(s.phase==='off'||!s.zone)return'';
+ const R=D.regions.filter(r=>r.zone===s.zone),M=D.more[s.zone]||[],h=`<section><span class="lab">Cloud regions on this grid</span><p class="sm">${ZN[s.zone]||esc(s.zone)}</p>`;
+ if(!R.length&&!M.length)return h+`<p class="sm">No AWS, Azure or Google Cloud region. <b>AI workloads can still run at this site</b>, under the ${T('company-wide rule',ATT)}.</p></section>`;
+ const mine=R.filter(r=>sure(s,r.host)&&s.gens.some(g=>g.phase)),host=mine.length?CO[mine[0].host]:'',wait=mine.filter(r=>!r.gas),nm=a=>names(a.map(r=>esc(r.name)));
+ const why=!R.length?'':!mine.length?'This site doesn’t change these factors.':runs(s)?`<b>${host}’s gas plant is running here</b>, so ${nm(mine)} ${mine.length>1?'get':'gets'} the gas factor.`:wait.length?`<b>When this plant starts running</b>, ${nm(wait)} will get the gas factor.`:`${host} already has gas running on this grid at ${names(cause(mine[0]).map(c=>esc(c.name)))}.`;
+ return h+groups(R,M)+`<p class="sm">${why}${M.length?`${why?' ':''}AI workloads may already run in the unconfirmed regions. ${T('Why they aren’t attributed',ATT)}`:''}</p></section>`}
+
+// Company bars
+function bars(){if(qy)$('sz').textContent='';const v=c=>mode==='mw'?X[c].mw:X[c].n,tot=c=>keys().reduce((t,p)=>t+v(c)[p],0),max=Math.max(...COS.map(([c])=>tot(c)));
+ $('cos').innerHTML=COS.map(([c,l])=>[c,l,tot(c)]).sort((a,b)=>b[2]-a[2]).map(([c,l,t])=>{const gap=mode==='mw'&&Object.keys(X[c].gap).length;
+ return `<button class="co" id="co-${c}" data-c="${c}" aria-pressed="${co===c}"><span><span>${l}${WAS[c]||''}</span><em>${mode==='mw'?fmt(t)+(gap?'+':''):plural(t,'site')}</em></span><span class="bar" aria-hidden="true">${keys().filter(p=>v(c)[p]).map(p=>`<i class="${p}" style="width:${100*v(c)[p]/max}%"></i>`).join('')}</span></button>`}).join('');if(!qy)$('sz').textContent=[mode==='mw'&&'Marker size shows capacity.',view==='tech'&&'Light markers: not started.'].filter(Boolean).join(' ')}
+$('cos').onclick=e=>{const b=e.target.closest('.co');if(!b)return;co=co===b.dataset.c?null:b.dataset.c;close();draw();$('co-'+b.dataset.c).focus({preventScroll:true})};
+for(const [id,m] of [['m-mw','mw'],['m-n','n']])$(id).onclick=()=>{mode=m;$('m-mw').setAttribute('aria-pressed',m==='mw');$('m-n').setAttribute('aria-pressed',m==='n');bars();place()};
+
+// Map
+const map=$('map'),box=$('box'),NS='http://www.w3.org/2000/svg';
+map.innerHTML=`<g id="land"><path d="${D.nb}" fill="#F5F1E9" stroke="#F1E4D9"/><path d="${D.nation}" fill="var(--land)" stroke="#DDB89F"/><path d="${D.mesh}" fill="none" stroke="#FFFFFF"/></g><g id="mks"></g><g id="ins"><rect width="${D.inset.w}" height="${D.inset.h}" rx="7" fill="#FFFFFF" stroke="#DDB89F"/><path d="${D.inset.d}" fill="var(--land)" stroke="#DDB89F"/><text x="7" y="12">Ireland and UK</text></g><g id="imk"></g>`;
+const pts=all.filter(s=>s.xy||s.ixy);
+const mkOf=a=>a.map(s=>`<g class="mk" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.place)}, ${PL[s.phase]}"></g>`).join('');$('mks').innerHTML=mkOf(pts.filter(s=>s.xy));$('imk').innerHTML=mkOf(pts.filter(s=>s.ixy));
+const els=Object.fromEntries([...document.querySelectorAll('.mk')].map(e=>[e.dataset.id,e]));
+const rad=s=>s.phase==='lead'?4.5:s.phase==='off'?(keyOf(s)==='gone'?4.5:7):mode==='n'?7:Math.max(5.5,Math.min(18,Math.sqrt(s.mw)*.2));
+let fit={s:1,x:0,y:0},pos={};
+function size(){const w=box.clientWidth,h=box.clientHeight,s=Math.min(w/D.W,h/D.H);fit={s,x:(w-D.W*s)/2,y:(h-D.H*s)/2,w,h};map.setAttribute('viewBox',`0 0 ${w} ${h}`)}
+const scr=([x,y])=>[(x*fit.s+fit.x)*V.k+V.x,(y*fit.s+fit.y)*V.k+V.y],ins=()=>{const s=(fit.w<560?84:148)/D.inset.w;return{s,x:fit.w-12-D.inset.w*s,y:fit.h-12-D.inset.h*s}},at0=s=>{if(s.xy)return scr(s.xy);const i=ins();return[i.x+s.ixy[0]*i.s,i.y+s.ixy[1]*i.s]};
+function shown(s){return qy?qy.sites.includes(s)||qy.unk.includes(s):(!co||linkOf(s,co).length>0)&&(!hi||hi===s.phase||(s.gens||[]).some(g=>g.phase?g.phase===hi||g.k===hi:og(g)===hi))}
+function place(){const m=.25;V.x=Math.min(fit.w*m,Math.max(fit.w*(1-m)-fit.w*V.k,V.x));V.y=Math.min(fit.h*m,Math.max(fit.h*(1-m)-fit.h*V.k,V.y));
+ $('land').setAttribute('transform',`translate(${V.x+fit.x*V.k} ${V.y+fit.y*V.k}) scale(${V.k*fit.s})`);{const i=ins();$('ins').setAttribute('transform',`translate(${i.x} ${i.y}) scale(${i.s})`)}
+ // nudge overlapping markers apart, bigger ones move less
+ const a=pts.map(s=>{const [x,y]=at0(s);return{s,x,y,ax:x,ay:y,r:rad(s),on:shown(s)}});
+ for(let n=0;n<70;n++){for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){const p=a[i],q=a[j];if(p.on!==q.on||!p.s.xy!==!q.s.xy)continue;let dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy),need=p.r+q.r+1.5;if(d>=need)continue;if(d<.01){dx=Math.cos(i*2.4);dy=Math.sin(i*2.4);d=1}
+  const push=(need-d)/2*.8,wp=q.r/(p.r+q.r)*2,wq=2-wp;p.x-=dx/d*push*wp;p.y-=dy/d*push*wp;q.x+=dx/d*push*wq;q.y+=dy/d*push*wq}
+  for(const p of a){p.x+=(p.ax-p.x)*.03;p.y+=(p.ay-p.y)*.03}}
+ for(const p of a){const e=els[p.s.id];pos[p.s.id]=p;e.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);e.innerHTML=`<circle r="${Math.max(11,p.r+3)}" fill="transparent"/><circle class="halo" r="${p.r+4}"/>${co&&X[co].rep.includes(p.s)?`<circle class="rep" r="${p.r+3.5}"/>`:''}${glyph(keyOf(p.s),p.r,view==='tech'&&(p.s.phase==='permitted'||p.s.phase==='proposed'))}`;e.classList.toggle('dim',!p.on);e.setAttribute('tabindex',p.on?0:-1);e.classList.toggle('on',open===p.s.id)}
+ // small markers on top
+ const g=$('mks');if(!g.dataset.sorted||g.dataset.sorted!==mode){[...a].sort((p,q)=>q.r-p.r).forEach(p=>els[p.s.id].parentNode.appendChild(els[p.s.id]));g.dataset.sorted=mode}
+ if(open)anchor()}
+function zoom(f,cx=fit.w/2,cy=fit.h/2){const k=Math.min(14,Math.max(1,V.k*f));V.x=cx-(cx-V.x)*k/V.k;V.y=cy-(cy-V.y)*k/V.k;V.k=k;if(k===1)V.x=V.y=0;place()}
+$('z-in').onclick=()=>zoom(1.8);$('z-out').onclick=()=>zoom(1/1.8);$('z-0').onclick=()=>{V={k:1,x:0,y:0};place()};
+map.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=map.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+map.ondblclick=e=>{const r=map.getBoundingClientRect();zoom(2,e.clientX-r.left,e.clientY-r.top)};
+const P=new Map();let moved=0,pinch=0;
+map.onpointerdown=e=>{P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;pinch=0};
+addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];if(P.size===2){P.set(e.pointerId,n);const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=map.getBoundingClientRect();if(pinch)zoom(d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d;moved=9;return}
+ moved+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1]);if(moved>4){map.classList.add('drag');V.x+=n[0]-o[0];V.y+=n[1]-o[1];place()}P.set(e.pointerId,n)});
+for(const t of ['pointerup','pointercancel'])addEventListener(t,e=>{P.delete(e.pointerId);map.classList.remove('drag')});
+map.onclick=e=>{if(moved>4)return;const m=e.target.closest('.mk');m&&!m.classList.contains('dim')?show(m.dataset.id):close()};
+map.onkeydown=e=>{const m=e.target.closest('.mk');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(m.dataset.id,true)}};
+const tip=$('tip'),hov=e=>{const m=e.target.closest?.('.mk');if(!m||m.classList.contains('dim')||m.dataset.id===open){tip.style.opacity=0;return}const p=pos[m.dataset.id];tip.textContent=p.s.name;const half=tip.offsetWidth/2+6;tip.style.left=Math.min(fit.w-half,Math.max(half,p.x))+'px';tip.style.top=Math.max(30,p.y-p.r-7)+'px';tip.style.opacity=1};
+map.addEventListener('pointerover',hov);map.addEventListener('focusin',hov);map.addEventListener('pointerleave',()=>tip.style.opacity=0);
+
+// Detail window
+const pop=$('pop');
+function ci(g){if(!g.phase)return'';const [a,b]=g.k==='mix'?(g.tech==='mixed_gt_recip'?[D.ci.sc,D.ci.rc]:[D.ci.cc,D.ci.sc]):[0,D.ci[g.k]],x=v=>(v/US).toFixed(1);
+ return `<div class="ci">${refbar(g.k,a,b)}<div class="tx"><span>${a?n2(a)+'–':''}${n2(b)} kgCO₂e/kWh</span><span>${a&&x(a)!==x(b)?x(a)+'–':''}${x(b)}× the ${T('US grid','The dark line marks the average US grid, '+US+' kgCO₂e/kWh. The bar is this technology’s factor. CAIEC applies one average for on-site gas, '+AVG+', at every site.')}</span></div></div>`}
+// A temporary plant that grew and shrank: units on site over time, planned part hatched
+const peak=s=>{const f=(s.gens||[]).flatMap(g=>g.fleet||[]);return f.length?f.reduce((a,b)=>b[1]>a[1]?b:a):null},mon=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}),mos=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',year:'numeric'});
+function fleet(g){const F=g.fleet;if(!F)return'';const W=292,H=74,t0=+new Date(F[0][0]),t1=+new Date(F.at(-1)[0]),k=F.reduce((a,b)=>b[1]>a[1]?b:a),x=d=>+((+new Date(d)-t0)/(t1-t0)*W).toFixed(1),y=n=>+(16+(1-n/k[1])*H).toFixed(1),b=16+H,i=F.findIndex(p=>p[3]==='expected'),past=F.slice(0,i),next=F.slice(i-1),now=F[i],last=past.at(-1),pt=a=>a.map(p=>x(p[0])+' '+y(p[1])).join(' L'),area=a=>`M${x(a[0][0])} ${b} L${pt(a)} L${x(a.at(-1)[0])} ${b}Z`;
+ return `<div class="fleet"><span class="lab">Temporary turbines on site</span><svg viewBox="0 0 ${W} ${b+16}" role="img" aria-label="${F.map(p=>mon(p[0])+': '+p[1]+(p[3]==='expected'?' expected':'')).join(', ')}"><defs><pattern id="hx" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F5E7D2"/><rect width="2" height="5" fill="#B8663B" opacity=".55"/></pattern></defs><path d="${area(past)}" fill="var(--operating)"/><path d="${area(next)}" fill="url(#hx)"/><path d="M0 ${b}H${W}" stroke="var(--faint)"/><text x="${x(k[0])}" y="${y(k[1])-5}" text-anchor="middle">${k[1]}</text><text x="${x(last[0])+5}" y="${y(last[1])+3}">${last[1]}</text><text x="${x(now[0])+5}" y="${y(now[1])-3}">${now[1]} expected</text><text x="0" y="${y(F[0][1])-5}">${F[0][1]}</text><text class="ax" x="0" y="${b+13}">${mos(F[0][0])}</text><text class="ax" x="${x(k[0])}" y="${b+13}" text-anchor="middle">${mos(k[0])}</text><text class="ax" x="${W}" y="${b+13}" text-anchor="end">${mos(F.at(-1)[0])}</text></svg><p class="sm">${esc(g.cap)}</p></div>`}
+const askBtn=s=>{const c=!qy&&COS.map(c=>c[0]).filter(c=>X[c].counted.includes(s));if(!c||!c.length)return'';const k=c.includes(co)?co:c[0];return `<button type="button" class="ask" data-c="${k}">Could my ${X[k].label} query run here?</button>`};
+function body(s){const where=`${esc(s.place)}${s.region&&!/, [A-Z]{2}$/.test(s.place)?', '+esc(RG[s.region]||s.region):''}`;
+ const head=`<button class="x" id="px" aria-label="Close">×</button><div><h2 id="pt">${esc(s.name)}</h2><p class="where">${where}${s.approx&&(s.xy||s.ixy)?' (marker is approximate)':''}</p></div>`;
+ const src=`<section><span class="lab">Sources</span><div class="srcs">${s.sources.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>${s.checked?`<p class="sm">Last checked ${day(s.checked)}</p>`:''}</section>`;
+ if(s.phase==='lead')return head+`<div class="tags"><span class="tag">${ico('lead')}Unconfirmed</span></div><section><span class="lab">What is known</span><p>${esc(s.known)}</p></section><section><span class="lab">Still missing</span><p>${esc(s.missing)}</p></section>`+src;
+ const reasons=[...new Set(s.gens.map(g=>g.out).filter(Boolean))].map(r=>WHY[r]);
+ return head+`<div class="tags"><span class="tag">${ico(s.phase==='off'?keyOf(s):s.phase)}${s.phase==='off'?'Not counted: '+names(reasons):PL[s.phase]}</span>${s.mw?`<span class="tag" style="padding-left:10px">${cap(s)}${new Set(s.gens.map(g=>g.phase).filter(Boolean)).size>1?" across phases":""}</span>`:''}${peak(s)?`<span class="tag" style="padding-left:10px">Gas peaked at ${fmt(peak(s)[2])}, ${mon(peak(s)[0])}</span>`:''}</div>
+ <section><span class="lab">Gas plant</span>${s.gens.map(g=>`<div class="gen"><div class="kv"><b>${esc(g.name)}</b><span>${g.mw?fmt(g.mw):g.inc?'in total below':'size unknown'}</span></div><span class="sm">${[ST[g.status],(x=>x[0].toLowerCase()+x.slice(1))(TECH[g.tech]||esc(g.tech)),g.online&&'expected '+esc(g.online)].filter(Boolean).join(', ')}${g.out&&!['stalled','cancelled','retired'].includes(g.out)?`. <b>Not counted: ${WHY[g.out]}</b>`:''}</span>${g.role==='backup'?'<span class="sm">Described by the operator as backup.</span>':''}${fleet(g)}${ci(g)}<details${g.out?' open':''}><summary>Grid, permit and notes</summary><p>${GRID[g.grid]}.${g.permit?` Air permit ${esc(g.permit)}, ${PST[g.pstatus]} ${esc(g.pdate)}.`:''}</p>${g.notes?`<p>${esc(g.notes)}</p>`:''}</details></div>`).join('')}</section>
+ <section><span class="lab">Companies</span><div class="party">${s.links.map(l=>`<span><b>${esc(l.party)}</b> <span class="sm">${ROLE[l.role].toLowerCase()}${l.conf==='confirmed'?'':', '+l.conf+' only'}</span></span>`).join('')}</div>${askBtn(s)}</section>${regs(s)}`+src}
+function anchor(){const p=pos[open];if(!p||box.clientWidth<700&&innerWidth<=860){return}
+ const w=pop.offsetWidth,h=pop.offsetHeight,right=p.x+p.r+14+w<fit.w-12;let x=right?p.x+p.r+14:p.x-p.r-14-w;if(x<12)x=Math.min(fit.w-w-12,Math.max(12,x));
+ pop.style.left=x+'px';pop.style.top=Math.max(12,Math.min(fit.h-h-12,p.y-h/3))+'px'}
+let from=null;
+function show(id,kb){const s=by[id];from=document.activeElement;open=id;tip.style.opacity=0;pop.innerHTML=body(s);pop.hidden=false;pop.scrollTop=0;$('px').onclick=()=>{close();from?.focus?.({preventScroll:true})};
+ if(s.xy){const [x,y]=scr(s.xy);if(x<20||y<20||x>fit.w-20||y>fit.h-20){V.x+=fit.w/3-x;V.y+=fit.h/2-y}place()}else if(s.ixy)place();else{place();pop.style.left=Math.max(12,fit.w-pop.offsetWidth-60)+'px';pop.style.top='12px'}
+ if(kb)$('px').focus({preventScroll:true})}
+function close(){if(!open)return;open=null;pop.hidden=true;place()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open){close();from?.focus?.({preventScroll:true})}});
+
+// Summary under the map
+const part=(s,p)=>{const g=s.gens.filter(g=>p==='gone'?og(g)===p:g.phase===p),m=g.reduce((t,g)=>t+(g.mw||0),0);return m?fmt(m)+(g.some(g=>!g.mw)?'+':''):'size unknown'};
+const row=(s,p)=>`<li><button class="row" data-id="${s.id}">${ico(p==='gone'?p:keyOf(s))}<span>${esc(s.name)}${p==='gone'&&s.phase!=='off'?' <span class="sm">earlier plan</span>':''}${p==='operating'&&peak(s)?` <span class="sm">down from ${fmt(peak(s)[2])} in ${mon(peak(s)[0])}</span>`:''}</span><em>${p==='gone'||PH.includes(p)?part(s,p):s.phase==='lead'||s.phase==='off'?'':cap(s)}</em></button></li>`;
+const goneMw=s=>s.gens.reduce((t,g)=>t+(og(g)==='gone'&&g.mw||0),0);
+const list=(t,a,p)=>a.length?`<div><span class="lab">${t}</span><ul>${a.map(s=>row(s,p)).join('')}</ul></div>`:'';
+const pct=(t,p)=>{const v=100*t.mw[p]/t.total;return v<1?'<1%':Math.round(v)+'%'};
+const figs=t=>`<div class="bar" aria-hidden="true">${keys().filter(p=>t.mw[p]).map(p=>`<i class="${p}" style="width:${100*t.mw[p]/t.total}%"></i>`).join('')}</div><div class="figs">${keys().map(p=>`<div><strong>${t.mw[p]?fmt(t.mw[p]):t.gap[p]?'Unknown':'None'}${t.mw[p]&&t.gap[p]?'+':''}</strong><span>${ico(p)}${name(p)}${t.mw[p]?`<em>${pct(t,p)}</em>`:''}</span></div>`).join('')}</div>`;
+const outs=a=>{const h=OUT.map(o=>{const g=a.flatMap(s=>s.gens.filter(g=>og(g)===o)),m=g.reduce((t,g)=>t+(g.mw||0),0);return g.length?`<span>${ico(o)}${PL[o]} <b>${m?fmt(m)+(g.some(g=>!g.mw)?'+':''):'size unknown'}</b></span>`:''}).join('');return h?`<div class="outs"><span>Not in the total:</span>${h}</div>`:''};
+const rank=a=>[...a].sort((p,q)=>PH.indexOf(p.phase)-PH.indexOf(q.phase)||q.mw-p.mw);
+let seen=false;
+function sum(){const S=$('sum');S.classList.toggle('open',!!(qy||co));if(qy){S.innerHTML=qsum();return}
+ if(!co){const by=p=>rank(ALL.filter(s=>s.phase===p));
+  S.innerHTML=`<details id="every"${seen?' open':''}><summary><i></i><b>See every site</b></summary><div class="in lists">${PH.map(p=>list(PL[p],by(p),p)).join('')}${list('Unconfirmed',D.leads)}${list('Stalled or cancelled',D.sites.filter(s=>s.gens.some(g=>og(g)==='gone')).sort((a,b)=>goneMw(b)-goneMw(a)),'gone')}${list('Front of the meter',D.sites.filter(s=>s.gens.some(g=>og(g)==='grid')))}</div></details>`;$('every').ontoggle=e=>seen=e.target.open;return}
+ const x=X[co],sh={},notes=[];for(const s of x.counted)for(const [c,l] of COS)if(c!==co&&X[c].counted.includes(s))(sh[l]??=[]).push(s.name);
+ for(const l in sh)notes.push(`${names(sh[l])} ${sh[l].length>1?'are':'is'} also in ${l}'s total.`);
+ S.innerHTML=`<div class="lists">${list('Confirmed',rank(x.counted))}${list('Reported, left out of the total',x.rep)}${list('Not counted',x.off)}</div>${notes.length?`<p class="note">${esc(notes.join(' '))}</p>`:''}`}
+$('sum').onclick=e=>{const b=e.target.closest('.row');if(!b)return;show(b.dataset.id);const r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+$('cmp').innerHTML=[['US grid average','faint',US],['On-site gas, '+T('CAIEC average','Weighted by the equipment ordered for US AI data centers. CAIEC applies it at every site.'),'ocean',AVG,1],['Fuel cells','fc',D.ci.fc],['Combined cycle','cc',D.ci.cc],['Simple-cycle turbines','sc',D.ci.sc],['Gas engines','rc',D.ci.rc]].map(([l,k,v,a])=>`<div${a?' class="av"':''}><span>${l}</span>${refbar(k,0,v)}<span>${n2(v)}</span></div>`).join('');
+// Hover, focus or tap a dotted term
+{const h=$('hint');let on=null;const off=()=>{on?.removeAttribute('aria-describedby');on=null;h.hidden=true},up=e=>{if(on===e)return;off();on=e;h.textContent=e.dataset.t;h.hidden=false;e.setAttribute('aria-describedby','hint');const r=e.getClientRects()[0],w=h.offsetWidth,y=r.top-h.offsetHeight-8;h.style.left=Math.max(12,Math.min(document.documentElement.clientWidth-w-12,r.left+r.width/2-w/2))+'px';h.style.top=(y<8?r.bottom+8:y)+'px'},f=e=>e.target.closest?.('.t');
+ addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const b=f(e);b?up(b):on&&on!==document.activeElement&&off()});addEventListener('focusin',e=>{const b=f(e);b?up(b):off()});addEventListener('click',e=>{const b=f(e);b?up(b):off()});addEventListener('scroll',off,true);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&on){off();e.stopImmediatePropagation()}},true)}
+// Trend: the last snapshot of each month, and what moved since the one before the latest
+{const H=D.hist,ds=Object.keys(H).sort(),mo=[...new Map(ds.map(d=>[d.slice(0,7),d])).values()];
+ if(ds.length>1){$('trend').hidden=false;const sumOf=d=>{const m={};for(const [,o,w] of Object.values(H[d]))m[o]=(m[o]||0)+w;return m},M=(mo.length>1?mo:ds).map(d=>[d,sumOf(d)]),tot=m=>PH.reduce((t,p)=>t+(m[p]||0),0),mx=Math.max(...M.map(x=>tot(x[1]))),gx=Math.max(...M.map(x=>x[1].gone||0)),lab=d=>new Date(d+'T12:00').toLocaleDateString('en-US',mo.length>1?{month:'short',year:'2-digit'}:{month:'short',day:'numeric'});
+ $('tt').textContent='Capacity by phase, stalled or cancelled below the line';
+ $('tc').innerHTML=M.map(([d,m])=>`<div><b>${fmt(tot(m))}</b><div class="up">${[...PH].reverse().filter(p=>m[p]).map(p=>`<i class="${p}" style="height:${165*m[p]/mx}px" title="${PL[p]}: ${fmt(m[p])}"></i>`).join('')}</div><div class="ax"></div><div class="dn" style="height:${165*gx/mx+24}px"><i style="height:${165*(m.gone||0)/mx}px" title="${PL.gone}: ${fmt(m.gone||0)}"></i>${fmt(m.gone||0)}</div><span>${lab(d)}</span></div>`).join('');
+ const a=H[ds.at(-2)],b=H[ds.at(-1)],L=[];for(const g in b){const o=a[g],n=b[g],nm=esc(by[n[0]]?.name||n[0]);if(!o)L.push([n[1],`<b>${nm}</b> added to the register`]);else if(o[1]!==n[1])L.push([n[1],`<b>${nm}</b> moved from ${PL[o[1]].toLowerCase()} to ${PL[n[1]].toLowerCase()}`]);else if(o[2]!==n[2])L.push([n[1],`<b>${nm}</b> resized from ${o[2]?fmt(o[2]):'unknown'} to ${n[2]?fmt(n[2]):'unknown'}`])}
+ $('tn').textContent='Since '+day(ds.at(-2));$('tl').innerHTML=L.slice(0,8).map(([k,s])=>`<li>${ico(k)}<span>${s}</span></li>`).join('')||'<li>No changes.</li>'}}
+// Query check. Setups follow data/regions/inference-scope.csv, factors follow CAIEC 6.4 and 6.5
+const UNK=D.sites.filter(s=>runs(s)&&!s.links.some(l=>l.co&&USER.includes(l.role)));
+const GEO={us:'the US',eu:'Europe',apac:'Asia Pacific'},inGeo=(s,g)=>g==='us'?s.country==='US':g==='eu'?s.country==='IE':false;
+const S_BED=[['In-region (no prefix in the model ID)','region'],['US profile (us.)','us'],['EU profile (eu.)','eu'],['Asia Pacific, Japan or Australia profile','apac'],['Global profile (global.)','global']];
+const S_AZ=[['Standard or Regional Provisioned','region'],['Data Zone, US','us'],['Data Zone, EU','eu'],['Data Zone, Asia Pacific','apac'],['Global','global']];
+const S_VX=[['Global endpoint','global'],['US multi-region','us'],['EU multi-region','eu'],['Regional endpoint in the US','us',1],['Regional endpoint in Europe','eu',1]];
+const app=(l)=>[l,null,null],BED=['Amazon Bedrock','amazon',S_BED],VX=['Google Vertex AI','google',S_VX];
+const PLAT={
+ openai:[['OpenAI API','openai',[['Default (api.openai.com)','global'],['US regional domain','us'],['EU regional domain','eu'],['Canada, UK, Singapore or South Korea domain','global',2]]],['Azure OpenAI','microsoft',S_AZ],BED,app('ChatGPT, Codex or another tool')],
+ anthropic:[['Claude API or Claude Platform on AWS','anthropic',[['Default (inference_geo “global”)','global'],['inference_geo “us”','us']]],BED,VX,['Microsoft Foundry','microsoft',[['Hosted on Azure, Global','global'],['Hosted on Azure, US Data Zone','us'],['Hosted on Anthropic','global',3]]],app('Claude app, Claude Code or another tool')],
+ google:[VX,app('Gemini API or AI Studio'),app('Gemini app or another tool')],
+ microsoft:[app('Microsoft Copilot'),['Microsoft Foundry','microsoft',S_AZ]],
+ amazon:[BED,app('An Amazon app or another tool')],xai:[app('Grok API'),app('Grok app, Cursor or another tool')],meta:[app('Meta AI app or API')]};
+const CN={amazon:'AWS',microsoft:'Azure',google:'Google Cloud'},own=c=>X[c].label+(X[c].label.endsWith('s')?'’':'’s');
+const opt=(id,a)=>$(id).innerHTML=a.map((l,i)=>Array.isArray(l)?`<option value="${esc(l[0])}">${esc(l[1])}</option>`:`<option value="${i}">${esc(l)}</option>`).join('');
+opt('q-co',COS.map(([c,l])=>[c,c==='xai'?l+' (formerly xAI)':l]));
+function plats(){opt('q-pl',PLAT[$('q-co').value].map(p=>p[0]));setups()}
+function setups(){const P=PLAT[$('q-co').value][$('q-pl').value];$('l-st').hidden=!P[2];if(P[2])opt('q-st',P[2].map(s=>s[0]));$('n-st').textContent=P[0]==='Amazon Bedrock'?'Inference profile':/Azure|Foundry/.test(P[0])?'Deployment type':'Endpoint';if(P[2]&&P[2]===S_BED||P[2]===S_AZ)$('q-st').value=P[2].findIndex(s=>s[1]==='global');regions()}
+function regions(){const P=PLAT[$('q-co').value][$('q-pl').value],s=P[2]&&P[2][$('q-st').value],on=s&&s[1]==='region';$('l-rg').hidden=!on;if(on)opt('q-rg',[...D.allreg.filter(r=>r.host===P[1]).map(r=>[r.id,r.id.split(':')[1]+' ('+r.loc+')']),['','Another region']]);ask()}
+function ask(){const c=$('q-co').value,P=PLAT[c][$('q-pl').value],st=P[2]&&P[2][$('q-st').value],scope=st?st[1]:null,host=st&&st[2]===3?c:P[1]||c,H=X[host].label,all=X[host].counted,on=a=>a.filter(runs),nm=a=>names(a.map(s=>esc(s.name)));
+ let gas=true,f=AVG,sites,unk=[],why=[],tip='';
+ const rule=`CAIEC still <b>assumes gas power for all ${X[c].label} usage</b> unless the region is confirmed${host===c?'':`, because ${X[c].label} has gas sites of its own`}.`;let live=false;
+ if(scope==='region'){const R=D.allreg.find(r=>r.id===$('q-rg').value);
+  if(!R){sites=all;why=[`CAIEC has no grid factor for this region yet, so the company-wide rule applies: <b>gas power for all ${X[c].label} usage</b>.`]}
+  else{sites=all.filter(s=>s.zone===R.zone);const run=on(sites),next=sites.filter(s=>!runs(s));gas=R.gas;
+   live=gas;if(gas)why=[`This setup confirms the region, and <b>${H} has a gas plant running on the same grid</b>: ${nm(run)}.`,'Companies don’t say which regions a plant serves, so CAIEC assumes it could be this one.'];
+   else{f=R.ci;why=[`This setup confirms the region, and <b>${H} has no confirmed gas plant running on its grid</b>. CAIEC uses the regional grid factor.`];unk=UNK.filter(s=>s.zone===R.zone);tip=[next.length&&`This changes to gas when ${nm(next)} start${next.length>1?'':'s'} running.`,unk.length&&`${nm(unk)} also run${unk.length>1?'':'s'} on this grid, and ${unk.length>1?'their':'its'} AI users aren’t public. CAIEC counts a plant here only once its user is confirmed.`].filter(Boolean).join(' ')}}}
+ else{const g=GEO[scope];sites=g?all.filter(s=>inGeo(s,scope)):all;live=on(sites).length>0;unk=g?UNK.filter(s=>inGeo(s,scope)):UNK;const n=sites.length,m=on(sites).length,where=g?' in '+g:'';
+  why.push(!st?'This tool doesn’t report where requests run.':st[2]===2?'These domains store data in the region, but requests can run anywhere.':st[2]===1?`Google keeps requests in ${g}, but not necessarily in the region you call.`:g?`Requests stay in ${g}, but the data center isn’t disclosed.`:`Requests can run in any data center ${H} uses.`);
+  why.push(!n?`We have no confirmed ${H} gas plant${where}.`:m?`<b>${H} has ${plural(n,'confirmed gas site')}${where}, ${m} running now.</b>`:`${H} has ${plural(n,'confirmed gas site')}${where}, none running yet.`);if(unk.length)why.push(unk.length>3?`${unk.length} other gas sites are running${where}, and their AI users aren’t public.`:`${nm(unk)} ${unk.length>1?'are':'is'}${m?' also':''} running${where}, and ${unk.length>1?'their':'its'} AI users aren’t public.`);why.push(live?rule.replace(' still',''):rule);
+  if(P[1]==='amazon'&&st)tip='AWS CloudTrail records the region that handled each request. With that, check it as in-region.';
+  else if(st&&P[2]===S_AZ)tip='A Standard or Regional Provisioned deployment confirms the region.'}
+ qy={c,host,sites,unk,gas,f,scope};
+ $('ans').innerHTML=`<div class="vd${gas?'':' no'}"><i><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${gas?'M3.5 9.5l4 4 7-9':'M4.5 4.5l9 9M13.5 4.5l-9 9'}"/></svg></i><span>${!gas?'No, count it as grid power':live?'Yes, count it as gas power':sites.length||unk.length?'Not ruled out, so count it as gas power':'Location unknown, so count it as gas power'}</span></div><p>${why.join(' ')}</p><div class="ci" style="margin:0">${refbar(gas?'red':'teal',0,Math.min(f,.8))}<div class="tx"><span>${n2(f)} kgCO₂e/kWh</span><span>${(f/US).toFixed(1)}× the ${T('US grid','The dark line marks the average US grid, '+US+' kgCO₂e/kWh.')}</span></div></div>${tip?`<p class="tip">${tip}</p>`:''}`;
+ hi=null;close();legend();draw()}
+function qsum(){const a=rank(qy.sites),H=X[qy.host].label;
+ return `<p class="lede">${a.length?`<b>${qy.scope==='region'&&$('q-rg').value?`${H} gas sites on this region’s grid`:`${H} gas sites this query could use, now or once they’re built`}</b>`:`<b>No confirmed ${H} gas site</b> matches this setup.`}</p>${a.length||qy.unk.length?`<div class="lists">${list('Running now',a.filter(runs),'operating')}${list('Not running yet',a.filter(s=>!runs(s)))}${list('Running, AI users not public',qy.unk,'operating')}</div>`:''}<p class="note">The answer follows <a href="https://reports.sustainableaigroup.com/ai-emissions/#behind-the-meter-generation">CAIEC §6.4 and §6.5</a>. No company says which plant powered a request, so this is what to assume, not a measurement. Energy used to develop the model always follows the company-wide rule, which assumes gas.</p>`}
+function tab(q,c){close();$('t-co').setAttribute('aria-pressed',!q);$('t-q').setAttribute('aria-pressed',q);$('pc').hidden=q;$('q').hidden=!q;hi=null;if(q){if(c||co)$('q-co').value=c||co;co=null;plats()}else{qy=null;legend();draw()}}
+$('t-co').onclick=()=>qy&&tab(false);$('t-q').onclick=()=>qy||tab(true);
+const toQ=c=>{tab(true,c);$('q').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});$('q-co').focus({preventScroll:true})};
+pop.addEventListener('click',e=>{const b=e.target.closest('.ask');if(b)toQ(b.dataset.c)});
+$('q-co').onchange=plats;$('q-pl').onchange=setups;$('q-st').onchange=regions;$('q-rg').onchange=ask;
+function draw(){legend();bars();place();sum()}
+{const g=D.regions.filter(r=>r.gas).map(r=>r.name);$('regs1').textContent=g.length?`${names(g)} ${g.length>1?'get':'gets'} the gas factor today, because a plant is running on the same grid.`:'No region gets the gas factor today.'}
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]'),d=a&&document.getElementById(a.getAttribute('href').slice(1));if(d&&d.tagName==='DETAILS'){e.preventDefault();d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}});
+size();draw();
+const ro=new ResizeObserver(()=>{size();place()});ro.observe(box);
+}
+</script></body></html>

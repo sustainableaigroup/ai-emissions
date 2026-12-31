@@ -1,0 +1,41 @@
+{
+  "lead_positions": {
+    "Bluegrass": [39.56, -83.46],
+    "Shackelford Power": [32.74, -99.35],
+    "CloudBurst": [29.80, -97.95],
+    "Project Matador": [35.40, -101.35],
+    "Project Star": [28.35, -99.10],
+    "Stratos": [41.52, -113.08],
+    "Texas Power Generation Hub": [31.81, -95.65],
+    "FO Permian": [31.87, -102.03],
+    "Hill Valley": [31.99, -97.13],
+    "Project Thunderbird": [36.38, -97.78],
+    "STAK": null,
+    "Plaquemines": [29.45, -89.6],
+    "Adams Fork Harless": [37.70, -82.20],
+    "Adams Fork campus": [37.76, -82.02],
+    "TECfusions": [40.31, -79.47],
+    "AmpZ": [31.34, -94.73]
+  },
+  "regions": {
+    "aws:us-east-1": ["AWS US East", "N. Virginia"],
+    "azure:eastus": ["Azure East US", "Virginia"],
+    "azure:eastus2": ["Azure East US 2", "Virginia"],
+    "azure:centralus": ["Azure Central US", "Iowa"],
+    "gcp:us-central1": ["Google Cloud us-central1", "Iowa"],
+    "azure:uksouth": ["Azure UK South", "London"],
+    "gcp:europe-west2": ["Google Cloud europe-west2", "London"]
+  },
+  "regions_without_a_row": {
+    "US-TEX-ERCO": ["Azure South Central US (Texas)", "Google Cloud us-south1 (Dallas)"],
+    "US-MIDA-PJM": ["AWS US East (Ohio)", "Google Cloud us-east4 (N. Virginia)", "Google Cloud us-east5 (Columbus)"],
+    "US-NW-WACM": ["Azure West Central US (Wyoming)"],
+    "US-NW-PACE": ["Google Cloud us-west3 (Salt Lake City)"],
+    "CA-AB": ["AWS Canada West (Calgary)"],
+    "IE": ["AWS Europe (Ireland)", "Azure North Europe (Ireland)"],
+    "AE": ["AWS Middle East (UAE)", "Azure UAE North (Dubai)"]
+  },
+  "fleet_notes": {
+    "g-colossus-2-temp": "The campus joined the TVA grid on November 29, 2026. 310 MW is our estimate for the 12 turbines Southaven’s mayor expected to be left by the end of December."
+  }
+}
