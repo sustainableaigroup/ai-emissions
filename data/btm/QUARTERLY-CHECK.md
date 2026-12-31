@@ -98,14 +98,13 @@ register. Capacities marked EIP come from the Environmental Integrity Project's
 and need a primary record before a row is added.
 
 EIP's plant list (130 proposed US plants as of 16 November 2026) was compared with the register on 23 December.
-It names no data center tenants. 28 of the plants are in the register, 17 are leads below, and 85 have not been
+It names no data center tenants. 30 of the plants are in the register, 16 are leads below, and 84 have not been
 checked for a tenant. Check those with a final permit first. The list comes from Oil & Gas Watch, so use it to find
 records and do not copy it here.
 
 | Lead | What is known | What is missing |
 | --- | --- | --- |
 | Bluegrass Power Generation Facility, Fayette County, OH (Kindle Energy) | 1,184 MW, off-grid, final Ohio EPA permit March 2026 | Oil & Gas Watch says it may serve an Amazon data center; no primary source found |
-| Socrates the Younger, Licking County, OH (Will-Power OH) | 350 MW, draft permit September 2026, for an adjacent data center | Which campus and tenant; likely Meta, not confirmed |
 | Shackelford Power Plant, Shackelford County, TX (Atlas Energy) | 439 MW, permit issued 16 November 2026, for co-located data centers | Tenant |
 | CloudBurst, near San Marcos, TX | 1,605 MW (EIP); TCEQ 185103 final 16 November 2026 | Tenant |
 | Non-US GEM leads | Ireland (Echelon DUB10-DUB40, Art, Herbata, Winthrop), Romania (ClusterPower Craiova), Greece (Kardia, Ptolemaida, Agios Dimitrios), Gibraltar (Pelagos), Mexico (Fermaca Digital City), Singapore (Jurong Island), Brazil (Nova Era), Australia (Southern Highlands), Germany (Frank Cube, IQ Energy Center), Canada (Kalina, Synapse, Mihta Askiy, Genesee, Beacon Spruce Lake) | Role of the gas and any CLEER provider link. Irish plants that export to the grid do not count |

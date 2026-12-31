@@ -21,15 +21,17 @@ CAIWC's regional generation water factors (§4.2) where the zone has one. CAIWC 
 Vineland, NJ is the only site behind `onsite_gas_documented` for `azure:eastus` and `azure:eastus2`. The flag still
 holds, but the register rows need these changes, held because they alter the text of `regional-grid.csv`:
 
-- `g-vineland-gens`: 58 generators of 1,982 kW remain, 115 MW. A state consent order of 21 December 2026 stops 16 of
-  them by 1 January 2027 and all of them by 16 April 2027
-  ([PhillyVoice](https://www.phillyvoice.com/vineland-dataone-center-fined-violations-new-jersey/)). Set the row to
-  `retired` once they are gone.
+- `g-vineland-gens`: 58 generators of 1,982 kW remain, 115 MW. State inspectors found 51 of them running on
+  10 November 2026. A consent order signed on 16 December requires 16 to be removed by 1 January 2027 and all of them by
+  16 April 2027 ([PhillyVoice](https://www.phillyvoice.com/vineland-dataone-center-fined-violations-new-jersey/),
+  [Lowenstein](https://www.lowenstein.com/news-insights/publications/client-alerts/new-jersey-signals-more-aggressive-data-center-enforcement-with-significant-settlement-environmental)).
+  Set the row to `retired` once they are gone.
 - `g-vineland-bloom`: the 328 MW is the full contract, and only the first fuel cells are online
   ([Nebius, Q3 2026 letter to shareholders](https://assets.nebius.com/assets/51f8e479-732f-4e56-bade-a6bde21024ab/SHL%20%282%29.pdf)). Split the row into the part that is operating and the
   part still being installed.
 
-After April the flag rests on the fuel cells alone. Confirm that they are running before the release.
+After April the flag rests on the fuel cells alone. Bloom said in October that the first block was ready, but neither its
+size nor its use is on public record. Confirm that they are running before the release.
 
 ## Gas Plants Described as Backup
 
