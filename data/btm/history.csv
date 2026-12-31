@@ -14,7 +14,7 @@ snapshot,gen_id,site_id,outcome,capacity_mw,technology,providers
 2026-12-24,g-vantage-va2,vantage-va2,operating,132,simple_cycle_gt,
 2026-12-24,g-frontier,stargate-frontier,permitted,2582,recip_engine,openai
 2026-12-24,g-hilliard,aws-hilliard,building,72.9,fuel_cell,amazon
-2026-12-24,g-monarch,monarch-wv,stalled,2160,recip_engine,anthropic
+2026-12-24,g-monarch,monarch-wv,permitted,2160,recip_engine,anthropic
 2026-12-24,g-chevron-wt,msft-chevron-west-texas,permitted,2670,mixed_gt_cc,microsoft
 2026-12-24,g-gw-ranch,amazon-gw-ranch,permitted,5000,simple_cycle_gt,amazon
 2026-12-24,g-homer-city,homer-city,feeds_grid,4678,combined_cycle,

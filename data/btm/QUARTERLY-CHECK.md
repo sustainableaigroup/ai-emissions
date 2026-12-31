@@ -57,9 +57,10 @@ alone makes a link `reported`, not `confirmed`.
    sources confirm it. Add the site, its generation rows and its links, even when no CLEER provider is involved
    yet; a tenant often comes out later.
 6. **Look for cancelled and stalled projects.** Search the trackers and the news for plants that were withdrawn,
-   denied, paused or replaced, and set the row to `cancelled` or `stalled` with a source and the date in `notes`.
+   denied, shelved or replaced, and set the row to `cancelled` or `stalled` with a source and the date in `notes`.
    Add cancelled projects that were never in the register if they planned on-site gas. A delayed hearing or a legal
-   challenge is not a stall while the application is active.
+   challenge is not a stall while the application is active. Nor is a pause with a restart date: keep the
+   phase, put the pause in `notes`, and mark the project `stalled` if the date passes without work resuming.
 7. **Recheck open rows.** Rows at `announced`, `applied` or `committed`, sites with a blank `site_status`, links
    at `reported`, and every note that says "confirm". Update `site_status` from Epoch or Cleanview satellite
    notes.

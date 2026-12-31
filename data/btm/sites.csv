@@ -8,7 +8,7 @@ meta-jersey-township,Meta Jersey Township (Project Mink),US,OH,Jersey Township (
 vantage-va2,Vantage VA2,US,VA,Sterling (Loudoun County),US-MIDA-PJM,colocation,38.9985,-77.4285,,operating,2026-12-07,"In Data Center Alley, the metro of AWS us-east-1 and Azure East US. Tenant not public."
 stargate-frontier,Stargate Frontier (Shackelford),US,TX,Shackelford County,US-TEX-ERCO,ai_campus,32.5486,-99.5564,openai-stargate-shackelford,construction,2026-12-07,
 aws-hilliard,AWS Hilliard,US,OH,Hilliard,US-MIDA-PJM,hyperscale_campus,40.0152,-83.1225,,,2026-12-07,
-monarch-wv,Monarch Compute Campus,US,WV,Point Pleasant (Mason County),US-MIDA-PJM,neocloud_campus,38.9148,-82.1009,,stalled,2026-12-31,"Off-grid microgrid; grid zone is the area it sits in. Microsoft's March 2026 letter of intent ended that summer, and Anthropic took capacity in August."
+monarch-wv,Monarch Compute Campus,US,WV,Point Pleasant (Mason County),US-MIDA-PJM,neocloud_campus,38.9148,-82.1009,,construction,2026-12-31,"Off-grid microgrid; grid zone is the area it sits in. Microsoft's March 2026 letter of intent ended that summer, and Anthropic took capacity in August. Construction paused since December 9, 2026."
 msft-abilene-crusoe,Microsoft Abilene expansion,US,TX,Abilene,US-TEX-ERCO,ai_campus,32.497,-99.777,crusoe-abilene-expansion,,2026-12-31,Map position approximate.
 msft-chevron-west-texas,Microsoft–Chevron West Texas,US,TX,Reeves County,US-TEX-ERCO,hyperscale_campus,31.1343,-103.4383,,,2026-12-07,
 amazon-gw-ranch,Amazon GW Ranch,US,TX,Pecos County,US-TEX-ERCO,hyperscale_campus,31.1621,-102.8964,,,2026-12-07,
