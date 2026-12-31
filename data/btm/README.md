@@ -115,6 +115,8 @@ Trends should show projects changing, not our research catching up:
 - **Corrections:** if a row was wrong or a rule changes, fix it in the earlier snapshots too.
 - **New rows:** a plant that is new to the register is an addition, not growth. `history` lists additions separately
   from changes of phase. Compare plants present in both snapshots when describing a trend.
+  If a dated record shows the plant was already in that state on an earlier snapshot's date, add it to that snapshot
+  as well.
 - **Replaced plans:** a cancelled plan that was replaced at the same site stays as its own row (Project Jupiter's
   turbines). It is not lost demand.
 

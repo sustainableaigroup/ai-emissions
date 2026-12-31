@@ -1,27 +1,28 @@
 site_id,name,country,admin1,locality,grid_zone,site_type,lat,lon,epoch_id,site_status,checked,notes
 colossus-1,Colossus 1,US,TN,Memphis,US-TEN-TVA,ai_campus,35.0592,-90.1557,colossus-1,operating,2026-12-07,
 colossus-2,Colossus 2,US,TN,"Memphis (power plant in Southaven, MS)",US-TEN-TVA,ai_campus,34.982,-90.0407,colossus-2,operating,2026-12-28,"Connected to the TVA grid at 500 kV on November 29, 2026. Elon Musk put it at almost 1 GW; TVA gave no figure, and its board had approved more than 100 MW of firm power in August. Ran mainly on gas before that."
-vineland-nj,Microsoft–Nebius Vineland,US,NJ,Vineland,US-MIDA-PJM,neocloud_campus,39.425,-75.012,,operating,2026-12-24,Epoch lists it as Microsoft-Nebius New Jersey. Map position approximate.
+vineland-nj,Microsoft–Nebius Vineland,US,NJ,Vineland,US-MIDA-PJM,neocloud_campus,39.425,-75.012,microsoft-nebius-new-jersey,operating,2026-12-31,Epoch lists it as Microsoft-Nebius New Jersey. Map position approximate.
 stargate-abilene,Stargate Abilene,US,TX,Abilene,US-TEX-ERCO,ai_campus,32.5079,-99.7772,openai-stargate-abilene,operating,2026-12-26,"Buildings 1 to 8. Grid connection 1.2 GW (AEP Texas, ERCOT)."
-meta-new-albany,Meta New Albany (Prometheus),US,OH,New Albany,US-MIDA-PJM,hyperscale_campus,40.0545,-82.7468,,operating,2026-12-07,
+meta-new-albany,Meta New Albany (Prometheus),US,OH,New Albany,US-MIDA-PJM,hyperscale_campus,40.0545,-82.7468,meta-prometheus,operating,2026-12-31,
+meta-jersey-township,Meta Jersey Township (Project Mink),US,OH,Jersey Township (Licking County),US-MIDA-PJM,hyperscale_campus,40.086,-82.716,,planned,2026-12-31,Next to the New Albany campus. Meta affiliate Sidecat filed the site plan. Map position approximate.
 vantage-va2,Vantage VA2,US,VA,Sterling (Loudoun County),US-MIDA-PJM,colocation,38.9985,-77.4285,,operating,2026-12-07,"In Data Center Alley, the metro of AWS us-east-1 and Azure East US. Tenant not public."
 stargate-frontier,Stargate Frontier (Shackelford),US,TX,Shackelford County,US-TEX-ERCO,ai_campus,32.5486,-99.5564,openai-stargate-shackelford,construction,2026-12-07,
 aws-hilliard,AWS Hilliard,US,OH,Hilliard,US-MIDA-PJM,hyperscale_campus,40.0152,-83.1225,,,2026-12-07,
-monarch-wv,Monarch Compute Campus,US,WV,Point Pleasant (Mason County),US-MIDA-PJM,neocloud_campus,38.9148,-82.1009,,,2026-12-07,Off-grid microgrid; grid zone is the area it sits in.
-msft-abilene-crusoe,Microsoft Abilene expansion,US,TX,Abilene,US-TEX-ERCO,ai_campus,32.497,-99.777,,,2026-12-24,Map position approximate.
+monarch-wv,Monarch Compute Campus,US,WV,Point Pleasant (Mason County),US-MIDA-PJM,neocloud_campus,38.9148,-82.1009,,construction,2026-12-31,"Off-grid microgrid; grid zone is the area it sits in. Microsoft's March 2026 letter of intent ended that summer, and Anthropic took capacity in August. Construction paused since December 9, 2026."
+msft-abilene-crusoe,Microsoft Abilene expansion,US,TX,Abilene,US-TEX-ERCO,ai_campus,32.497,-99.777,crusoe-abilene-expansion,,2026-12-31,Map position approximate.
 msft-chevron-west-texas,Microsoft–Chevron West Texas,US,TX,Reeves County,US-TEX-ERCO,hyperscale_campus,31.1343,-103.4383,,,2026-12-07,
 amazon-gw-ranch,Amazon GW Ranch,US,TX,Pecos County,US-TEX-ERCO,hyperscale_campus,31.1621,-102.8964,,,2026-12-07,
 homer-city,Homer City Energy Campus,US,PA,Homer City (Indiana County),US-MIDA-PJM,hyperscale_campus,40.5131,-79.197,,,2026-12-07,
 nexus-hubbard,Nexus Hubbard campus,US,TX,Hubbard (Hill County),US-TEX-ERCO,ai_campus,31.8287,-96.7784,,,2026-12-07,
 cedar-creek-bastrop,Cedar Creek campus,US,TX,Bastrop County,US-TEX-ERCO,ai_campus,30.05,-97.45,,,2026-12-24,Map position approximate.
-google-goodnight,Google Goodnight,US,TX,Armstrong County,US-CENT-SWPP,hyperscale_campus,35.0205,-101.3226,,construction,2026-12-07,
-google-wyoming,Google Cheyenne campus (Project Tembo),US,WY,Cheyenne (Laramie County),US-NW-WACM,hyperscale_campus,41.0223,-104.8198,,planned,2026-12-24,Formerly Crusoe's Project Jade. Grid zone from Cheyenne Light's balancing area (FERC ER19-2529).
+google-goodnight,Google Goodnight,US,TX,Armstrong County,US-CENT-SWPP,hyperscale_campus,35.0205,-101.3226,goodnight,construction,2026-12-31,
+google-wyoming,Google Cheyenne campus (Project Tembo),US,WY,Cheyenne (Laramie County),US-NW-WACM,hyperscale_campus,41.0223,-104.8198,,planned,2026-12-31,Formerly Crusoe's Project Jade. Grid zone from Cheyenne Light's balancing area (FERC ER19-2529).
 google-nebraska,Google Nebraska gas project,US,NE,Northeast Gage County (proposed),US-CENT-SWPP,hyperscale_campus,40.45,-96.6,,,2026-12-24,Map position approximate.
-project-jupiter,Project Jupiter (Stargate New Mexico),US,NM,Santa Teresa (Doña Ana County),US-SW-EPE,ai_campus,31.8183,-106.6792,,construction,2026-12-24,
-aligned-shippingport,Aligned Project Phoenix,US,PA,Shippingport (Beaver County),US-MIDA-PJM,colocation,40.634,-80.42,,construction,2026-12-24,Map position approximate.
-meta-hyperion,Meta Hyperion,US,LA,Richland Parish,US-MIDW-MISO,hyperscale_campus,32.5325,-91.6277,,construction,2026-12-07,
+project-jupiter,Project Jupiter (Stargate New Mexico),US,NM,Santa Teresa (Doña Ana County),US-SW-EPE,ai_campus,31.8183,-106.6792,openai-stargate-new-mexico,construction,2026-12-31,
+aligned-shippingport,Aligned Project Phoenix,US,PA,Shippingport (Beaver County),US-MIDA-PJM,colocation,40.634,-80.42,,construction,2026-12-31,Map position approximate.
+meta-hyperion,Meta Hyperion,US,LA,Richland Parish,US-MIDW-MISO,hyperscale_campus,32.5325,-91.6277,meta-hyperion,construction,2026-12-31,
 pure-dc-dub01,Pure DC DUB01,IE,Dublin,Ballycoolin,IE,colocation,53.41,-6.36,,operating,2026-12-24,Operator serves hyperscalers; tenant not public. Map position approximate.
-msft-grange-castle,Microsoft Grange Castle,IE,Dublin,Grange Castle Business Park,IE,hyperscale_campus,53.3225,-6.4403,,,2026-12-07,Azure North Europe metro.
+msft-grange-castle,Microsoft Grange Castle,IE,Dublin,Grange Castle Business Park,IE,hyperscale_campus,53.3225,-6.4403,,,2026-12-31,Azure North Europe metro.
 sdc-m40,SDC M40 Campus (Wapseys Wood),GB,Buckinghamshire,Gerrards Cross,GB,colocation,51.587,-0.597,,,2026-12-07,
 meta-sturgeon,Meta Sturgeon County,CA,AB,Sturgeon County,CA-AB,hyperscale_campus,53.8292,-113.1793,,,2026-12-07,
 beacon-heartland,Beacon Heartland hub,CA,AB,Sturgeon County,CA-AB,ai_campus,53.8403,-113.1922,,,2026-12-07,
@@ -32,14 +33,14 @@ google-meitner,Google Meitner Energy Center,US,TX,Gray and Roberts Counties (nea
 google-roman,Google Roman (Project Roman),US,TX,Deaf Smith County (near Hereford),US-TEX-ERCO,hyperscale_campus,35.0075,-102.5847,,planned,2026-12-07,Baxtel lists Oncor (ERCOT) as the utility.
 meta-bowling-green,Meta Bowling Green,US,OH,Middleton Township (Wood County),US-MIDA-PJM,hyperscale_campus,41.4622,-83.6264,meta-bowling-green,construction,2026-12-07,Data center is on the FirstEnergy grid; the gas plant serves only the data center (Cleanview).
 meta-lebanon,Meta Lebanon (LEAP District),US,IN,Lebanon (Boone County),US-MIDW-MISO,hyperscale_campus,40.0557,-86.5373,,construction,2026-12-07,Grid connection not expected before late 2027.
-spacex-starbase,SpaceX Starbase AI campus,US,TX,Starbase (Cameron County),US-TEX-ERCO,ai_campus,25.9532,-97.3723,,planned,2026-12-07,
+spacex-starbase,SpaceX Starbase AI campus,US,TX,Starbase (Cameron County),US-TEX-ERCO,ai_campus,25.9532,-97.3723,starbase,planned,2026-12-31,
 ports-pike,PORTS-Pike Technology Campus,US,OH,Piketon (Pike County),US-MIDA-PJM,ai_campus,39.01,-83.0,,planned,2026-12-24,First 800 MW (2028) is due largely over existing AEP infrastructure (OpenAI). Map position approximate.
-vantage-sat-omicron,Vantage San Antonio TX1 (Omicron Drive),US,TX,San Antonio (Bexar County),US-TEX-ERCO,colocation,29.4164,-98.7881,,operating,2026-12-23,Tenant not public.
+vantage-sat-omicron,Vantage San Antonio TX1 (Omicron Drive),US,TX,San Antonio (Bexar County),US-TEX-ERCO,colocation,29.4164,-98.7881,vantage-tx1,operating,2026-12-31,Tenant not public.
 vantage-sat-rogers,Vantage San Antonio TX2 (Rogers Road),US,TX,San Antonio (Bexar County),US-TEX-ERCO,colocation,29.4781,-98.6981,,operating,2026-12-23,Tenant not public.
 edgeconnex-new-albany,EdgeConneX New Albany,US,OH,New Albany (Licking County),US-MIDA-PJM,colocation,40.0877,-82.7224,,construction,2026-12-24,Tenant not public.
 edgeconnex-ashville,EdgeConneX Ashville,US,OH,Ashville (Pickaway County),US-MIDA-PJM,colocation,39.7303,-82.9731,,construction,2026-12-24,Tenant not public.
 vantage-millersport,Vantage OH2 Millersport,US,OH,Millersport (Fairfield County),US-MIDA-PJM,colocation,39.9053,-82.5513,,construction,2026-12-24,Tenant not public.
-meta-eagle-mountain,Meta Eagle Mountain,US,UT,Eagle Mountain (Utah County),US-NW-PACE,hyperscale_campus,40.309,-112.012,,operating,2026-12-24,Runs on grid power today (Rocky Mountain Power); the gas plant is for the expansion. Map position approximate.
+meta-eagle-mountain,Meta Eagle Mountain,US,UT,Eagle Mountain (Utah County),US-NW-PACE,hyperscale_campus,40.309,-112.012,meta-eagle-mountain,operating,2026-12-31,Runs on grid power today (Rocky Mountain Power); the gas plant is for the expansion. Map position approximate.
 balico-chatham,Balico Chatham campus,US,VA,Chalk Level (Pittsylvania County),US-MIDA-PJM,colocation,36.87,-79.42,,cancelled,2026-12-24,Map position approximate.
 skylar-henderson,Skylar Henderson campus,US,NV,Henderson (Clark County),US-NW-NEVP,hyperscale_campus,35.93,-114.93,,cancelled,2026-12-24,"1,000 MW data center on federal land. Map position approximate."
 ess-kingsboro,ESS Kingsboro campus,US,NC,Kingsboro (Edgecombe County),,colocation,35.93,-77.64,,cancelled,2026-12-24,900 MW data center. Map position approximate.
