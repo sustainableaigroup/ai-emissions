@@ -82,6 +82,8 @@ release. The `checked` date and the git history show when each row was added or 
    after checking that the Sheet holds every change already made in this folder.
 3. Anything not confirmed goes in the open leads, with what is missing.
 4. Run `python scripts/btm.py snapshot`, then `python scripts/btm.py` and `python scripts/regions.py check`.
+5. Run `python explorer/build.py` to see the change on the map. Merging it updates the public explorer. A new open
+   lead also needs a position in `explorer/labels.json`.
 
 **Hold for the next release** any row that changes a published result:
 

@@ -2,3 +2,5 @@
 **/*.quarto_ipynb
 /docs/
 /index.typ
+/explorer/dist/
+/explorer/map/node_modules/

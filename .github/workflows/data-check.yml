@@ -36,3 +36,6 @@ jobs:
 
       - name: Check the regional grid table
         run: python scripts/regions.py check
+
+      - name: Build the gas explorer
+        run: python explorer/build.py

@@ -1,0 +1,14 @@
+{
+  "name": "gas-explorer-map",
+  "private": true,
+  "description": "Redraws ../map.json. Only needed when the map's shape or extent changes.",
+  "type": "module",
+  "scripts": { "build": "node make-map.js" },
+  "dependencies": {
+    "d3-geo": "^3.1.1",
+    "topojson-client": "^3.1.0",
+    "topojson-simplify": "^3.0.3",
+    "us-atlas": "^3.0.1",
+    "world-atlas": "^2.0.2"
+  }
+}
