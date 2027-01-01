@@ -20,6 +20,7 @@ The build needs only Python. It runs `scripts/btm.py` and `scripts/regions.py ch
 | `labels.json` | Display names for cloud regions, map positions for open leads, and fleet notes |
 | `map.json` | The base map, already drawn |
 | `map/` | Redraws `map.json` with Node (`npm install && npm run build`). Only needed to change the map's area or shape |
+| `gate.js` | The password page used until launch |
 | `static/` | Fonts, background, icon, social image and response headers, copied as they are |
 
 ## When the Register Changes
@@ -37,20 +38,32 @@ The build needs only Python. It runs `scripts/btm.py` and `scripts/regions.py ch
 
 ## Hosting
 
-Cloudflare Pages, in its own project:
+Cloudflare Workers with static assets, set up in [`wrangler.jsonc`](../wrangler.jsonc). Connect the repository under
+Workers & Pages with these settings:
 
 | Setting | Value |
 |---|---|
-| Production branch | `main` |
-| Framework preset | None |
-| Build command | `python3 explorer/build.py` |
-| Build output directory | `explorer/dist` |
-| Root directory | leave empty |
-| Build watch paths, include | `explorer/*`, `data/*`, `scripts/*` |
+| Project name | `gas-explorer` (the same as in `wrangler.jsonc`) |
+| Build command | leave empty, since `wrangler.jsonc` runs `build.py` |
+| Deploy command | `npx wrangler deploy` |
+| Build watch paths, include | `explorer/*`, `data/*`, `scripts/*`, `wrangler.jsonc` |
+| Secret, before launch only | `SITE_PASSWORD` |
 | Custom domain | `gas-explorer.sustainableaigroup.com` |
 
-Pull requests get their own preview link. Add the custom domain in Cloudflare before adding the `CNAME` record at the
-DNS provider, or the address returns a 522 error.
+Workers only accept a custom domain when Cloudflare runs the domain's DNS. Until then the site is on its `workers.dev`
+address.
+
+## Launch
+
+Until launch, `gate.js` asks every visitor for the password in `SITE_PASSWORD`. If the secret is missing, the site stays
+closed. Changing the password signs everyone out.
+
+To launch:
+
+1. In `wrangler.jsonc`, delete `main`, `binding` and `run_worker_first`. Delete `gate.js`. Merging this makes the site
+   public.
+2. Delete the `SITE_PASSWORD` secret in Cloudflare.
+3. Link the explorer from the repository's main README.
 
 ## License
 

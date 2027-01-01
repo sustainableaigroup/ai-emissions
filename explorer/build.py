@@ -224,7 +224,7 @@ def main():
 
     data = page_data()
     page = (HERE / "template.html").read_text(encoding="utf-8")
-    for mark, value in (("/*LOGO*/", (HERE / "logo.svg").read_text(encoding="utf-8")),
+    for mark, value in (("/*LOGO*/", (HERE / "static/logo.svg").read_text(encoding="utf-8")),
                         ("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))):
         if page.count(mark) != 1:
             sys.exit(f"template.html should contain {mark} once")
