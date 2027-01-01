@@ -1,6 +1,6 @@
-// Password page for the explorer before launch. Cloudflare Pages runs this file for every request.
-// The password is the SITE_PASSWORD secret in the Pages project. Without it the site stays closed.
-// To launch, delete this file (explorer/README.md, "Launch").
+// Password page for the explorer before launch. It runs before every request (see wrangler.jsonc).
+// The password is the SITE_PASSWORD secret on the Cloudflare Worker. Without it the site stays closed.
+// To launch, follow "Launch" in explorer/README.md.
 
 const COOKIE = '__Host-explorer';
 const DAYS = 30;

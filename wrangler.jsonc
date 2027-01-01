@@ -1,0 +1,15 @@
+{
+  // Hosts the gas explorer on Cloudflare Workers (explorer/README.md). The report itself is on GitHub Pages.
+  "name": "gas-explorer",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "build": { "command": "python3 explorer/build.py" },
+
+  // Password page until launch. At launch, delete "main", "binding" and "run_worker_first".
+  "main": "explorer/gate.js",
+  "assets": {
+    "directory": "explorer/dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}
