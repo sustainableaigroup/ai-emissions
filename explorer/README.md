@@ -47,10 +47,22 @@ Cloudflare Pages, in its own project:
 | Build output directory | `explorer/dist` |
 | Root directory | leave empty |
 | Build watch paths, include | `explorer/*`, `data/*`, `scripts/*` |
+| Secret, before launch only | `SITE_PASSWORD`, for both production and preview |
 | Custom domain | `gas-explorer.sustainableaigroup.com` |
 
 Pull requests get their own preview link. Add the custom domain in Cloudflare before adding the `CNAME` record at the
 DNS provider, or the address returns a 522 error.
+
+## Launch
+
+Until launch, `static/_worker.js` asks every visitor for the password in `SITE_PASSWORD`. If the secret is missing, the
+site stays closed. Changing the password signs everyone out. Redeploy after changing it.
+
+To launch:
+
+1. Delete `static/_worker.js` and merge. The next deploy is public.
+2. Delete the `SITE_PASSWORD` secret in Cloudflare.
+3. Link the explorer from the repository's main README.
 
 ## License
 
